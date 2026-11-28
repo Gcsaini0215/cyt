@@ -64,7 +64,7 @@ export default function LeadCard({
     if (name.trim().length < 2) { setError("Please enter your name."); return; }
     const badPhone = phoneError(code, phone);
     if (badPhone) { setError(badPhone); return; }
-    if (!agree) { setError("Please allow us to contact you."); return; }
+    if (!agree) { setError(full ? "Please tick the box to agree to a call or WhatsApp from our team." : "Please allow us to contact you."); return; }
     setState("sending");
     try {
       const path = typeof window !== "undefined" ? window.location.pathname : "";
@@ -83,6 +83,67 @@ export default function LeadCard({
       setError("Couldn't send — please try again, or WhatsApp us.");
     }
   };
+
+  if (full) {
+    // "Airy & minimal" (home, 2026-11-29): big calm heading on the left; on the right just name + mobile on
+    // underline fields, an informed-consent tick the visitor has to choose themselves, and one button
+    const q = title.indexOf("?");
+    const [t1, t2] = q > 0 ? [title.slice(0, q + 1), title.slice(q + 1).trim()] : [title, ""];
+    return (
+      <section className="lca" aria-labelledby={`${nameId}-h`}>
+        <style dangerouslySetInnerHTML={{ __html: AIRY_CSS }} />
+        <div className="container lca-in">
+          <div className="lca-copy">
+            <p className="lca-eb">Free help · no charge</p>
+            <h2 id={`${nameId}-h`}>{t1}{t2 ? <><br /><span>{t2.replace(/\.?$/, ".")}</span></> : null}</h2>
+            <p className="lca-sub">A free call within 30 minutes to help you choose the right psychologist. A real person from our team, 9 AM – 9 PM.</p>
+            <ul className="lca-trust">
+              <li>Verified psychologists</li><li>100% confidential</li><li>No obligation</li>
+            </ul>
+          </div>
+          <div className="lca-side">
+            {state === "done" ? (
+              <div className="lca-done" aria-live="polite">
+                <span className="lca-tick" aria-hidden="true"><i className="feather-check" /></span>
+                <b>Thank you, {name.trim().split(" ")[0]}!</b>
+                <p>We&apos;ll reach you on <strong>{displayPhone(code, phone)}</strong>{online === false ? " after 9 AM" : " soon"}. Want to talk right now?</p>
+                <div className="lca-alt">
+                  <a className="lca-wa" href={waLink(waText)} target="_blank" rel="noreferrer"><i className="feather-message-circle" aria-hidden="true" /> WhatsApp us</a>
+                  <a className="lca-call" href={`tel:${PHONE}`}><i className="feather-phone" aria-hidden="true" /> Call</a>
+                </div>
+              </div>
+            ) : (
+              <form className="lca-form" onSubmit={submit} noValidate>
+                {online !== null && (
+                  <span className={`lca-status${online ? " on" : ""}`}><i aria-hidden="true" />{online ? "Team online now" : "Back at 9 AM — leave your number"}</span>
+                )}
+                <div className="lca-field">
+                  <label htmlFor={nameId}>Your name</label>
+                  <input id={nameId} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Priya" />
+                </div>
+                <div className="lca-field lca-phone">
+                  <label htmlFor={phoneId}>Mobile number</label>
+                  <PhoneField id={phoneId} code={code} onCode={setCode} value={phone} onChange={setPhone} />
+                </div>
+                <label className="lca-agree">
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                  <span>
+                    I agree that Choose Your Therapist may call or WhatsApp me on this number about my request. I understand this is a
+                    free call to help me choose a psychologist — not therapy and not an emergency service. See <a href="/privacy-policy">how we use your data</a>.
+                  </span>
+                </label>
+                {error && <p className="lca-err" role="alert"><i className="feather-info" aria-hidden="true" /> {error}</p>}
+                <button type="submit" className="lca-btn" disabled={state === "sending"}>
+                  {state === "sending" ? <><span className="lc-spin" aria-hidden="true" /> Sending…</> : <>Call me back <i className="feather-arrow-right" aria-hidden="true" /></>}
+                </button>
+                <p className="lca-or">Rather type? <a href={waLink(waText)} target="_blank" rel="noreferrer">WhatsApp us</a> · In crisis? Call Tele-MANAS <a href="tel:14416">14416</a></p>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`lc${dark ? " dark" : ""}${full ? " full" : ""}`} aria-label="Get help choosing a psychologist">
@@ -288,4 +349,71 @@ const CSS = `
   .lc.full .lc-side { padding:28px var(--g) 36px; }
 }
 @media (max-width:767px) { .lc.full { border-radius:0; } .lc.full .lc-copy { padding:32px var(--g) 22px; } .lc.full .lc-side { padding:24px var(--g) 30px; } }
+`;
+
+const AIRY_CSS = `
+.lca { position: relative; padding: 84px 0 80px; background: linear-gradient(180deg, #f1f7f3 0%, #fbf7ef 100%); border-top: 1px solid #e3ece5; }
+.lca-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 64px; align-items: center; }
+.lca-eb { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a5a0b; }
+.lca-eb::before { content: ""; width: 26px; height: 2px; background: #e3a83a; }
+.lca h2 { margin: 0 0 18px; font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; color: #0b1712; }
+.lca h2 span { color: #1e7a4c; }
+.lca-sub { margin: 0 0 22px; padding: 0; max-width: 46ch; font-size: 17px; line-height: 1.6; color: #3f5249; }
+.lca-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.lca-trust li { margin: 0; padding: 0; font-size: 13.5px; font-weight: 700; color: #3f5249; }
+.lca-trust li::before { content: "✓"; margin-right: 6px; color: #1e7a4c; font-weight: 900; }
+
+.lca-form { display: grid; gap: 22px; margin: 0; }
+.lca-status { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #eef1ef; color: #5b6660; font-size: 12.5px; font-weight: 700; }
+.lca-status i { width: 8px; height: 8px; border-radius: 50%; background: #a3aca7; }
+.lca-status.on { background: #e7f6ec; color: #14532d; }
+.lca-status.on i { background: #22c55e; animation: lcPulse 1.8s infinite; }
+.lca-field { display: grid; gap: 2px; min-width: 0; }
+.lca-field > label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5b6b63; }
+/* underline-only fields; the theme styles every input, so the reset is explicit */
+.lca-field input:not([type=checkbox]) { height: 52px !important; width: 100%; margin: 0 !important; padding: 0 2px !important; border: 0 !important; border-bottom: 2px solid #cbd8d0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; outline: none; font-size: 21px !important; font-weight: 600; color: #0b1712; transition: border-color .2s ease; }
+.lca-field input::placeholder { color: #a8b5ad; font-weight: 500; }
+.lca-field input:not([type=checkbox]):focus { border-bottom-color: #1e7a4c !important; }
+.lca-phone .pf .pf-shown { width: 86px; border-right: 0; justify-content: flex-start; padding-left: 2px; font-size: 17px; color: #14532d; }
+.lca-phone .pf select.pf-code { width: 86px !important; }
+.lca-phone .pf input.pf-num { padding-left: 92px !important; }
+.lca-agree { position: relative; display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.7); border: 1.5px solid #dfe8e2; cursor: pointer;
+  font-size: 13px; line-height: 1.55; color: #475569; transition: border-color .2s ease, background .2s ease; }
+.lca-agree:has(input:checked) { border-color: #1e7a4c; background: #f3faf5; }
+.lca-agree input[type=checkbox] { position: static !important; opacity: 1 !important; visibility: visible !important; display: inline-block !important; -webkit-appearance: checkbox !important; appearance: checkbox !important;
+  width: 20px !important; height: 20px !important; min-width: 20px; margin: 1px 0 0 !important; padding: 0 !important; accent-color: #1e7a4c; flex-shrink: 0; cursor: pointer; }
+.lca-agree a { color: #1e7a4c; font-weight: 700; }
+.lca-err { display: flex; align-items: center; gap: 7px; margin: -8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13px; font-weight: 600; }
+.lca-btn { height: 58px; border: 0; border-radius: 16px; background: #14532d; color: #fff; font-size: 16.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 16px 30px -18px rgba(20,83,45,.9); transition: transform .15s ease, background .2s ease; }
+.lca-btn:hover:not(:disabled) { background: #0f3d24; transform: translateY(-1px); }
+.lca-btn:hover:not(:disabled) i { transform: translateX(4px); }
+.lca-btn i { transition: transform .2s ease; }
+.lca-btn:active:not(:disabled) { transform: scale(.98); }
+.lca-btn:disabled { opacity: .75; cursor: wait; }
+.lca-btn:focus-visible, .lca-wa:focus-visible, .lca-call:focus-visible { outline: 2px solid #e3a83a; outline-offset: 2px; }
+.lca-or { margin: -6px 0 0; padding: 0; font-size: 13px; color: #64748b; text-align: center; }
+.lca-or a { color: #1e7a4c; font-weight: 800; }
+.lca-done { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 20px 0; animation: lcaPop .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes lcaPop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.lca-tick { width: 68px; height: 68px; border-radius: 50%; background: #e7f6ec; color: #1e7a4c; display: grid; place-items: center; font-size: 30px; box-shadow: 0 0 0 8px #f3faf5; margin-bottom: 6px; }
+.lca-done b { font-size: 24px; color: #14532d; }
+.lca-done p { margin: 0 0 10px; padding: 0; max-width: 380px; color: #475569; font-size: 15px; line-height: 1.6; }
+.lca-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; }
+.lca-wa, .lca-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; border-radius: 13px; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
+.lca-wa { background: #25d366; color: #fff !important; } .lca-call { border: 1.5px solid #cfdcd4; color: #14532d !important; background: #fff; }
+@media (max-width: 991px) {
+  .lca { padding: 56px 0 52px; }
+  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lca-side { max-width: 620px; }
+}
+@media (max-width: 575px) {
+  .lca { padding: 44px 0 40px; }
+  .lca h2 { font-size: 34px; }
+  .lca-sub { font-size: 15.5px; }
+  .lca-form { gap: 18px; }
+  .lca-field input:not([type=checkbox]) { font-size: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .lca-btn, .lca-btn i, .lca-agree { transition: none; } .lca-done, .lca-status.on i { animation: none; } }
 `;
