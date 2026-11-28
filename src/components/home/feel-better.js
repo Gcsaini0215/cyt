@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { availableToday } from "../../utils/concerns";
 import { imagePath } from "../../utils/url";
 import { thumb, thumbSet } from "../../utils/thumb";
+import { profilePath, bookPath } from "../../utils/therapist-slug";
 
-// Home "How are you feeling right now?" — replaces the 8-card Wellness Toolkit grid.
-// Pick a feeling -> two quick self-help tools + the psychologists who work with it.
+// Home "How are you feeling right now?" — swipe feeling cards (2026-11-29).
+// Pick a feeling -> two quick self-help tools + one real psychologist who works with it.
 // The tools themselves (components/wellness/quick-tools.js) load only when one opens.
 const load = (name) => dynamic(() => import("../wellness/quick-tools").then((m) => m[name]), { ssr: false, loading: () => <p className="fb-loading">Loading…</p> });
 const TOOLS = {
@@ -18,45 +19,49 @@ const TOOLS = {
 };
 const toolCss = () => import("../wellness/quick-tools").then((m) => m.QT_CSS);
 
+// each feeling has its own soft colour (the card + its answer) and always two quick tools, so the answer
+// below keeps one height whichever feeling is picked
 const FEELINGS = [
   {
-    id: "anxious", emoji: "😰", label: "Anxious", concern: "anxiety",
+    id: "anxious", emoji: "😰", label: "Anxious", concern: "anxiety", c: "#dbe8fb", cd: "#a9c6f0", ink: "#1e3a8a", soft: "#eef4fd",
     tools: [
       { href: "/breathe?p=box", kind: "breathing", title: "1-minute box breathing", desc: "Slow your breath, slow your heart.", time: "1 min" },
       { id: "grounding", title: "5-4-3-2-1 grounding", desc: "Come back to the present when thoughts race.", time: "2 min" },
     ],
   },
   {
-    id: "low", emoji: "😔", label: "Low", concern: "depression",
+    id: "low", emoji: "😔", label: "Low", concern: "depression", c: "#e6dcf8", cd: "#c7b5ef", ink: "#4c1d95", soft: "#f3eefc",
     tools: [
       { href: "/wellness-toolkit?tool=gratitude", title: "Gratitude jar", desc: "Write one small good thing from today.", time: "1 min" },
+      { id: "sounds", title: "Soft sounds to rest", desc: "Gentle rain or waves while you take it slow.", time: "Any time" },
     ],
   },
   {
-    id: "stressed", emoji: "😫", label: "Stressed", concern: "work-stress-burnout",
+    id: "stressed", emoji: "😫", label: "Stressed", concern: "work-stress-burnout", c: "#fbdcc2", cd: "#f1b88a", ink: "#9a3412", soft: "#fdf0e4",
     tools: [
       { href: "/breathe?p=box", kind: "breathing", title: "Box breathing", desc: "A reset between meetings.", time: "1 min" },
       { id: "sounds", title: "Calming sounds", desc: "Rain, waves or wind to focus or unwind.", time: "Any time" },
     ],
   },
   {
-    id: "angry", emoji: "😤", label: "Angry", concern: "anger",
+    id: "angry", emoji: "😤", label: "Angry", concern: "anger", c: "#f9d3dd", cd: "#eea7bb", ink: "#9f1239", soft: "#fdeef2",
     tools: [
       { href: "/breathe?p=478", kind: "breathing", title: "4-7-8 calm-down breath", desc: "Cool down before you react.", time: "1 min" },
       { id: "grounding", title: "Pause & ground", desc: "Step out of the heat of the moment.", time: "2 min" },
     ],
   },
   {
-    id: "sleep", emoji: "😴", label: "Can't sleep", concern: "stress",
+    id: "sleep", emoji: "😴", label: "Can't sleep", concern: "stress", c: "#d9dcf7", cd: "#b3b9ee", ink: "#3730a3", soft: "#eef0fc",
     tools: [
       { id: "sounds", title: "Sleep sounds", desc: "Soft rain or brown noise, with a sleep timer.", time: "Any time" },
       { href: "/breathe?p=478", kind: "breathing", title: "4-7-8 breathing", desc: "A classic to wind down in bed.", time: "3 min" },
     ],
   },
   {
-    id: "hurt", emoji: "💔", label: "Hurt by someone", concern: "relationships",
+    id: "hurt", emoji: "💔", label: "Hurt by someone", concern: "relationships", c: "#f8d6d1", cd: "#eeb0a6", ink: "#9b2c2c", soft: "#fcefed",
     tools: [
       { href: "/wellness-toolkit?tool=couple", title: "Say it calmly", desc: "Turn hurt into an \"I feel…\" sentence.", time: "3 min" },
+      { href: "/breathe?p=478", kind: "breathing", title: "Settle before you reply", desc: "One slow breath so pain doesn't do the talking.", time: "1 min" },
     ],
   },
 ];
@@ -111,9 +116,47 @@ function Modal({ tool, concern, count, onClose }) {
   );
 }
 
-// stats: concernStats(...).bySlug from pages/index.js (counts / fees per concern)
-// week: concernStats(...).week — weekly openings, for "available today"
-export default function FeelBetter({ stats = null, week = null }) {
+const TICK = "M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9 1.2 2.7-2.3 1.9-.3 3-2.9.6-1.6 2.6-2.8-1-2.6 1.4-2-2.3-3-.3-.6-2.9-2.6-1.6 1-2.8L1.5 12l1.8-2.4-.2-3 2.8-1 1.6-2.6 2.9.7z";
+const STARS = "M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z";
+
+// one real psychologist per feeling: the first with a photo from that concern's list (already sorted: CYT top
+// picks first, then the most reviewed), skipping anyone already shown for an earlier feeling so each feeling
+// shows a different face
+function pickPros(stats, people) {
+  const used = new Set(); const out = {};
+  for (const x of FEELINGS) {
+    const ids = (stats?.[x.concern]?.ids || []).filter((i) => people[i]?.user?.profile);
+    const i = ids.find((k) => !used.has(k)) ?? ids[0];
+    if (i !== undefined) { used.add(i); out[x.id] = people[i]; }
+  }
+  return out;
+}
+
+function ProCard({ t }) {
+  const r = (t.reviews || []).filter((x) => x?.rating);
+  const avg = r.length ? r.reduce((a, x) => a + Number(x.rating), 0) / r.length : 0;
+  const fee = t.fees?.[0]?.formats?.[0]?.fee;
+  const name = t.user?.name || "Psychologist";
+  const src = `${imagePath}/${t.user.profile}`;
+  return (
+    <div className="fb-pro">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={thumb(src, 128)} srcSet={thumbSet(src, 128, 256)} alt={name} width="60" height="60" loading="lazy" decoding="async" />
+      <div className="fb-pro-t">
+        <Link href={profilePath(t)} className="fb-pro-name"><span>{name}</span><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d={TICK} fill="#1d9bf0" /><path d="M8 12.2l2.6 2.6L16.2 9" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
+        <small><b>{t.profile_type || "Psychologist"}</b>{avg ? <> · <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d={STARS} fill="#e3a83a" /></svg> {avg.toFixed(1)} ({r.length})</> : <> · <em>New</em></>}{fee ? <> · from ₹{Number(fee).toLocaleString("en-IN")}</> : null}</small>
+      </div>
+      <div className="fb-pro-btns">
+        <Link href={profilePath(t)} className="fb-btn fb-btn-line">View profile<span className="fb-sr"> of {name}</span></Link>
+        <Link href={bookPath(t)} className="fb-btn fb-btn-book">Book<span className="fb-sr"> with {name}</span></Link>
+      </div>
+    </div>
+  );
+}
+
+// stats: concernStats(...).bySlug from pages/index.js (counts / fees / sorted ids per concern)
+// week: concernStats(...).week — weekly openings, for "available today"; people: the same list the ids point into
+export default function FeelBetter({ stats = null, week = null, people = [] }) {
   const [feel, setFeel] = useState("anxious");
   // the clock only after mount, so server and browser HTML match
   const [now, setNow] = useState(null);
@@ -121,72 +164,102 @@ export default function FeelBetter({ stats = null, week = null }) {
   const [open, setOpen] = useState(null); // { tool, concern }
   const f = FEELINGS.find((x) => x.id === feel);
   const s = stats?.[f.concern];
-  const faces = s?.faces || [];
-  const extra = Math.max(0, (s?.count || 0) - faces.length);
   const today = availableToday(s?.ids, week, now);
-
+  const pros = useMemo(() => pickPros(stats, people), [stats, people]);
+  const pro = pros[f.id] || null;
   const [kindT, kindS] = KIND[f.id];
+
+  const railRef = useRef(null);
+  const detailRef = useRef(null);
+  const pick = (id, el) => {
+    if (id === feel) return;
+    setFeel(id);
+    // keep the tapped card fully in view in the rail, then show the answer if it's below the screen
+    const rail = railRef.current;
+    if (rail && el && rail.scrollWidth > rail.clientWidth + 4) {
+      const left = el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+    requestAnimationFrame(() => {
+      const d = detailRef.current;
+      if (!d) return;
+      const r = d.getBoundingClientRect();
+      if (r.top > window.innerHeight - 140) window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: "smooth" });
+    });
+  };
+  const nudge = (dir) => { const rail = railRef.current; if (rail) rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: "smooth" }); };
+
   return (
     <section className="fb-sec" aria-labelledby="fb-h">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      {/* a full-width band in two halves: the question on the left, our answer on the right */}
-      <div className="fb-band">
-        <div className="fb-ask">
-          <p className="fb-eyebrow">Free · no sign-up · private</p>
-          <h2 id="fb-h" className="fb-title">How are you <span>feeling</span> right now?</h2>
-          <p className="fb-sub">Whatever it is, it's okay to feel it. Tap the one closest to you — we'll share a small step that helps right now, and people who can help for longer.</p>
-          <div className="fb-feelings" role="tablist" aria-label="How are you feeling">
-            {FEELINGS.map((x) => (
-              <button key={x.id} type="button" role="tab" aria-selected={feel === x.id} className={feel === x.id ? "on" : ""} onClick={() => setFeel(x.id)}>
-                <span aria-hidden="true">{x.emoji}</span>{x.label}
-              </button>
-            ))}
+      <div className="container">
+        <div className="fb-head">
+          <div>
+            <p className="fb-eyebrow">Free · no sign-up · private</p>
+            <h2 id="fb-h" className="fb-title">How are you <span>feeling</span> right now?</h2>
+            <p className="fb-sub">Whatever it is, it's okay to feel it. Tap the one closest to you — we'll share a small step that helps right now, and people who can help for longer.</p>
           </div>
-          <p className="fb-sos">
-            <span className="fb-orb" aria-hidden="true"><i /><b>🫁</b></span>
-            <span><b>Panic attack right now?</b> <button type="button" onClick={() => setOpen({ tool: { id: "sos", title: "30-second SOS" }, concern: "anxiety" })}>Try a 30-second reset</button> or call <a href="tel:18008914416">Tele-MANAS 1800-89-14416</a> (free, 24×7).</span>
-          </p>
+          <div className="fb-arrows">
+            <button type="button" onClick={() => nudge(-1)} aria-label="Scroll feelings left"><i className="feather-chevron-left" aria-hidden="true" /></button>
+            <button type="button" onClick={() => nudge(1)} aria-label="Scroll feelings right"><i className="feather-chevron-right" aria-hidden="true" /></button>
+          </div>
         </div>
 
-        <div className="fb-answer" role="tabpanel" aria-live="polite">
-          <div className="fb-kind" key={f.id}>
-            <span className="fb-big" aria-hidden="true">{f.emoji}</span>
-            <div><b>{kindT}</b><span>{kindS}</span></div>
-          </div>
-          <p className="fb-lbl">Try this now</p>
-          <div className="fb-steps">
-            {f.tools.map((t) => {
-              const inner = (
-                <>
-                  <span className="fb-ic" aria-hidden="true"><i className={`feather-${t.id === "breathing" || t.kind === "breathing" ? "wind" : t.id === "grounding" ? "anchor" : t.id === "sounds" ? "headphones" : "edit-3"}`} /></span>
-                  <span className="fb-st"><b>{t.title}</b><small>{t.desc}</small></span>
-                  <span className="fb-time">{t.time}</span>
-                  <i className="feather-arrow-right fb-arr" aria-hidden="true" />
-                </>
-              );
-              return t.href
-                ? <Link key={t.title} href={t.href} className="fb-step">{inner}</Link>
-                : <button key={t.title} type="button" className="fb-step" onClick={() => setOpen({ tool: t, concern: f.concern })}>{inner}</button>;
-            })}
-          </div>
-          <p className="fb-lbl">Talk to someone who understands</p>
-          <div className="fb-people">
-            {faces.length > 0 && (
-              <span className="fb-faces" aria-hidden="true">
-                {faces.map((x) => (
-                  <img key={x.profile} src={thumb(`${imagePath}/${x.profile}`, 64)} srcSet={thumbSet(`${imagePath}/${x.profile}`, 64, 128)} alt={x.name || "Psychologist"} width="40" height="40" loading="lazy" />
-                ))}
-                {extra > 0 && <em>+{extra}</em>}
-              </span>
-            )}
-            <span className="fb-pp-t">
-              <b>{s?.count ? `${s.count} psychologists` : "Psychologists"} for {LABELS[f.concern]}</b>
-              <small>{today > 0 ? <><i className="fb-dot" />{today} free today</> : "Online & in person"}{s?.minFee ? <> · from ₹{s.minFee.toLocaleString("en-IN")}</> : null}</small>
-            </span>
-            <Link href={`/therapy-for/${f.concern}`} className="fb-pp-btn">See who can help <i className="feather-arrow-right" aria-hidden="true" /></Link>
-          </div>
-          <p className="fb-more"><Link href="/breathe">9 guided breathing exercises <i className="feather-arrow-right" aria-hidden="true" /></Link> · More free tools — mood tracker, gratitude jar, calming sounds: <Link href="/wellness-toolkit">Wellness Toolkit <i className="feather-arrow-right" aria-hidden="true" /></Link></p>
+        <div className="fb-rail" ref={railRef} role="tablist" aria-label="How are you feeling">
+          {FEELINGS.map((x) => {
+            const on = x.id === feel;
+            return (
+              <button key={x.id} type="button" role="tab" aria-selected={on} aria-controls="fb-answer" className={`fb-card${on ? " on" : ""}`}
+                style={{ "--c": x.c, "--cd": x.cd, "--ink": x.ink }} onClick={(e) => pick(x.id, e.currentTarget)}>
+                <span className="fb-em" aria-hidden="true">{x.emoji}</span>
+                <b>{x.label}</b>
+                <small>{KIND[x.id][1]}</small>
+                <span className="fb-go">{on ? <>Showing below <i className="feather-arrow-down" aria-hidden="true" /></> : <>Tap to see what helps <i className="feather-arrow-right" aria-hidden="true" /></>}</span>
+              </button>
+            );
+          })}
         </div>
+        <div className="fb-dots" aria-hidden="true">{FEELINGS.map((x) => <i key={x.id} className={x.id === feel ? "on" : ""} />)}</div>
+
+        <div className="fb-detail" id="fb-answer" ref={detailRef} role="tabpanel" aria-live="polite" key={f.id} style={{ "--ink": f.ink, "--soft": f.soft }}>
+          <p className="fb-kind"><b>{kindT}</b> {kindS}</p>
+          <div className="fb-col">
+            <p className="fb-lbl">Try this now · {f.label}</p>
+            <div className="fb-steps">
+              {f.tools.map((t) => {
+                const breath = t.id === "breathing" || t.kind === "breathing";
+                const inner = (
+                  <>
+                    <span className={`fb-ic${breath ? " fb-ic-breath" : ""}`} aria-hidden="true">{breath ? null : <i className={`feather-${t.id === "grounding" ? "anchor" : t.id === "sounds" ? "headphones" : "edit-3"}`} />}</span>
+                    <span className="fb-st"><b>{t.title}</b><small>{t.desc}</small></span>
+                    <span className="fb-time">{t.time}</span>
+                    <i className="feather-arrow-right fb-arr" aria-hidden="true" />
+                  </>
+                );
+                return t.href
+                  ? <Link key={t.title} href={t.href} className="fb-step">{inner}</Link>
+                  : <button key={t.title} type="button" className="fb-step" onClick={() => setOpen({ tool: t, concern: f.concern })}>{inner}</button>;
+              })}
+            </div>
+          </div>
+          <div className="fb-col">
+            <p className="fb-lbl">Talk to someone who understands</p>
+            {/* one box the same height as the two tools: the psychologist on top, "see all" at the bottom */}
+            <div className="fb-pro-box">
+              {pro ? <ProCard t={pro} /> : null}
+              <p className="fb-all">
+                <Link href={`/therapy-for/${f.concern}`}>See all {s?.count ? `${s.count} psychologists` : "psychologists"} for {LABELS[f.concern]} <i className="feather-arrow-right" aria-hidden="true" /></Link>
+                <small>{today > 0 ? <><i className="fb-dot" />{today} free today</> : "Online & in person"}{s?.minFee ? <> · from ₹{s.minFee.toLocaleString("en-IN")}</> : null}</small>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="fb-sos">
+          <span className="fb-orb" aria-hidden="true"><i /><b>🫁</b></span>
+          <span><b>Panic attack right now?</b> <button type="button" onClick={() => setOpen({ tool: { id: "sos", title: "30-second SOS" }, concern: "anxiety" })}>Try a 30-second reset</button> or call <a href="tel:18008914416">Tele-MANAS 1800-89-14416</a> (free, 24×7).</span>
+        </p>
+        <p className="fb-more"><Link href="/breathe">9 guided breathing exercises <i className="feather-arrow-right" aria-hidden="true" /></Link> · More free tools — mood tracker, gratitude jar, calming sounds: <Link href="/wellness-toolkit">Wellness Toolkit <i className="feather-arrow-right" aria-hidden="true" /></Link></p>
       </div>
 
       {open && <Modal tool={open.tool} concern={open.concern} count={stats?.[open.concern]?.count} onClose={() => setOpen(null)} />}
@@ -195,29 +268,83 @@ export default function FeelBetter({ stats = null, week = null }) {
 }
 
 const CSS = `
-/* full-width band (like the Cycle & Mood and "Not sure where to start?" sections): left = the question on soft green,
-   right = our answer on white. Content lines up with .container (same --g as LeadCard full) */
-.fb-sec { --g: 20px; position: relative; isolation: isolate; background: #fff; border-top: 1px solid #e3ece5; }
-@media (min-width: 601px) and (max-width: 1023px) { .fb-sec { --g: 40px; } }
-@media (min-width: 1024px) { .fb-sec { --g: max(clamp(40px, 4.5vw, 56px), calc((100% - 1380px) / 2 + 40px)); } }
-@media (min-width: 1300px) { .fb-sec { --g: max(40px, calc((100% - 1380px) / 2 + 40px)); } }
-.fb-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.fb-ask { position: relative; overflow: hidden; isolation: isolate; padding: 64px 48px 56px var(--g); background: linear-gradient(160deg, #eaf4ec 0%, #e1efe4 55%, #d6eadb 100%); }
-.fb-ask::before { content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; right: -150px; top: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(227,168,58,.22), rgba(227,168,58,0) 68%); }
-.fb-ask::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; left: -120px; bottom: -130px; border-radius: 50%; border: 40px solid rgba(30,122,76,.06); }
-.fb-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #94600c; }
+/* Swipe feeling cards (2026-11-29): six pastel feeling cards — all six in a row on desktop, a swipe rail on
+   iPad/phone. The picked card gets a ring; its two quick tools + one real psychologist show below. */
+.fb-sec { position: relative; padding: 72px 0 60px; background: linear-gradient(180deg, #f1f7f3 0%, #fbf7ef 100%); border-top: 1px solid #e3ece5; }
+.fb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 28px; margin-bottom: 22px; }
+.fb-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a5a0b; }
 .fb-eyebrow::before { content: ""; width: 26px; height: 2px; background: #e3a83a; }
-.fb-title { font-size: clamp(28px, 3vw, 40px); font-weight: 800; color: #0b1712; margin: 0 0 12px; line-height: 1.12; letter-spacing: -.02em; }
+.fb-title { font-size: clamp(1.95rem, 3.6vw, 2.9rem); font-weight: 800; color: #0b1712; margin: 0 0 10px; line-height: 1.12; letter-spacing: -.02em; }
 .fb-title span { color: #1e7a4c; }
-.fb-sub { color: #3f5249; font-size: 16px; line-height: 1.65; margin: 0 0 24px; padding: 0; max-width: 52ch; }
-.fb-feelings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
-.fb-feelings button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 12px 8px; border-radius: 18px; border: 1.5px solid rgba(30,122,76,.14); background: rgba(255,255,255,.75); color: #1f3d30; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.2;
-  transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.fb-feelings button span { font-size: 30px; line-height: 1; }
-.fb-feelings button:hover { transform: translateY(-2px); background: #fff; border-color: rgba(30,122,76,.35); }
-.fb-feelings button.on { background: #fff; border-color: #1e7a4c; box-shadow: 0 0 0 3px rgba(30,122,76,.14), 0 14px 26px -16px rgba(20,83,45,.6); color: #14532d; }
-.fb-feelings button:focus-visible { outline: 2px solid #e3a83a; outline-offset: 2px; }
-.fb-sos { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; padding: 0; max-width: 560px; font-size: 13.5px; color: #4b5b53; line-height: 1.55; }
+.fb-sub { color: #4b5d53; font-size: 16px; line-height: 1.6; margin: 0; padding: 0; max-width: 60ch; }
+.fb-arrows { display: none; gap: 10px; flex: none; }
+.fb-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #d6e2da; background: #fff; color: #14532d; font-size: 18px; display: grid; place-items: center; cursor: pointer; transition: background .2s ease, color .2s ease, transform .15s ease; }
+.fb-arrows button:hover { background: #14532d; color: #fff; border-color: #14532d; }
+.fb-arrows button:active { transform: scale(.92); }
+
+.fb-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 4px 2px 6px; }
+.fb-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 16px 16px 14px; border-radius: 22px; background: var(--c); border: 1px solid var(--cd); color: #0b1712; font: inherit; text-align: left; cursor: pointer;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; -webkit-tap-highlight-color: transparent; }
+.fb-card:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -22px rgba(15,23,42,.5); }
+.fb-card:active { transform: scale(.98); }
+.fb-card.on { box-shadow: 0 0 0 3px var(--ink), 0 18px 30px -22px rgba(15,23,42,.5); }
+.fb-card:focus-visible { outline: 3px solid #e3a83a; outline-offset: 3px; }
+.fb-em { font-size: 36px; line-height: 1; transition: transform .3s ease; }
+.fb-card.on .fb-em, .fb-card:hover .fb-em { transform: scale(1.1) rotate(-4deg); }
+.fb-card b { font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.fb-card small { font-size: 13px; line-height: 1.45; color: #3c4a43; }
+.fb-go { margin-top: auto; padding-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.fb-dots { display: none; justify-content: center; gap: 6px; margin: 8px 0 0; }
+.fb-dots i { width: 6px; height: 6px; border-radius: 999px; background: #c9d6cd; transition: width .3s ease, background .3s ease; }
+.fb-dots i.on { width: 20px; background: #1e7a4c; }
+
+.fb-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; align-items: stretch; margin-top: 24px; animation: fbIn .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fbIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+.fb-lbl { margin: 0 0 10px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5f6f66; }
+.fb-kind { grid-column: 1 / -1; margin: 0 0 16px; padding: 0; font-size: 15px; line-height: 1.5; color: #3c4a43; }
+.fb-col { display: flex; flex-direction: column; min-width: 0; }
+.fb-kind b { color: #0b1712; }
+.fb-steps { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 10px; }
+.fb-step { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid #e3ebe5; background: #fff; text-align: left; font: inherit; cursor: pointer; color: #0b1712 !important; text-decoration: none !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.fb-step::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--ink); transform: scaleY(0); transition: transform .25s ease; }
+@media (hover: hover) { .fb-step:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(15,23,42,.5); border-color: #d3ddd6; } .fb-step:hover::before { transform: scaleY(1); } .fb-step:hover .fb-arr { transform: translateX(3px); } }
+.fb-step:active { transform: scale(.98); }
+.fb-step:focus-visible { outline: 3px solid #1e7a4c; outline-offset: 2px; }
+.fb-ic { position: relative; width: 42px; height: 42px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--soft); color: var(--ink); font-size: 19px; }
+.fb-ic-breath::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px solid var(--ink); animation: fbBreathe 4s ease-in-out infinite; }
+.fb-st { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.fb-st b { font-size: 15px; font-weight: 800; }
+.fb-st small { font-size: 12.5px; color: #5b6b63; line-height: 1.4; }
+.fb-time { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: #8a5a0b; background: #fbefd3; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.fb-arr { flex: none; color: var(--ink); font-size: 17px; transition: transform .2s ease; }
+
+.fb-pro-box { flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-radius: 16px; background: #fff; border: 1px solid #e3ebe5; overflow: hidden; }
+.fb-pro { flex: 1; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 14px; }
+.fb-pro img { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; object-position: center 22%; display: block; background: #eef3ef; }
+.fb-pro-t { min-width: 0; display: grid; gap: 2px; }
+.fb-pro-name { display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 800; color: #0b1712 !important; text-decoration: none !important; min-width: 0; }
+.fb-pro-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-pro-name svg { flex: none; }
+.fb-pro-t small { display: block; font-size: 12.5px; line-height: 1.45; color: #55665c; }
+.fb-pro-t small b { color: #14532d; }
+.fb-pro-t small svg { vertical-align: -1px; }
+.fb-pro-t small em { font-style: normal; font-weight: 800; color: #8a5a0b; }
+.fb-pro-btns { display: flex; gap: 8px; }
+.fb-btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 14px; border-radius: 11px; font-size: 13.5px; font-weight: 800; text-decoration: none !important; white-space: nowrap; transition: background .2s ease, transform .15s ease; }
+.fb-btn:active { transform: scale(.96); }
+.fb-btn-book { background: #14532d; color: #fff !important; } .fb-btn-book:hover { background: #0f3d24; }
+.fb-btn-book::after { content: "→"; margin-left: 6px; transition: transform .2s ease; } .fb-btn-book:hover::after { transform: translateX(3px); }
+.fb-btn-line { background: #fff; color: #14532d !important; border: 1.5px solid #14532d; } .fb-btn-line:hover { background: #eef6f1; }
+.fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fb-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0; padding: 11px 14px; border-top: 1px solid #eef2ef; background: #fafcfb; }
+.fb-all a { color: #1e7a4c !important; font-weight: 800; font-size: 14px; text-decoration: none !important; }
+.fb-all a i { transition: transform .2s ease; display: inline-block; } .fb-all a:hover i { transform: translateX(3px); }
+.fb-all small { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #55665c; }
+.fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: fbPulse 1.8s infinite; }
+@keyframes fbPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+.fb-sos { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; padding: 12px 16px; border-radius: 16px; background: #fff7ed; border: 1px solid #fed7aa; font-size: 13.5px; color: #4b5b53; line-height: 1.55; }
 .fb-sos b { color: #7c2d12; }
 .fb-sos button { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: #c2410c; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .fb-sos a { color: #7c2d12 !important; font-weight: 800; white-space: nowrap; }
@@ -225,38 +352,7 @@ const CSS = `
 .fb-orb i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(234,88,12,.28), rgba(234,88,12,.05) 70%); animation: fbBreathe 6s ease-in-out infinite; }
 .fb-orb b { position: relative; width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 15px; }
 @keyframes fbBreathe { 0%, 100% { transform: scale(.75); opacity: .6; } 50% { transform: scale(1); opacity: 1; } }
-
-.fb-answer { padding: 64px var(--g) 56px 56px; background: linear-gradient(180deg, #fff, #f8fbf9); display: flex; flex-direction: column; }
-.fb-kind { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; background: #f3f9f5; border: 1px solid #e0eee5; animation: fbIn .35s ease; }
-@keyframes fbIn { from { opacity: 0; transform: translateY(6px); } }
-.fb-big { font-size: 44px; line-height: 1; flex: none; }
-.fb-kind b { display: block; font-size: 20px; font-weight: 800; color: #0b1712; letter-spacing: -.01em; }
-.fb-kind div > span { display: block; font-size: 14.5px; color: #4b5b53; line-height: 1.5; margin-top: 2px; }
-.fb-lbl { margin: 22px 0 10px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6b7c73; }
-.fb-steps { display: grid; gap: 10px; }
-.fb-step { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid #e3ece6; background: #fff; text-align: left; font: inherit; cursor: pointer; color: #0b1712 !important; text-decoration: none !important;
-  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
-.fb-step:hover { border-color: #a7d7b8; transform: translateX(3px); box-shadow: 0 12px 24px -20px rgba(11,52,30,.6); }
-.fb-step:focus-visible { outline: 3px solid #1e7a4c; outline-offset: 2px; }
-.fb-ic { width: 42px; height: 42px; border-radius: 13px; flex: none; display: grid; place-items: center; background: #e7f6ec; color: #1e7a4c; font-size: 19px; }
-.fb-st { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.fb-st b { font-size: 15.5px; font-weight: 800; }
-.fb-st small { font-size: 13px; color: #5b6b63; line-height: 1.4; }
-.fb-time { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: #8a5a0b; background: #fbefd3; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
-.fb-arr { flex: none; color: #1e7a4c; font-size: 17px; }
-.fb-people { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 18px; border-radius: 18px; color: #fff; background: linear-gradient(140deg, #1e7a4c 0%, #14532d 55%, #0f3f24 100%); box-shadow: 0 18px 32px -24px rgba(11,52,30,.9); }
-.fb-faces { display: inline-flex; align-items: center; flex: none; }
-.fb-faces img, .fb-faces em { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #1a6e44; margin-left: -10px; background: #e8f3ec; object-fit: cover; }
-.fb-faces img:first-child { margin-left: 0; }
-.fb-faces em { display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 900; color: #3b2604; background: #ecc77d; }
-.fb-pp-t { flex: 1; min-width: 160px; display: grid; gap: 2px; }
-.fb-pp-t b { font-size: 15.5px; font-weight: 800; }
-.fb-pp-t small { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255,255,255,.82); }
-.fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: fbPulse 1.8s infinite; }
-@keyframes fbPulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
-.fb-pp-btn { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 12px; background: #ecc77d; color: #3b2604 !important; font-size: 14px; font-weight: 800; text-decoration: none !important; white-space: nowrap; transition: background .2s ease; }
-.fb-pp-btn:hover { background: #f5d595; }
-.fb-more { margin: 16px 0 0; padding: 0; font-size: 13.5px; color: #5b6b63; }
+.fb-more { margin: 14px 0 0; padding: 0; font-size: 13.5px; color: #5b6b63; }
 .fb-more a { color: #1e7a4c; font-weight: 800; text-decoration: none; white-space: nowrap; }
 
 .fb-modal-wrap { position: fixed; inset: 0; z-index: 2147483100; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -270,33 +366,33 @@ const CSS = `
 .fb-modal-foot a { color: #1e7a4c; font-weight: 800; font-size: 14px; text-decoration: none; }
 .fb-loading { text-align: center; color: #94a3b8; padding: 30px 0; margin: 0; }
 
-@media (max-width: 1023px) {
-  .fb-band { grid-template-columns: minmax(0, 1fr); }
-  .fb-ask { padding: 48px var(--g) 32px; }
-  .fb-feelings { max-width: none; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fb-answer { padding: 28px var(--g) 44px; }
+/* iPad + phone (and small laptops): the cards become a swipe rail with the next card peeking in */
+@media (max-width: 1199px) {
+  .fb-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; gap: 12px; margin: 0 -16px; padding: 4px 16px 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .fb-rail::-webkit-scrollbar { display: none; }
+  .fb-card { flex: 0 0 232px; scroll-snap-align: start; }
+  .fb-dots { display: flex; }
 }
+@media (min-width: 768px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) { .fb-arrows { display: flex; } }
+@media (max-width: 1023px) and (min-width: 768px) { .fb-detail { gap: 18px; } .fb-pro { grid-template-columns: 56px minmax(0, 1fr); } .fb-pro img { width: 56px; height: 56px; } .fb-pro-btns { grid-column: 1 / -1; } .fb-pro-btns .fb-btn { flex: 1; } }
 @media (max-width: 767px) {
-  .fb-ask { padding: 40px var(--g) 26px; }
-  .fb-title { font-size: 27px; line-height: 1.2; }
-  .fb-sub { font-size: 15px; margin-bottom: 18px; }
-  .fb-feelings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .fb-feelings button { min-height: 78px; font-size: 13px; border-radius: 16px; }
-  .fb-feelings button span { font-size: 26px; }
-  .fb-sos { align-items: flex-start; font-size: 13px; }
-  .fb-answer { padding: 24px var(--g) 36px; }
-  .fb-kind { padding: 14px 16px; gap: 12px; }
-  .fb-big { font-size: 36px; }
-  .fb-kind b { font-size: 17px; }
-  .fb-kind div > span { font-size: 13.5px; }
-  .fb-step { padding: 12px 13px; gap: 11px; }
-  .fb-ic { width: 38px; height: 38px; }
-  .fb-st b { font-size: 14.5px; }
+  .fb-sec { padding: 48px 0 44px; }
+  .fb-head { margin-bottom: 16px; }
+  .fb-title { font-size: 26px; line-height: 1.22; margin-bottom: 8px; }
+  .fb-sub { font-size: 15px; }
+  .fb-card { flex-basis: 74%; padding: 14px; }
+  .fb-detail { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; }
+  .fb-kind { margin-bottom: 12px; font-size: 14.5px; }
+  .fb-col + .fb-col { margin-top: 20px; }
   .fb-time { display: none; }
-  .fb-people { padding: 14px; }
-  .fb-pp-btn { width: 100%; justify-content: center; }
-  .fb-modal-wrap { align-items: flex-end; padding: 0; }
-  .fb-modal { max-width: none; border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .fb-pro { grid-template-columns: 56px minmax(0, 1fr); padding: 12px; }
+  .fb-pro img { width: 56px; height: 56px; border-radius: 14px; }
+  .fb-pro-btns { grid-column: 1 / -1; margin-top: 6px; }
+  .fb-pro-btns .fb-btn { flex: 1; height: 40px; }
+  .fb-sos { align-items: flex-start; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .fb-feelings button, .fb-step { transition: none; } .fb-orb i, .fb-dot, .fb-kind { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fb-card, .fb-step, .fb-em, .fb-arr, .fb-btn, .fb-dots i { transition: none; }
+  .fb-detail, .fb-orb i, .fb-dot, .fb-ic-breath::after { animation: none; }
+}
 `;

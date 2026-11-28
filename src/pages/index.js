@@ -491,7 +491,7 @@ export default function HomePage({ initialBanner = [], initialTop = [], stats = 
         <Banner topTherapists={bannerTherapists} stats={stats} />
         <Specializations stats={concerns} />
         <TopTherapists people={people} visitorState={userState} total={stats?.count || people.length} />
-        <FeelBetter stats={concerns?.bySlug} week={concerns?.week} />
+        <FeelBetter stats={concerns?.bySlug} week={concerns?.week} people={people} />
         <CycleCarePromo />
         <LeadCard tag="Home" title="Not sure where to start? Talk to us" full />
         <HomeWorkshop isWhite={false} />
