@@ -95,10 +95,10 @@ export default function LeadCard({
         <div className="container lca-in">
           <div className="lca-copy">
             <p className="lca-eb">Free help · no charge</p>
-            <h2 id={`${nameId}-h`}>{t1}{t2 ? <><br /><span>{t2.replace(/\.?$/, ".")}</span></> : null}</h2>
+            <h2 id={`${nameId}-h`}><span className="lca-t1">{t1}</span>{t2 ? <><br className="lca-br" /> <span className="lca-t2">{t2.replace(/\.?$/, ".")}</span></> : null}</h2>
             <p className="lca-sub">A free call within 30 minutes to help you choose the right psychologist. A real person from our team, 9 AM – 9 PM.</p>
             <ul className="lca-trust">
-              <li>Verified psychologists</li><li>100% confidential</li><li>No obligation</li>
+              <li>Verified psychologists</li><li><span className="lca-long">100% </span>confidential</li><li>No obligation</li>
             </ul>
           </div>
           <div className="lca-side">
@@ -357,7 +357,7 @@ const AIRY_CSS = `
 .lca-eb { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a5a0b; }
 .lca-eb::before { content: ""; width: 26px; height: 2px; background: #e3a83a; }
 .lca h2 { margin: 0 0 18px; font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; color: #0b1712; }
-.lca h2 span { color: #1e7a4c; }
+.lca h2 .lca-t1 { color: #0b1712; }
 .lca-sub { margin: 0 0 22px; padding: 0; max-width: 46ch; font-size: 17px; line-height: 1.6; color: #3f5249; }
 .lca-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .lca-trust li { margin: 0; padding: 0; font-size: 13.5px; font-weight: 700; color: #3f5249; }
@@ -403,14 +403,26 @@ const AIRY_CSS = `
 .lca-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; }
 .lca-wa, .lca-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; border-radius: 13px; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
 .lca-wa { background: #25d366; color: #fff !important; } .lca-call { border: 1.5px solid #cfdcd4; color: #14532d !important; background: #fff; }
-@media (max-width: 991px) {
-  .lca { padding: 56px 0 52px; }
-  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .lca-side { max-width: 620px; }
+.lca h2 span.lca-t2 { color: #1e7a4c; }
+/* iPad (portrait + landscape, iPad Pro too): heading on one line across the top, form below */
+@media (min-width: 576px) and (max-width: 1199px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
+  .lca { padding: 60px 0 56px; }
+  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .lca-br { display: none; }
+  .lca h2 { white-space: nowrap; font-size: min(56px, calc((100vw - 96px) / 18.6)); margin-bottom: 14px; }
+  .lca-sub { max-width: 60ch; }
+  .lca-side { max-width: 640px; }
 }
 @media (max-width: 575px) {
   .lca { padding: 44px 0 40px; }
-  .lca h2 { font-size: 34px; }
+  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  /* phone: "Not sure where to start?" on line one, "Talk to us." on line two */
+  .lca h2 { font-size: min(34px, calc((100vw - 34px) / 12.4)); }
+  .lca h2 .lca-t1 { white-space: nowrap; }
+  .lca-trust { flex-wrap: nowrap; gap: 0 10px; }
+  .lca-trust li { font-size: min(13px, calc((100vw - 32px) / 28.5)); white-space: nowrap; }
+  .lca-trust li::before { margin-right: 4px; }
+  .lca-long { display: none; }
   .lca-sub { font-size: 15.5px; }
   .lca-form { gap: 18px; }
   .lca-field input:not([type=checkbox]) { font-size: 19px !important; }
