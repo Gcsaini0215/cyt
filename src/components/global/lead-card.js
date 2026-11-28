@@ -114,9 +114,7 @@ export default function LeadCard({
               </div>
             ) : (
               <form className="lca-form" onSubmit={submit} noValidate>
-                {online !== null && (
-                  <span className={`lca-status${online ? " on" : ""}`}><i aria-hidden="true" />{online ? "Team online now" : "Back at 9 AM — leave your number"}</span>
-                )}
+                {online && <span className="lca-status on"><i aria-hidden="true" />Team online now</span>}
                 <div className="lca-field">
                   <label htmlFor={nameId}>Your name</label>
                   <input id={nameId} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Priya" />
@@ -404,14 +402,19 @@ const AIRY_CSS = `
 .lca-wa, .lca-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; border-radius: 13px; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
 .lca-wa { background: #25d366; color: #fff !important; } .lca-call { border: 1.5px solid #cfdcd4; color: #14532d !important; background: #fff; }
 .lca h2 span.lca-t2 { color: #1e7a4c; }
-/* iPad (portrait + landscape, iPad Pro too): heading on one line across the top, form below */
-@media (min-width: 576px) and (max-width: 1199px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
+/* iPad portrait: heading on one line across the top, form below (iPad landscape = desktop left / right) */
+@media (min-width: 576px) and (max-width: 1023px) {
   .lca { padding: 60px 0 56px; }
   .lca-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .lca-br { display: none; }
   .lca h2 { white-space: nowrap; font-size: min(56px, calc((100vw - 96px) / 18.6)); margin-bottom: 14px; }
   .lca-sub { max-width: 60ch; }
   .lca-side { max-width: 640px; }
+}
+/* iPad landscape / small laptops: desktop left-right, a little tighter */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .lca-in { gap: 40px; }
+  .lca h2 { font-size: clamp(36px, 4.4vw, 50px); }
 }
 @media (max-width: 575px) {
   .lca { padding: 44px 0 40px; }

@@ -78,7 +78,14 @@ export default function App() {
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      const mobile = window.innerWidth < 992;
+      const w = window.innerWidth;
+      // iPad portrait (768–991): the bar is plain CSS sticky (always at the top, in the page flow) — no pin/unpin
+      // and no slide-in, which in iPad Safari showed the page above the bar while it switched (2026-11-29)
+      if (w >= 768 && w < 992) {
+        if (sticky) { sticky = false; setIsSticky(false); }
+        return;
+      }
+      const mobile = w < 992;
       if (!sticky) {
         const h = headerRef.current?.offsetHeight || 0;
         if (y > (mobile ? Math.max(MOB_PIN, h + 40) : Math.max(h, 60))) {
@@ -462,6 +469,7 @@ export default function App() {
         /* phones / iPad: not sticky near the top (it scrolls with the page so the hero heading is never under it);
            further down the bar pins itself (position: fixed + .nav-hold) and slides in — see MOB_PIN in the code */
         @media (max-width: 991px) { .rbt-header.rbt-header-10 { position: relative; top: 0; } }
+        @media (min-width: 768px) and (max-width: 991px) { .rbt-header.rbt-header-10 { position: sticky; top: 0; } }
         /* pinned: the bar itself is fixed and .nav-hold keeps its place, so the empty header box draws nothing */
         .rbt-header.rbt-header-10.header-sticky { border-bottom: 0 !important; box-shadow: none !important; }
 
