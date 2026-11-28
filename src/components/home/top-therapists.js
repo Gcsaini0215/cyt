@@ -34,7 +34,8 @@ const STAR = "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9
 const Tick = ({ s = 17 }) => <svg viewBox="0 0 24 24" width={s} height={s} fill="#1d9bf0" style={{ flexShrink: 0 }} aria-hidden="true"><path d={TICK} /></svg>;
 const Stars = ({ n }) => <span className="tt-stars" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <svg key={i} viewBox="0 0 24 24" width="14" height="14" fill={i <= Math.round(n) ? "#e3a83a" : "#d9e0dc"}><path d={STAR} /></svg>)}</span>;
 // soft colours for the spotlight, a different one for each therapist
-const PASTELS = [["#e3f4e9", "#bfe3cc"], ["#e4effb", "#c3d9f2"], ["#fdebdc", "#f4ceaa"], ["#fbe6ee", "#f1c6d6"], ["#fff4cc", "#f1dd8c"], ["#ece7fb", "#d2c7f3"]];
+// strong pastels: the colour lives on the card only (nothing spills behind it)
+const PASTELS = [["#bfe6cc", "#9dd3b1"], ["#c9ddf6", "#a7c5ec"], ["#f8d2ad", "#eeb684"], ["#f6c9d9", "#eaa6bf"], ["#f8d97f", "#ecc35c"], ["#d9cff6", "#bcaef0"]];
 
 function useView(t) {
   const r = ratingOf(t);
@@ -44,11 +45,11 @@ function useView(t) {
   return { r, name, photo, initials, fee: getMinFee(t.fees), exp: expLabel(t.year_of_exp), langs: split(t.language_spoken).slice(0, 2).join(", "), href: profilePath(t), book: bookPath(t) };
 }
 
-function Photo({ v, w, h, cls }) {
+function Photo({ v, w, h, cls, eager }) {
   const [broken, setBroken] = useState(false);
   return v.photo && !broken
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img className={cls} src={thumb(v.photo, w > 300 ? 640 : 256, 80)} srcSet={`${thumb(v.photo, w > 300 ? 640 : 256, 80)} 1x, ${thumb(v.photo, w > 300 ? 828 : 384, 80)} 2x`} alt={v.name} loading="lazy" decoding="async" width={w} height={h} onError={() => setBroken(true)} />
+    ? <img className={cls} src={thumb(v.photo, w > 300 ? 640 : 256, 80)} srcSet={`${thumb(v.photo, w > 300 ? 640 : 256, 80)} 1x, ${thumb(v.photo, w > 300 ? 828 : 384, 80)} 2x`} alt={v.name} loading={eager ? "eager" : "lazy"} decoding="async" width={w} height={h} onError={() => setBroken(true)} />
     : <span className={`${cls} tt-init`} aria-hidden="true"><span>{v.initials || "C"}</span></span>;
 }
 
@@ -57,14 +58,14 @@ function Spotlight({ t, color }) {
   const v = useView(t);
   return (
     <article className="tt-spot" style={{ "--p": color[0], "--pd": color[1] }} key={t._id}>
-      <div className="tt-spot-frame"><Photo v={v} w={260} h={310} cls="tt-spot-img" /></div>
+      <div className="tt-spot-frame"><Photo v={v} w={260} h={310} cls="tt-spot-img" eager /></div>
       <div className="tt-spot-t">
         <span className="tt-tag">{v.r ? <><svg viewBox="0 0 24 24" width="13" height="13" fill="#e3a83a" aria-hidden="true"><path d={STAR} /></svg> {v.r.avg.toFixed(1)} from {v.r.count} review{v.r.count > 1 ? "s" : ""}</> : "Verified psychologist"}</span>
         <Link href={v.href} className="tt-spot-name"><span>{v.name}</span><Tick s={20} /></Link>
         <p className="tt-spot-role">{t.profile_type || "Mental Health Professional"}</p>
-        {(v.langs || v.exp) && <p className="tt-spot-lang">{v.langs ? `Speaks ${v.langs}` : ""}{v.exp ? <span className="tt-exp">{v.langs ? " " : ""}({v.exp} exp)</span> : null}</p>}
-        {v.r && <p className="tt-spot-rate"><Stars n={v.r.avg} /> <b>{v.r.avg.toFixed(1)}</b> ({v.r.count})</p>}
-        {v.fee ? <p className="tt-spot-fee">Session from <b>₹{v.fee.toLocaleString("en-IN")}</b></p> : null}
+        <p className="tt-spot-lang">{v.langs ? `Speaks ${v.langs}` : "Online sessions"}{v.exp ? <span className="tt-exp"> ({v.exp} exp)</span> : null}</p>
+        <p className="tt-spot-rate">{v.r ? <><Stars n={v.r.avg} /> <b>{v.r.avg.toFixed(1)}</b> ({v.r.count})</> : <><b className="tt-new">New</b> on Choose Your Therapist</>}</p>
+        <p className="tt-spot-fee">{v.fee ? <>Session from <b>₹{v.fee.toLocaleString("en-IN")}</b></> : "See fees on profile"}</p>
         <div className="tt-btns">
           <Link href={v.book} className="tt-btn tt-btn-book">Book now<span className="tt-sr"> with {v.name}</span></Link>
           <Link href={v.href} className="tt-btn tt-btn-line">View profile<span className="tt-sr"> of {v.name}</span></Link>
@@ -159,8 +160,39 @@ export default function TopTherapists({ people = [], visitorState = null, total 
   }, [hasAny]);
   const go = (n) => setIdx((n + shown.length) % Math.max(1, shown.length));
   const at = shown.length ? idx % shown.length : 0;
-  const paused = hover || !inView;
-  const touchX = useRef(null);
+  // pause while the page is being scrolled, so the card never changes under the visitor's finger
+  const [scrolling, setScrolling] = useState(false);
+  useEffect(() => {
+    let t = 0; let on = false;
+    const onScroll = () => {
+      if (!on) { on = true; setScrolling(true); }
+      clearTimeout(t); t = setTimeout(() => { on = false; setScrolling(false); }, 900);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(t); };
+  }, []);
+  const paused = hover || !inView || scrolling;
+  // finger drag: the card follows the finger sideways (vertical scroll stays with the page)
+  const touch = useRef(null);
+  const dragRef = useRef(null);
+  const onTouchStart = (e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, h: null }; setHover(true); };
+  const onTouchMove = (e) => {
+    const s = touch.current; const el = dragRef.current; if (!s || !el) return;
+    const dx = e.touches[0].clientX - s.x; const dy = e.touches[0].clientY - s.y;
+    if (s.h === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) s.h = Math.abs(dx) > Math.abs(dy);
+    if (s.h) { el.style.transition = "none"; el.style.transform = `translate3d(${dx * 0.45}px,0,0)`; el.style.opacity = String(1 - Math.min(Math.abs(dx) / 900, 0.25)); }
+  };
+  const onTouchEnd = (e) => {
+    const s = touch.current; const el = dragRef.current; touch.current = null; setHover(false);
+    if (el) { el.style.transition = "transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s ease"; el.style.transform = ""; el.style.opacity = ""; }
+    if (!s || !s.h) return;
+    const dx = e.changedTouches[0].clientX - s.x;
+    if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
+  };
+  // load the next therapist's photo in advance, so the change is instant
+  const upNext = shown.length > 1 ? shown[(at + 1) % shown.length] : null;
+  const upNextPhoto = upNext?.user?.profile ? thumb(`${imagePath}/${upNext.user.profile}`, 640, 80) : "";
+  useEffect(() => { if (upNextPhoto) { const im = new Image(); im.src = upNextPhoto; } }, [upNextPhoto]);
   const onKey = (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); } };
   const color = PASTELS[at % PASTELS.length];
   const next = shown.length ? [1, 2, 3, 4].map((k) => shown[(at + k) % shown.length]).filter((t, k, a) => t && t !== shown[at] && a.indexOf(t) === k) : [];
@@ -169,8 +201,6 @@ export default function TopTherapists({ people = [], visitorState = null, total 
   return (
     <section className="tt-sec" aria-labelledby="tt-h">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      {/* a soft glow that takes the spotlight's colour */}
-      <span className="tt-glow" style={{ background: color[1] }} aria-hidden="true" />
       <div className="container">
         <div className="tt-head">
           <div>
@@ -199,16 +229,12 @@ export default function TopTherapists({ people = [], visitorState = null, total 
 
         {shown.length > 0 ? (
           <div className="tt-box" ref={boxRef} role="tabpanel" tabIndex={-1} onKeyDown={onKey}
-            onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-            onFocus={() => setHover(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); }}>
-            <div className="tt-spot-wrap"
-              onTouchStart={(e) => { touchX.current = e.touches[0].clientX; setHover(true); }}
-              onTouchEnd={(e) => {
-                const dx = touchX.current == null ? 0 : e.changedTouches[0].clientX - touchX.current;
-                touchX.current = null; setHover(false);
-                if (Math.abs(dx) > 45) go(at + (dx < 0 ? 1 : -1));
-              }}>
-              <Spotlight t={shown[at]} color={color} />
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setHover(false); }}
+            onFocus={(e) => { if (e.target.matches?.(":focus-visible")) setHover(true); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); }}>
+            <div className="tt-spot-wrap">
+              <div className="tt-drag" ref={dragRef} onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
+                <Spotlight t={shown[at]} color={color} />
+              </div>
               {shown.length > 1 && (
                 <div className="tt-nav">
                   <button type="button" onClick={() => go(at - 1)} aria-label="Previous psychologist"><i className="feather-chevron-left" aria-hidden="true" /></button>
@@ -222,7 +248,7 @@ export default function TopTherapists({ people = [], visitorState = null, total 
                 </div>
               )}
             </div>
-            <div className="tt-list" key={`${tab}-${lang}-${at}`}>
+            <div className="tt-list" key={`${tab}-${lang}`}>
               {next.map((t, k) => <Row key={t._id} t={t} onPick={() => go(at + k + 1)} />)}
             </div>
           </div>
@@ -243,8 +269,6 @@ const CSS = `
 /* light "spotlight + list" (owner 2026-11-28): soft sage-to-cream, one therapist large on a pastel card, the next few beside it */
 .tt-sec { position: relative; padding: 72px 0 60px; background: linear-gradient(180deg, #f1f7f3 0%, #fbf7ef 100%); overflow: hidden; isolation: isolate; }
 .tt-sec > .container { position: relative; z-index: 1; }
-.tt-glow { position: absolute; z-index: 0; left: -120px; top: 30%; width: 560px; height: 560px; border-radius: 50%; opacity: .45; filter: blur(90px); transition: background-color 1.2s ease; pointer-events: none; animation: ttFloat 14s ease-in-out infinite alternate; }
-@keyframes ttFloat { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, -40px) scale(1.08); } }
 .tt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; margin-bottom: 22px; }
 .tt-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a5a0b; }
 .tt-eyebrow::before { content: ""; width: 26px; height: 2px; background: #e3a83a; }
@@ -270,16 +294,14 @@ const CSS = `
 
 .tt-box { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .tt-spot-wrap { display: flex; flex-direction: column; gap: 12px; }
-.tt-spot { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; border-radius: 30px; background: var(--p); border: 1px solid var(--pd); animation: ttIn .55s cubic-bezier(.2,.7,.2,1) both; box-shadow: 0 18px 40px -28px rgba(20,83,45,.45); }
-@keyframes ttIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
-@keyframes ttZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-@keyframes ttUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.tt-spot .tt-spot-img { animation: ttZoom 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.tt-spot { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; border-radius: 30px; background: var(--p); border: 1px solid var(--pd); animation: ttIn .55s cubic-bezier(.2,.7,.2,1) both; box-shadow: 0 22px 44px -26px rgba(15,23,42,.35); transition: background-color .6s ease, border-color .6s ease; }
+@keyframes ttIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ttZoom { from { opacity: .4; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes ttUp { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+.tt-spot .tt-spot-img { animation: ttZoom .7s cubic-bezier(.2,.7,.2,1) both; backface-visibility: hidden; }
+.tt-drag { touch-action: pan-y; will-change: transform; }
 .tt-spot-frame { overflow: hidden; border-radius: 22px; min-width: 0; }
-.tt-spot-t > * { animation: ttUp .5s cubic-bezier(.2,.7,.2,1) both; }
-.tt-spot-t > :nth-child(2) { animation-delay: .06s; } .tt-spot-t > :nth-child(3) { animation-delay: .12s; }
-.tt-spot-t > :nth-child(4) { animation-delay: .18s; } .tt-spot-t > :nth-child(5) { animation-delay: .24s; }
-.tt-spot-t > :nth-child(n+6) { animation-delay: .3s; }
+
 .tt-spot-img { width: 260px; height: 310px; border-radius: 22px; object-fit: cover; object-position: center 22%; display: block; background: #fff; }
 .tt-spot-t { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .tt-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #14532d; background: #fff; border-radius: 999px; padding: 5px 11px; }
@@ -322,6 +344,8 @@ const CSS = `
 .tt-li-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tt-li-name:hover { color: #1e7a4c !important; }
 .tt-spot-t p.tt-spot-role, .tt-role { color: #1e7a4c; font-weight: 700; }
+.tt-spot-t p.tt-spot-role { color: #14532d; }
+.tt-spot-t p, .tt-spot .tt-exp { color: #2f3d35; }
 .tt-exp { color: #64748b; white-space: nowrap; }
 .tt-li-t small { font-size: 13px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tt-li-rate { display: flex; align-items: center; gap: 4px; } .tt-li-rate b { color: #0b1712; }
@@ -351,12 +375,22 @@ const CSS = `
 @media (max-width: 1023px) {
   .tt-box { grid-template-columns: minmax(0, 1fr); }
 }
+/* iPad portrait: one tight line for tabs + languages */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tt-controls { flex-wrap: nowrap; gap: 0 10px; }
+  .tt-tabs button { padding: 0 8px; font-size: 13.5px; gap: 4px; }
+  .tt-tabs button::after, .tt-langs button::after { left: 6px; right: 6px; }
+  .tt-langs { padding-left: 8px; }
+  .tt-langs button { padding: 0 7px; font-size: 12.5px; }
+  .tt-near-at { display: none; }
+}
 /* iPad landscape (incl. iPad Pro): only 2 cards on the right */
 @media (min-width: 1024px) and (max-width: 1199px), (min-width: 1024px) and (max-width: 1400px) and (pointer: coarse) {
   .tt-li:nth-of-type(n+3) { display: none; }
 }
-/* iPad portrait + phone: tabs on one line, languages on their own line below — nothing slides sideways */
-@media (max-width: 1199px) {
+/* iPad portrait + phone: tabs on one line, languages on their own line below — nothing slides sideways
+   (iPad keeps the desktop row: tabs left, plain language words right) */
+@media (max-width: 767px) {
   .tt-controls { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; border-bottom: 0; }
   .tt-tabs { border-bottom: 1px solid #dfe8e2; overflow: visible; flex-wrap: wrap; }
   .tt-langs { margin: 10px 0 0; padding: 0; border-left: 0; flex-wrap: wrap; overflow: visible; gap: 8px; }
@@ -397,7 +431,8 @@ const CSS = `
   .tt-li:nth-of-type(4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tt-spot, .tt-spot .tt-spot-img, .tt-spot-t > *, .tt-li, .tt-glow { animation: none; }
-  .tt-all, .tt-btn, .tt-li, .tt-li::before, .tt-glow, .tt-li-pick img { transition: none; }
+  .tt-spot, .tt-spot .tt-spot-img, .tt-spot-t > *, .tt-li { animation: none; }
+  .tt-drag { transition: none !important; }
+  .tt-all, .tt-btn, .tt-li, .tt-li::before, .tt-li-pick img { transition: none; }
 }
 `;
