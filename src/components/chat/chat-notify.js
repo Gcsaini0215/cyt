@@ -183,29 +183,9 @@ export default function ChatNotifier() {
   const path = router.asPath.split("#")[0];
   const hidden = HIDE_ON.test(path);
 
-  // home page on phones and iPads (owner 2026-11-28): the chat button sits on the banner photo, under the slide dots, and is
-  // there only while the banner is at the top — it fades away once the page is scrolled (unless the chat is open)
-  const [homeSpot, setHomeSpot] = useState(null); // { y: px from the top of the screen, show }
-  useEffect(() => {
-    if (path.split("?")[0] !== "/" || typeof window === "undefined") { setHomeSpot(null); return undefined; }
-    const mq = window.matchMedia("(max-width: 767px), (max-width: 1199px) and (any-pointer: coarse)"); // phones + iPads
-    const calc = () => {
-      const dots = mq.matches ? document.querySelector(".cyt-hph-dots") : null;
-      if (!dots) { setHomeSpot(null); return; }
-      const r = dots.getBoundingClientRect();
-      const show = window.scrollY < 40;
-      // only re-render when something visible changes (not on every scroll step once it has faded)
-      setHomeSpot((prev) => {
-        const y = show || !prev ? Math.round(r.bottom + 10) : prev.y;
-        return prev && prev.y === y && prev.show === show ? prev : { y, show };
-      });
-    };
-    calc();
-    const t = setTimeout(calc, 900);
-    window.addEventListener("scroll", calc, { passive: true });
-    window.addEventListener("resize", calc);
-    return () => { clearTimeout(t); window.removeEventListener("scroll", calc); window.removeEventListener("resize", calc); };
-  }, [path]);
+  // home page: the chat button stays in the bottom-right corner on every screen, like the other pages (owner 2026-12-01).
+  // (It used to sit on the banner photo on phones and iPads; the banner now carries the search box there.)
+  const homeSpot = null;
 
   // the client top bar's Messages icon shows the same count
   useEffect(() => { window.__cytUnread = unread; window.dispatchEvent(new CustomEvent("cyt-chat-unread", { detail: unread })); }, [unread]);

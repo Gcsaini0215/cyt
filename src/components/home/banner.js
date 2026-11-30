@@ -28,7 +28,7 @@ const SHEET_MEDIA = "all"; // phones, iPads and (since 2026-11-28) desktop all u
 // the photos behind the title fade from one to the next with a slow zoom (the cards below already slide sideways)
 // pos = crop on portrait screens, posL = crop on wide screens (iPad landscape), so the title never sits on a face
 const PHONE_SLIDES = [
-  { src: "/assets/img/hero-phone-2.webp", alt: "Young woman smiling on a phone call with a psychologist, standing out from a crowd — online therapy in India", pos: "center 100%", posL: "center 76%", posD: "center 68%", dz: true, zp: true, kick: "Feeling lost in the crowd?" },
+  { src: "/assets/img/hero-phone-2-hd.webp", set: "/assets/img/hero-phone-2-hd.webp 1600w, /assets/img/hero-phone-2-4k.webp 3200w", alt: "Young woman smiling on a phone call with a psychologist, standing out from a crowd — online therapy in India", pos: "center 100%", posL: "center 76%", posD: "center 68%", dz: true, zp: true, kick: "Feeling lost in the crowd?" },
   // fit: on iPad landscape he sits on the right at full height and the blue fills the rest; title bottom-left
   { src: "/assets/img/hero-call.webp", alt: "Psychologist calling out from a phone screen — talk to a verified psychologist on call or video", pos: "center 22%", posL: "right center", posD: "right center", kick: "Your psychologist is just a call away.", fit: true, bgc: "#5cb7ee" },
   // wide photo: on phones / iPad portrait it sits at the top in full and fades into its own colour, the title below
@@ -55,14 +55,15 @@ function PhoneSlides({ i, setI }) {
       onTouchEnd={(e) => { if (startX.current == null) return; const dx = e.changedTouches[0].clientX - startX.current; startX.current = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }}>
       {PHONE_SLIDES.map((sl, k) => (
         <picture key={sl.src} className={`cyt-hph-s${k === i ? " on" : ""}${sl.fit ? " fit" : ""}${sl.wide ? " wide" : ""}${sl.dz ? " dz" : ""}${sl.zp ? " zp" : ""}`} style={{ "--op": sl.pos, "--opl": sl.posL, "--opd": sl.posD || sl.pos, "--wt": sl.wtop || "0px", "--bgc": sl.bgc || "transparent" }}>
-          <source media={SHEET_MEDIA} srcSet={sl.src} />
+          {/* set: a sharper file for big, zoomed screens (iPad landscape, desktop); phones keep the lighter one */}
+          <source media={SHEET_MEDIA} srcSet={sl.set || sl.src} sizes={sl.set ? "(min-width: 1000px) 150vw, 120vw" : undefined} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={BLANK} alt={k === i ? sl.alt : ""} aria-hidden={k !== i} decoding="async" fetchpriority={k === 0 ? "high" : undefined} />
         </picture>
       ))}
       <span className="cyt-hph-shade" aria-hidden="true" />
       <span className={`cyt-hph-shade2${PHONE_SLIDES[i]?.dark ? " on" : ""}`} aria-hidden="true" />
-      {PHONE_SLIDES.length > 1 && <span className="cyt-hph-dots" aria-hidden="true">{PHONE_SLIDES.map((sl, k) => <i key={sl.src} className={k === i ? "on" : ""} />)}</span>}
+      {PHONE_SLIDES.length > 1 && <span className="cyt-hph-dots" role="group" aria-label="Choose a banner photo">{PHONE_SLIDES.map((sl, k) => <button key={sl.src} type="button" className={k === i ? "on" : ""} aria-label={`Photo ${k + 1} of ${PHONE_SLIDES.length}`} aria-pressed={k === i} onClick={() => go(k)} />)}</span>}
     </div>
   );
 }
@@ -737,7 +738,8 @@ export default function Banner({ topTherapists = [], stats = null }) {
           /* shutter: the photo holds still while the white sheet slides up over it */
           .cyt-hero .cyt-hero-copy { position: sticky; top: 0; z-index: 0; display: flex !important; flex-direction: column; justify-content: flex-end; min-height: max(400px, calc(100svh - 244px)); margin: 0 !important; padding: 0 20px 48px !important; max-width: none !important; width: 100% !important; box-sizing: border-box; text-align: left !important;
             background: #f7cf5e; overflow: hidden; }
-          .cyt-hero .cyt-hero-copy > :not(.cyt-title):not(.cyt-eyebrow):not(.cyt-hph):not(.cyt-kick):not(.cyt-hsearch):not(.cyt-hchips):not(.description) { display: none !important; }
+          .cyt-hero .cyt-hero-copy > :not(.cyt-title):not(.cyt-eyebrow):not(.cyt-hph):not(.cyt-kick):not(.cyt-hsearch):not(.cyt-hchips):not(.description):not(.cyt-trust) { display: none !important; }
+          .cyt-hero .cyt-hero-copy > .cyt-trust { display: none !important; }
           .cyt-hero .cyt-hero-copy > .cyt-kick { display: block !important; order: 0; position: relative; z-index: 1; margin: 0 0 10px !important; line-height: 1; }
           /* the line that matches the photo: a white pill, readable on any photo colour */
           .cyt-kick span { display: inline-flex; align-items: center; gap: 8px; padding: .5em 1em; border-radius: 999px; background: #fff; color: #10301d;
@@ -764,8 +766,8 @@ export default function Banner({ topTherapists = [], stats = null }) {
             background: linear-gradient(180deg, rgba(8,28,17,0) 30%, rgba(8,28,17,.45) 58%, rgba(8,28,17,.82) 82%, rgba(8,28,17,.9) 100%); }
           .cyt-hph-shade2.on { opacity: 1; }
           .cyt-hph-dots { position: absolute; left: 18px; top: 16px; display: flex; gap: 5px; visibility: hidden; }
-          .cyt-hph-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.55); transition: width .3s, background .3s; }
-          .cyt-hph-dots i.on { width: 18px; background: #fff; }
+          .cyt-hph-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.55); transition: width .3s, background .3s; cursor: pointer; }
+          .cyt-hph-dots button.on { width: 18px; background: #fff; }
           .cyt-hero .cyt-title, .cyt-hero .cyt-eyebrow { position: relative; z-index: 1; }
           .cyt-hero .cyt-title { order: 1; margin: 0 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: clamp(19px, 6.2vw, 28px) !important; line-height: 1.16 !important; letter-spacing: -.02em; text-shadow: 0 3px 14px rgba(0,0,0,.35); }
           .cyt-hero .cyt-title .cyt-l1 { white-space: nowrap; }
@@ -809,29 +811,49 @@ export default function Banner({ topTherapists = [], stats = null }) {
         @media (max-width: 767px) {
           .cyt-hph-s.zp img { position: absolute; left: -9%; right: auto; top: auto; bottom: 0; width: 118%; height: 118%; max-width: none; transform-origin: center bottom; }
         }
-        /* phones + iPads: no search / chips / description on the photo (desktop shows them) */
+        /* phones + iPads: the same banner as desktop (search + concern chips under the title), sized for touch */
         @media (max-width: 767px), (max-width: 1199px) and (any-pointer: coarse) {
           .cyt-hero .cyt-hero-copy > .cyt-kick { transition: opacity .25s ease; }
           .cyt-hero.is-scrolled .cyt-hero-copy > .cyt-kick { opacity: 0; animation: none !important; }
-          .cyt-hero .cyt-hero-copy > .cyt-hsearch, .cyt-hero .cyt-hero-copy > .cyt-hchips, .cyt-hero .cyt-hero-copy > .description { display: none !important; }
+          .cyt-hero .cyt-hero-copy > .cyt-hsearch { order: 3; display: flex !important; position: relative; z-index: 1; width: 100%; max-width: none; margin: 14px 0 0 !important; box-sizing: border-box; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0,0,0,.6); }
+          /* one row of chips to swipe; it runs to both screen edges */
+          .cyt-hero .cyt-hero-copy > .cyt-hchips { order: 4; display: flex !important; flex-wrap: nowrap; overflow-x: auto; position: relative; z-index: 1; width: calc(100% + 40px); max-width: none; margin: 10px -20px 0 !important; padding: 0 20px 2px; box-sizing: border-box; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+          .cyt-hero .cyt-hero-copy > .cyt-hchips::-webkit-scrollbar { display: none; }
+          .cyt-hero .cyt-hchips a { flex: none; }
+          .cyt-hero .cyt-hchips .cyt-help { display: none !important; }
+          .cyt-hero.cyt-hero .cyt-hsearch button { background: #14532d !important; filter: none !important; }
+          /* the description needs room: iPads show it (below), phones keep the photo clear */
+          .cyt-hero .cyt-hero-copy > .description { display: none !important; }
+          /* the text block is taller now, so the shade starts higher (the title stays readable on any photo) */
+          .cyt-hph-shade { background: linear-gradient(180deg, rgba(8,28,17,0) 0%, rgba(8,28,17,0) 34%, rgba(8,28,17,.7) 62%, rgba(8,28,17,.9) 100%); }
+        }
+        /* phones: the photo sits higher, so faces stay clear of the taller text block */
+        @media (max-width: 767px) {
+          .cyt-hero .cyt-hero-copy { padding-bottom: 44px !important; }
+          .cyt-hph-s.zp img { bottom: 96px; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%); mask-image: linear-gradient(180deg, #000 58%, transparent 96%); }
+          .cyt-hph-s.zp { background: #0d2417; }
         }
         /* ===== desktop: wide photo banner + search, chips and what we offer on the left; the sheet with cards below ===== */
         @media (min-width: 768px) and (any-pointer: fine), (min-width: 1200px) {
           .cyt-hero .cyt-hero-copy { min-height: 0 !important; height: clamp(540px, calc(100vh - 240px), 680px); justify-content: center !important; padding: 0 64px 44px !important; }
           .cyt-hero .cyt-hero-copy.cyt-pos-top, .cyt-hero .cyt-hero-copy.cyt-pos-topl { justify-content: center !important; padding-top: 0 !important; }
           .cyt-hph-shade { background: linear-gradient(90deg, rgba(8,28,17,.68) 0%, rgba(8,28,17,.45) 34%, rgba(8,28,17,0) 60%), linear-gradient(180deg, rgba(8,28,17,0) 72%, rgba(8,28,17,.28) 100%); }
-          .cyt-hph-dots { left: 64px; top: 26px; }
-          .cyt-hph-dots i { width: 8px; height: 8px; } .cyt-hph-dots i.on { width: 22px; }
+          /* slide dots: bottom-right of the photo, and they can be clicked */
+          .cyt-hph-dots { visibility: visible; left: auto; top: auto; right: 64px; bottom: 62px; gap: 7px; z-index: 2; padding: 7px 10px; border-radius: 99px; background: rgba(8,28,17,.35); }
+          .cyt-hph-dots button { width: 8px; height: 8px; } .cyt-hph-dots button.on { width: 24px; }
+          .cyt-hph-dots button:hover { background: #fff; }
+          .cyt-hph-dots button:focus-visible { outline: 2px solid #ffd23f; outline-offset: 3px; }
           .cyt-hph-s img { object-position: var(--opd); }
           .cyt-hph-s.dz img { position: absolute; left: 0; top: 0; width: 140%; height: 140%; max-width: none; transform-origin: left top; }
-          @media (min-width: 1700px) { .cyt-hph-s.dz img { width: 125%; height: 125%; object-position: center 63%; } }
+          /* big monitors: a little less zoom, so her whole face (hair to chin) is in the photo, clear of the sheet */
+          @media (min-width: 1700px) { .cyt-hph-s.dz img { width: 114%; height: 114%; object-position: center 61%; } }
           .cyt-hph-s.fit { background: var(--bgc); }
           .cyt-hph-s.fit img { position: absolute; right: 4%; left: auto; width: auto; max-width: none; height: 100%; transform-origin: right center;
             -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%); mask-image: linear-gradient(90deg, transparent 0, #000 20%); }
           .cyt-hph-s.wide img { top: 0; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
           .cyt-hero .cyt-hero-copy > .cyt-kick { margin: 0 0 14px !important; }
           .cyt-kick span { font-size: 17px; }
-          .cyt-hero .cyt-title { font-size: clamp(40px, 3.6vw, 54px) !important; max-width: 820px; }
+          .cyt-hero .cyt-title { font-size: clamp(40px, 3.6vw, 60px) !important; max-width: 900px; }
           .cyt-hero .cyt-eyebrow { font-size: 16px !important; margin-top: 14px !important; }
           .cyt-hero .cyt-hero-copy > .cyt-hsearch { order: 3; display: flex !important; position: relative; z-index: 1; width: min(640px, 50vw); margin: 24px 0 0 !important; }
           .cyt-hero .cyt-hero-copy > .cyt-hchips { order: 4; display: flex !important; flex-wrap: wrap; align-self: flex-start; max-width: 640px; position: relative; z-index: 1; margin: 14px 0 0 !important; }
@@ -841,6 +863,14 @@ export default function Banner({ topTherapists = [], stats = null }) {
           .cyt-hero.cyt-hero .cyt-hsearch button:hover { background: #0f3d24 !important; }
           .cyt-hero .cyt-hero-copy > .description { order: 5; display: block !important; position: relative; z-index: 1; max-width: 600px; margin: 16px 0 0 !important;
             color: rgba(255,255,255,.93) !important; font-size: 16px !important; line-height: 1.6 !important; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+          /* proof under the description: Google rating, sessions, confidential */
+          .cyt-hero .cyt-hero-copy > .cyt-trust { order: 6; display: flex !important; align-self: flex-start; position: relative; z-index: 1; margin: 16px 0 0 !important; gap: 8px 10px; font-size: 13.5px; color: #fff; }
+          .cyt-hero .cyt-trust li { padding: 6px 12px; border-radius: 99px; background: rgba(8,28,17,.42); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+          .cyt-hero .cyt-trust li, .cyt-hero .cyt-trust li a, .cyt-hero .cyt-trust span, .cyt-hero .cyt-trust b { color: #fff !important; }
+          /* short laptop screens: the proof line takes the description's place, so the banner is not crowded */
+          @media (max-height: 859px) { .cyt-hero .cyt-hero-copy > .description { display: none !important; } }
+          .cyt-hero .cyt-trust i { color: #9be3b9; }
+          .cyt-hero .cyt-trust li:nth-child(2) svg { color: #9be3b9; }
           .cyt-ps { margin-top: -40px; border-radius: 40px 40px 0 0; padding-top: 16px; }
           .cyt-ps-h { padding: 0 64px 14px; }
           .cyt-ps-h b { font-size: 22px; }
@@ -869,6 +899,29 @@ export default function Banner({ topTherapists = [], stats = null }) {
         }
         @media (min-width: 768px) and (max-width: 1199px) and (any-pointer: coarse) {
           .cyt-hero .cyt-hero-copy.cyt-pos-top { padding-top: 36px !important; }
+        }
+        /* iPads: search, chips and the description under the title, like desktop */
+        @media (min-width: 768px) and (max-width: 1199px) and (any-pointer: coarse) {
+          .cyt-hero .cyt-hero-copy > .cyt-hsearch { width: min(640px, 100%); margin-top: 22px !important; }
+          .cyt-hero .cyt-hero-copy > .cyt-hchips { width: calc(100% + 80px); margin: 14px -40px 0 !important; padding: 0 40px 2px; }
+          .cyt-hero .cyt-hero-copy > .description { order: 5; display: block !important; position: relative; z-index: 1; max-width: 600px; margin: 14px 0 0 !important;
+            color: rgba(255,255,255,.93) !important; font-size: 16px !important; line-height: 1.55 !important; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+        }
+        /* iPad portrait: the photo sits higher, so the face stays above the taller text block */
+        @media (min-width: 768px) and (max-width: 1199px) and (any-pointer: coarse) and (orientation: portrait) {
+          .cyt-hph-s.zp { background: #0d2417; }
+          .cyt-hph-s.zp img { position: absolute; left: 0; top: auto; bottom: 150px; width: 100%; height: 100%; max-width: none; transform-origin: center bottom;
+            -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 94%); mask-image: linear-gradient(180deg, #000 52%, transparent 94%); }
+        }
+        /* iPad landscape: the desktop layout - words on the left, the person on the right */
+        @media (min-width: 1000px) and (max-width: 1199px) and (any-pointer: coarse) and (orientation: landscape) {
+          .cyt-hero .cyt-hero-copy, .cyt-hero .cyt-hero-copy.cyt-pos-top, .cyt-hero .cyt-hero-copy.cyt-pos-topl { justify-content: flex-end !important; padding: 0 40px 60px !important; }
+          .cyt-hph-shade { background: linear-gradient(90deg, rgba(8,28,17,.74) 0%, rgba(8,28,17,.5) 40%, rgba(8,28,17,0) 66%), linear-gradient(180deg, rgba(8,28,17,0) 72%, rgba(8,28,17,.3) 100%); }
+          .cyt-hph-s.dz img { position: absolute; left: 0; top: 0; width: 154%; height: 100%; max-width: none; object-position: center 66%; transform-origin: left top; }
+          .cyt-hero .cyt-title, .cyt-hero .cyt-hero-copy.cyt-pos-topl > .cyt-title { font-size: 38px !important; max-width: 560px; }
+          .cyt-hero .cyt-hero-copy > .cyt-hsearch { width: 540px; }
+          .cyt-hero .cyt-hero-copy > .cyt-hchips { flex-wrap: wrap; overflow: visible; width: auto; max-width: 560px; align-self: flex-start; margin: 14px 0 0 !important; padding: 0; }
+          .cyt-hero .cyt-hero-copy > .description { max-width: 540px; font-size: 15px !important; line-height: 1.5 !important; }
         }
         /* iPad landscape: wide crops so the title stays clear of faces */
         @media (min-width: 1000px) and (max-width: 1199px) and (any-pointer: coarse) {
