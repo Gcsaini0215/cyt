@@ -21,7 +21,7 @@ const meta = (p) => [fmtDate(p.createdAt), p.minutes ? `${p.minutes} min read` :
 
 /* Home "Latest articles": one featured post + three more.
    Desktop: featured left, a list of three on the right. iPad: featured on top, three in a row.
-   Phones: a swipeable row of cards (instead of four tall photos stacked down the page). */
+   Phones: the featured post large, then the three as compact rows (thumbnail + text). */
 export default function Blogs() {
   const [posts, setPosts] = useState(FALLBACK);
 
@@ -137,20 +137,30 @@ const CSS = `
   .hbl-row .hbl-body { justify-content: flex-start; padding: 12px 14px 14px; }
 }
 
-/* phones: one swipeable row of cards */
+/* phones: the newest post as one large card, the next three as compact rows under it (thumbnail left, text right).
+   Nothing to swipe sideways, so all four posts are visible, and no row is a tall photo. */
 @media (max-width: 600px) {
   .hbl { padding: 40px 0; }
-  .hbl-head { margin-bottom: 18px; }
+  .hbl-head { margin-bottom: 16px; }
+  .hbl .hbl-title { font-size: 24px; line-height: 1.25; }
   .hbl-all { display: none; }
-  .hbl-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 18px; scrollbar-width: none; }
-  .hbl-grid::-webkit-scrollbar { display: none; }
-  .hbl-list { display: contents; }
-  .hbl-card { flex: 0 0 80%; scroll-snap-align: start; flex-direction: column; }
-  .hbl-feat .hbl-img, .hbl-row .hbl-img { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
-  .hbl-feat .hbl-body, .hbl-row .hbl-body { justify-content: flex-start; padding: 12px 14px 14px; }
-  .hbl-feat .hbl-t, .hbl-row .hbl-t { font-size: 15.5px; }
-  .hbl-feat .hbl-ex { display: none; }
-  .hbl-all-m { display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; margin-top: 4px; border-radius: 12px; border: 1.5px solid #cfe3d6; background: #fff; color: #14532d !important; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
+  .hbl-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hbl-card { border-radius: 18px; }
+  .hbl-card:hover { transform: none; }
+  .hbl-t { -webkit-line-clamp: 3; }
+  .hbl-feat .hbl-img { aspect-ratio: 16 / 9; }
+  .hbl-feat .hbl-body { padding: 14px 16px 16px; gap: 6px; }
+  .hbl-feat .hbl-t { font-size: 18.5px; line-height: 1.28; }
+  .hbl-feat .hbl-ex { font-size: 13.5px; line-height: 1.55; }
+  .hbl-feat .hbl-meta { margin-top: 4px; }
+  .hbl-list { grid-template-rows: none; gap: 10px; }
+  .hbl-row { align-items: center; gap: 12px; padding: 10px; border-radius: 16px; box-shadow: 0 10px 24px -22px rgba(23,60,42,.5); }
+  .hbl-row .hbl-img { flex: 0 0 92px; width: 92px; height: 92px; min-height: 0; border-radius: 12px; }
+  .hbl-row .hbl-body { padding: 0 4px 0 0; gap: 3px; }
+  .hbl-row .hbl-t { font-size: 14.5px; line-height: 1.3; }
+  .hbl-row .hbl-meta { font-size: 12px; }
+  .hbl-cat2 { font-size: 10.5px; }
+  .hbl-all-m { display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; margin-top: 14px; border-radius: 12px; border: 1.5px solid #cfe3d6; background: #fff; color: #14532d !important; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hbl-card, .hbl-img img { transition: none; } }
 `;
