@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-const logo1 = "/logo.png";
+// white version of /logo.png (same artwork, every colour turned white), for the dark footer
+const logo1 = "/logo-white.png";
 import ImageTag from "../utils/image-tag";
 import Link from "next/link";
 
@@ -101,8 +102,8 @@ export default function Footer() {
 
         /* brand on the left, link groups in balanced columns on the right */
         .cyt-footer-academic .ft-main { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 36px 56px; padding-top: 56px; padding-bottom: 28px; align-items: start; }
-        .cyt-footer-academic .footer-logo-chip { display: inline-block; background: #fff; border-radius: 10px; padding: 10px 14px; line-height: 0; }
-        .cyt-footer-academic .footer-logo-chip img { max-width: 100%; width: 180px; height: auto; }
+        .cyt-footer-academic .footer-logo-chip { display: inline-block; line-height: 0; }
+        .cyt-footer-academic .footer-logo-chip img { max-width: 100%; width: 200px; height: auto; }
         .cyt-footer-academic .ft-tagline { margin: 14px 0 0; padding: 0; color: rgba(255,255,255,.68); font-size: 15px; line-height: 1.6; max-width: 30ch; }
         .cyt-footer-academic .ft-contact { display: grid; gap: 12px; margin-top: 22px; }
         .cyt-footer-academic .ft-contact li { display: flex; align-items: flex-start; gap: 12px; color: #fff; font-size: 14px; line-height: 1.45; }
@@ -153,7 +154,7 @@ export default function Footer() {
         /* phones: brand and contact details, then one row per group that opens on tap */
         @media (max-width: 767px) {
           .cyt-footer-academic .ft-main { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 32px; padding-bottom: 8px; }
-          .cyt-footer-academic .footer-logo-chip img { width: 160px; }
+          .cyt-footer-academic .footer-logo-chip img { width: 190px; }
           .cyt-footer-academic .ft-tagline { max-width: none; margin-top: 12px; }
           .cyt-footer-academic .ft-contact { margin-top: 18px; gap: 10px; }
           .cyt-footer-academic .ft-groups { column-count: 1; border-top: 1px solid rgba(255,255,255,.12); }
@@ -182,7 +183,7 @@ export default function Footer() {
         <div className="ft-brand">
           <div className="ft-brand-id">
             <Link href="/" className="footer-logo-chip">
-              <ImageTag alt="Choose Your Therapist" height={"60"} width={"180"} src={logo1} />
+              <ImageTag alt="Choose Your Therapist" height={"52"} width={"200"} src={logo1} />
             </Link>
             <p className="ft-tagline">Professional mental health support at your fingertips.</p>
           </div>
