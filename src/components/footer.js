@@ -109,9 +109,6 @@ export default function Footer() {
         .cyt-footer-academic .ft-contact i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #7fd8a5; font-size: 14px; }
         .cyt-footer-academic .ft-contact a, .cyt-footer-academic .ft-contact span { color: #fff !important; padding-top: 6px; min-width: 0; overflow-wrap: anywhere; }
         .cyt-footer-academic .ft-contact a:hover { color: #e3a83a !important; }
-        .cyt-footer-academic .ft-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; margin-top: 20px; padding: 0 18px; border-radius: 12px; background: #1e7a4c; color: #fff !important; font-size: 14.5px; font-weight: 800; text-decoration: none !important; transition: background .18s ease, transform .18s ease; }
-        .cyt-footer-academic .ft-wa:hover { background: #24915b; transform: translateY(-1px); }
-        .cyt-footer-academic .ft-call { display: none; }
 
         .cyt-footer-academic .ft-groups { column-count: 4; column-gap: 36px; }
         .cyt-footer-academic .ft-g { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; padding-bottom: 28px; }
@@ -149,22 +146,16 @@ export default function Footer() {
           .cyt-footer-academic .ft-main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 40px; padding-bottom: 12px; }
           .cyt-footer-academic .ft-brand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px 36px; align-items: start; padding-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,.1); }
           .cyt-footer-academic .ft-brand-id { grid-column: 1; }
-          .cyt-footer-academic .ft-contact { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-          .cyt-footer-academic .ft-wa { grid-column: 1; justify-self: start; margin-top: 12px; }
+          .cyt-footer-academic .ft-contact { grid-column: 2; grid-row: 1; margin-top: 0; }
           .cyt-footer-academic .ft-groups { column-count: 3; column-gap: 28px; }
           .cyt-footer-academic .ft-g { padding-bottom: 24px; }
         }
-        /* phones: brand, two contact buttons, then one row per group that opens on tap */
+        /* phones: brand and contact details, then one row per group that opens on tap */
         @media (max-width: 767px) {
           .cyt-footer-academic .ft-main { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 32px; padding-bottom: 8px; }
           .cyt-footer-academic .footer-logo-chip img { width: 160px; }
           .cyt-footer-academic .ft-tagline { max-width: none; margin-top: 12px; }
-          .cyt-footer-academic .ft-brand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
-          .cyt-footer-academic .ft-brand-id, .cyt-footer-academic .ft-contact { grid-column: 1 / -1; }
-          .cyt-footer-academic .ft-contact { order: 3; margin-top: 16px; gap: 10px; }
-          .cyt-footer-academic .ft-contact .ft-c-phone { display: none; }
-          .cyt-footer-academic .ft-call, .cyt-footer-academic .ft-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; margin-top: 18px; padding: 0 10px; border-radius: 12px; font-size: 14.5px; font-weight: 800; text-decoration: none !important; }
-          .cyt-footer-academic .ft-call { background: #fff; color: #14532d !important; }
+          .cyt-footer-academic .ft-contact { margin-top: 18px; gap: 10px; }
           .cyt-footer-academic .ft-groups { column-count: 1; border-top: 1px solid rgba(255,255,255,.12); }
           .cyt-footer-academic .ft-g { padding: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
           .cyt-footer-academic .ft-title { position: relative; display: flex; align-items: center; width: 100%; min-height: 52px; margin: 0; padding: 0 28px 0 0; border-bottom: 0; font-size: 15px; color: #fff !important; box-sizing: border-box; }
@@ -196,13 +187,10 @@ export default function Footer() {
             <p className="ft-tagline">Professional mental health support at your fingertips.</p>
           </div>
           <ul className="ft-contact">
-            <li className="ft-c-phone"><i className="feather-phone" aria-hidden="true" /><a href="tel:+918077757951">Call +91 80777 57951</a></li>
+            <li><i className="feather-phone" aria-hidden="true" /><a href="tel:+918077757951">Call +91 80777 57951</a></li>
             <li><i className="feather-mail" aria-hidden="true" /><a href="mailto:Chooseyourtherapist@gmail.com">Chooseyourtherapist@gmail.com</a></li>
             <li><i className="feather-map-pin" aria-hidden="true" /><span>Sector 51, Noida, Uttar Pradesh, India</span></li>
           </ul>
-          {/* phones: Call and WhatsApp side by side (the phone number line above is hidden there) */}
-          <a className="ft-call" href="tel:+918077757951"><i className="feather-phone" aria-hidden="true" /> Call us</a>
-          <a className="ft-wa" href="https://wa.me/918077757951" target="_blank" rel="noopener noreferrer"><i className="feather-message-circle" aria-hidden="true" /> WhatsApp us</a>
         </div>
 
         {/* Link groups */}
