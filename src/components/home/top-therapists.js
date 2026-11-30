@@ -85,7 +85,7 @@ function Row({ t, onPick, active }) {
       </button>
       <div className="tt-li-t">
         <Link href={v.href} className="tt-li-name"><span>{v.name}</span><Tick s={14} /></Link>
-        <small><span className="tt-role">{t.profile_type || "Psychologist"}</span>{v.langs ? ` · ${v.langs}` : ""}{v.exp ? <span className="tt-exp"> ({v.exp})</span> : null}</small>
+        <small><span className="tt-role">{t.profile_type || "Psychologist"}</span>{v.langs ? <span className="tt-li-langs"><span className="tt-dot"> · </span>{v.langs}</span> : null}{v.exp ? <span className="tt-exp"> ({v.exp})</span> : null}</small>
         <small className="tt-li-rate">{v.r ? <><Stars n={v.r.avg} /> <b>{v.r.avg.toFixed(1)}</b> ({v.r.count})</> : <b className="tt-new">New</b>}{v.fee ? <> · from <b>₹{v.fee.toLocaleString("en-IN")}</b></> : null}</small>
       </div>
       <div className="tt-li-btns">
@@ -221,7 +221,7 @@ export default function TopTherapists({ people = [], visitorState = null, total 
           </div>
           {languages.length > 1 && (
             <div className="tt-langs" aria-label="Language">
-              <button type="button" className={!lang ? "on" : ""} onClick={() => setLang("")}>Any language</button>
+              <button type="button" className={!lang ? "on" : ""} onClick={() => setLang("")}><span>Any<span className="tt-any-l"> language</span></span></button>
               {languages.map((l) => <button key={l} type="button" className={lang === l ? "on" : ""} onClick={() => setLang(lang === l ? "" : l)}>{l}</button>)}
             </div>
           )}
@@ -424,11 +424,32 @@ const CSS = `
   .tt-spot-fee b { font-size: 16px; }
   .tt-btns { grid-column: 1 / -1; grid-row: 7; margin-top: 12px; }
   .tt-btns .tt-btn { flex: 1; height: 42px; }
-  .tt-li { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+  /* phone list: compact rows — photo, three short lines, one Book button. Tapping anywhere else on the row opens
+     the profile (the name link is stretched over it); the photo still brings that person into the big card. */
+  .tt-list { gap: 8px; }
+  .tt-li { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 18px; }
   .tt-li-img { width: 60px; height: 60px; border-radius: 14px; }
-  .tt-li-btns { grid-column: 1 / -1; }
-  .tt-li-btns .tt-btn { flex: 1; }
-  .tt-li:nth-of-type(4) { display: none; }
+  .tt-li-name { font-size: 15px; }
+  .tt-li-name::after { content: ""; position: absolute; inset: 0; }
+  .tt-li-pick, .tt-li-btns { position: relative; z-index: 1; }
+  .tt-li-t small { font-size: 12.5px; }
+  .tt-li-t small:first-of-type { white-space: normal; overflow: visible; }
+  .tt-li .tt-role, .tt-li-langs { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tt-li .tt-dot, .tt-li .tt-exp { display: none; }
+  .tt-li-btns .tt-btn-line { display: none; }
+  .tt-li-btns .tt-btn { height: 38px; padding: 0 14px; }
+  /* language chips: "Any" instead of "Any language", so all five sit on one line */
+  .tt-any-l { display: none; }
+  .tt-langs { gap: 5px; }
+  .tt-langs button { padding: 0 10px; }
+}
+/* very small phones: a smaller photo and Book button, so names and ratings are not cut */
+@media (max-width: 350px) {
+  .tt-li { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 9px; }
+  .tt-li-img { width: 48px; height: 48px; border-radius: 12px; }
+  .tt-li-btns .tt-btn { height: 34px; padding: 0 10px; }
+  .tt-li-btns .tt-btn-book::after { display: none; }
+  .tt-li-rate .tt-stars svg:nth-child(n+2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-spot, .tt-spot .tt-spot-img, .tt-spot-t > *, .tt-li { animation: none; }
