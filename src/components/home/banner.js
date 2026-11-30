@@ -300,6 +300,12 @@ export default function Banner({ topTherapists = [], stats = null }) {
   const [hint, setHint] = useState(0);
   const [hintOut, setHintOut] = useState(false);
   const [typing, setTyping] = useState(false);
+  // phones/iPads: while the search box is in use the banner scrolls with the page. Otherwise the photo holds still,
+  // and when the keyboard pushes the page up the white sheet slides over the box. It stays on a moment after the
+  // box loses focus, so a tap on the search button still lands on it.
+  const [searching, setSearching] = useState(false);
+  const searchOff = React.useRef(null);
+  useEffect(() => () => clearTimeout(searchOff.current), []);
   useEffect(() => {
     if (typing || q) return undefined;
     let swap;
@@ -312,7 +318,7 @@ export default function Banner({ topTherapists = [], stats = null }) {
 
   return (
     <>
-    <section className={`rbt-banner-area rbt-banner-1 variation-2 cyt-hero${scrolled ? " is-scrolled" : ""}`} style={{ "--ink": cur.ink }}>
+    <section className={`rbt-banner-area rbt-banner-1 variation-2 cyt-hero${scrolled ? " is-scrolled" : ""}${searching ? " is-searching" : ""}`} style={{ "--ink": cur.ink }}>
       {THEMES.map((c) => (
         <span key={c.id} className={`cyt-bgl${c === cur ? " on" : ""}`} style={{ "--c": c.c, "--soft": c.soft, "--soft2": c.soft2 }} aria-hidden="true" />
       ))}
@@ -344,7 +350,8 @@ export default function Banner({ topTherapists = [], stats = null }) {
             <i className="feather-search" aria-hidden="true" />
             <label htmlFor="cyt-hq" className="cyt-sr">Search by concern, name or city</label>
             <input id="cyt-hq" name="search" type="search" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)}
-              onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} placeholder="" />
+              onFocus={() => { clearTimeout(searchOff.current); setTyping(true); setSearching(true); }}
+              onBlur={() => { setTyping(false); searchOff.current = setTimeout(() => setSearching(false), 500); }} placeholder="" />
             {!q && (
               <span className="cyt-hint" aria-hidden="true">
                 <span className={`cyt-hint-w${hintOut ? " out" : ""}`}>{QUICK[hint][0]}</span>, therapist name, city…
@@ -815,6 +822,8 @@ export default function Banner({ topTherapists = [], stats = null }) {
         @media (max-width: 767px), (max-width: 1199px) and (any-pointer: coarse) {
           .cyt-hero .cyt-hero-copy > .cyt-kick { transition: opacity .25s ease; }
           .cyt-hero.is-scrolled .cyt-hero-copy > .cyt-kick { opacity: 0; animation: none !important; }
+          /* search box in use: the banner scrolls with the page, so the sheet below cannot slide over the box */
+          .cyt-hero.is-searching .cyt-hero-copy { position: relative; }
           .cyt-hero .cyt-hero-copy > .cyt-hsearch { order: 3; display: flex !important; position: relative; z-index: 1; width: 100%; max-width: none; margin: 14px 0 0 !important; box-sizing: border-box; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0,0,0,.6); }
           /* one row of chips to swipe; it runs to both screen edges */
           .cyt-hero .cyt-hero-copy > .cyt-hchips { order: 4; display: flex !important; flex-wrap: nowrap; overflow-x: auto; position: relative; z-index: 1; width: calc(100% + 40px); max-width: none; margin: 10px -20px 0 !important; padding: 0 20px 2px; box-sizing: border-box; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
