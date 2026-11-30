@@ -52,7 +52,8 @@ export default function Specializations({ stats: data = null }) {
                   {s?.count > 0 && <span className="sp-count"><i className="feather-users" aria-hidden="true" /> {s.count} therapists</span>}
                 </div>
                 <div className="sp-body">
-                  <h3><Link href={concernPath(c)} className="sp-stretch">{c.label}</Link></h3>
+                  {/* cardLabel: a shorter title for the narrow phone cards, so every title stays on one line (the link text itself stays the full label) */}
+                  <h3><Link href={concernPath(c)} className="sp-stretch" data-short={c.cardLabel || undefined}>{c.label}</Link></h3>
                   <p>{c.short}</p>
                   <div className="sp-meta">
                     {s?.faces?.length > 0 && (
@@ -188,7 +189,9 @@ const CSS = `
   .sp-card:hover { transform: none; }
   .sp-img { height: 104px; }
   .sp-body { gap: 3px; padding: 9px 10px 10px; }
-  .sp-body h3 { font-size: 14.5px; line-height: 1.25; }
+  .sp-body h3 { font-size: 14.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-body h3 a[data-short] { font-size: 0; }
+  .sp-body h3 a[data-short]::before { content: attr(data-short); font-size: 14.5px; }
   .sp-body > p, .sp-faces, .sp-today, .sp-cta { display: none; }
   .sp-meta { min-height: 0; margin-top: 0; }
   .sp-foot:not(:has(> :not(.sp-today, .sp-cta, span:empty))) { display: none; }
@@ -201,5 +204,6 @@ const CSS = `
   .sp-more { flex-wrap: nowrap; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
   .sp-more::-webkit-scrollbar { display: none; }
 }
+@media (max-width: 340px) { .sp-body h3, .sp-body h3 a[data-short]::before { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .sp-card, .sp-img img, .sp-cta i { transition: none; } .sp-hc-rings i { animation: none; } }
 `;

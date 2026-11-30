@@ -77,7 +77,7 @@ export const CONCERN_PAGES = [
     ],
   },
   {
-    slug: "work-stress-burnout", label: "Work stress & burnout", value: "Burnout", img: "career", featured: true,
+    slug: "work-stress-burnout", label: "Work stress & burnout", cardLabel: "Work burnout", value: "Burnout", img: "career", featured: true,
     short: "Exhausted, stuck at work, no work–life balance.",
     title: "Therapy for Work Stress & Burnout",
     intro: "Long hours, pressure to perform and no time to recover can leave you exhausted and detached. Burnout builds slowly — therapy helps you notice it, recover, and set limits that last.",
