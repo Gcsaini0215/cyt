@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { usePopupTurn } from "../../utils/popup-queue";
 import { useRouter } from "next/router";
 import SpaRoundedIcon from "@mui/icons-material/SpaRounded";
 import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded";
@@ -62,7 +63,9 @@ export default function WhatsNew({ portal, home }) {
   const [items, setItems] = useState([]);
   const [i, setI] = useState(0);
   const onHome = router.pathname === home;
-  const open = onHome && items.length > 0;
+  // one popup per visit, in order (utils/popup-queue.js)
+  const myTurn = usePopupTurn("whats-new", onHome && items.length > 0);
+  const open = onHome && items.length > 0 && myTurn;
   const wrapRef = useRef(null);
 
   // while it's open the page behind must not move: on iPhone a drag on the backdrop scrolled the page
@@ -106,7 +109,7 @@ export default function WhatsNew({ portal, home }) {
     return () => { alive = false; clearTimeout(t); };
   }, [onHome, portal]);
 
-  if (!onHome || !items.length) return null;
+  if (!open) return null;
   const n = items[i];
   const markSeen = (ids) => {
     try { localStorage.setItem(SEEN_KEY, JSON.stringify([...new Set([...readSeen(), ...ids])].slice(-60))); } catch (e) { /* storage blocked */ }

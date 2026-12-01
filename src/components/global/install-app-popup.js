@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { usePopupTurn } from "../../utils/popup-queue";
 
 /* "Get the CYT app" pop-up on the client and therapist home screens (2026-11-20, owner: one tap, not
    instructions). Android / desktop Chrome & Edge: the browser's own install prompt — one tap installs it
@@ -23,6 +24,8 @@ export default function InstallAppPopup({ who = "client" }) {
   const [p, setP] = useState(null);
   const [show, setShow] = useState(false);
   const [blocked, setBlocked] = useState(true);
+  // one popup per visit, in order (utils/popup-queue.js): last in line, after welcome / reflection / what's new
+  const myTurn = usePopupTurn("install", !!mode && show);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export default function InstallAppPopup({ who = "client" }) {
     return () => { clearTimeout(t); clearInterval(iv); window.removeEventListener("cyt-install-ready", pick); window.removeEventListener("appinstalled", gone); };
   }, []);
 
-  if (!mode || !show || blocked) return null;
+  if (!myTurn || blocked) return null;
   const close = () => { try { localStorage.setItem(KEY, String(Date.now() + SNOOZE)); } catch (e) { /* fine */ } setShow(false); };
   const install = async () => {
     const ev = window.__cytInstall;

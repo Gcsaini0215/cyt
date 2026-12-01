@@ -48,6 +48,7 @@ import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import RadioButtonUncheckedRoundedIcon from "@mui/icons-material/RadioButtonUncheckedRounded";
 import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
 import { usePager, Pager } from "../components/therapists/pager";
+import { usePopupTurn } from "../utils/popup-queue";
 import { earningOf } from "../utils/earning";
 import InstallAppPopup from "../components/global/install-app-popup";
 import ReflectPrompt from "../components/therapists/reflection/reflect-prompt";
@@ -1384,7 +1385,9 @@ const ADDON_TODO = {
 
 export default function TherapistDashboard() {
   const [mounted, setMounted] = React.useState(false);
-  const [showWelcome, setShowWelcome] = React.useState(false);
+  // first-ever visit: a short welcome — first in the popup queue (utils/popup-queue.js)
+  const [wantWelcome, setWantWelcome] = React.useState(false);
+  const showWelcome = usePopupTurn("welcome", wantWelcome);
   const [welcLeaving, setWelcLeaving] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
   const [nextLoading, setNextLoading] = React.useState(true); // bookings arrive before the totals
@@ -1426,7 +1429,7 @@ export default function TherapistDashboard() {
 
   React.useEffect(() => {
     setMounted(true);
-    if (typeof window !== "undefined" && !localStorage.getItem("cyt_th_welcomed")) setShowWelcome(true);
+    if (typeof window !== "undefined" && !localStorage.getItem("cyt_th_welcomed")) setWantWelcome(true);
     setClockTime(new Date());
     const iv = setInterval(() => setClockTime(new Date()), 60000);
     return () => clearInterval(iv);
@@ -1665,7 +1668,7 @@ export default function TherapistDashboard() {
     setWelcLeaving(true);
     setTimeout(() => {
       try { localStorage.setItem("cyt_th_welcomed", "1"); } catch (e) {}
-      setShowWelcome(false);
+      setWantWelcome(false);
       setWelcLeaving(false);
     }, 500);
   }, []);

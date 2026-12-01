@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePopupTurn } from "../../../utils/popup-queue";
 import Link from "next/link";
 import SelfImprovementRoundedIcon from "@mui/icons-material/SelfImprovementRounded";
 
@@ -47,7 +48,7 @@ export default function ReflectPrompt({ bookings = null }) {
 
   // appointments: asked right after End session / Mark completed
   useEffect(() => {
-    const on = (e) => { const d = e.detail || {}; if (d.id && reflectRemindersOn() && !seenList().includes(String(d.id))) setS({ id: d.id, name: d.name || "", date: d.date }); };
+    const on = (e) => { const d = e.detail || {}; if (d.id && reflectRemindersOn() && !seenList().includes(String(d.id))) setS({ id: d.id, name: d.name || "", date: d.date, urgent: true }); };
     window.addEventListener("cyt:session-done", on);
     return () => window.removeEventListener("cyt:session-done", on);
   }, []);
@@ -62,7 +63,9 @@ export default function ReflectPrompt({ bookings = null }) {
   }, [s]);
 
   // open: freeze the page behind (iOS-safe) so the card stays in the middle of the screen
-  const open = !!s && !blocked;
+  // one popup per visit, in order (utils/popup-queue.js). Right after End session it is "urgent": it opens at once.
+  const myTurn = usePopupTurn("reflect", !!s, { urgent: !!s?.urgent });
+  const open = !!s && myTurn && !blocked;
   useEffect(() => {
     if (!open) return undefined;
     const b = document.body, h = document.documentElement, y = window.scrollY;
