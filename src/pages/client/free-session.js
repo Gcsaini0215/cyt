@@ -272,5 +272,5 @@ const CSS = `
 .fs-btn:disabled { background: #d6d3c9; border-color: #d6d3c9; color: #5d6d64 !important; cursor: not-allowed; }
 .fs-err { color: #b91c1c; font-size: 14px; font-weight: 700; }
 .fs dl { margin: 8px 0 14px; } .fs dt { font-size: 12.5px; font-weight: 700; color: #5d6d64; margin-top: 8px; } .fs dd { margin: 1px 0 0; font-size: 14.5px; color: #0b1712; overflow-wrap: anywhere; white-space: pre-wrap; }
-@media (max-width: 480px) { .fs-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .fs-grid { grid-template-columns: minmax(0, 1fr); } }
 `;

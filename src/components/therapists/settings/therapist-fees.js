@@ -199,12 +199,12 @@ const FE_CSS = `
   background: #fff; border: 1px solid #e3e8e5; box-shadow: 0 10px 30px -14px rgba(15,23,42,.35); font-size: 13px; font-weight: 700; color: #4b5a52; }
 .fe-bar.show { border-color: #14532d; background: #f0fdf4; color: #14532d; }
 @media (max-width: 900px) {
-  .fe-svc { grid-template-columns: 1fr; }
+  .fe-svc { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .fe-quick { grid-template-columns: 1fr; grid-template-areas: "txt" "row" "presets"; }
+  .fe-quick { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "row" "presets"; }
   .fe-quick-row .fe-money { flex: 1; } .fe-quick-row .fe-money.big input { width: 100%; }
-  .fe-fmts { grid-template-columns: 1fr; }
+  .fe-fmts { grid-template-columns: minmax(0, 1fr); }
   .fe-bar { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); flex-direction: column; align-items: stretch; text-align: center; }
   .fe-bar:not(.show) { display: none; } /* phones: only when there is something to save */
   .fe-bar .fe-btn { height: 44px; }

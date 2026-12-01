@@ -323,16 +323,16 @@ body:has(.stg-savebar.show:not(.quiet)) .cw-fab { opacity: 0; pointer-events: no
   .stg-sec { border-radius: 14px; }
   .stg-sec-head { padding: 14px 16px 0; }
   .stg-sec-body { padding: 12px 16px 16px; }
-  .stg-grid { grid-template-columns: 1fr; gap: 14px; }
-  .stg-cards { grid-template-columns: 1fr; }
+  .stg-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .stg-cards { grid-template-columns: minmax(0, 1fr); }
   .stg-photo-img { width: 84px; height: 84px; font-size: 30px; border-radius: 18px; }
   .stg-savebar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 8px 8px 8px 14px; border-radius: 12px; }
   .stg-savebar-msg { font-size: 12.5px; }
   .stg-savebar-msg .long { display: none; } .stg-savebar-msg .short { display: inline; }
-  .stg-cards.two { grid-template-columns: 1fr; }
+  .stg-cards.two { grid-template-columns: minmax(0, 1fr); }
   .stg-sec-head p, .stg-photo-txt p, .stg-tip { line-height: 1.45; }
   .stg-savebar .stg-btn { height: 38px; padding: 0 12px; font-size: 13px; }
-  .stg-kv { grid-template-columns: 1fr; gap: 2px; }
+  .stg-kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .stg-kv dd { margin-bottom: 8px; }
   .stg-exp-tools { flex-wrap: wrap; }
 }

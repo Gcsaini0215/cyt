@@ -232,7 +232,7 @@ const CP_CSS = `
 .cp-btn.soft { background: #fff; color: #14532d; border-color: #cfe3d6; height: 38px; font-size: 13px; }
 @media (max-width: 767px) {
   .cp-card { padding: 14px; }
-  .cp-grid { grid-template-columns: 1fr; }
+  .cp-grid { grid-template-columns: minmax(0, 1fr); }
   .cp-grid input, .cp-grid select { font-size: 16px; }
   .cp-foot .cp-btn.primary { width: 100%; justify-content: center; }
 }

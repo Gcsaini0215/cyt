@@ -178,9 +178,9 @@ const HP_CSS = `
 .hp-faq details[open] summary svg { transform: rotate(180deg); }
 .hp-faq details > div { font-size: 13.5px; color: #4b5a52; line-height: 1.6; padding: 0 0 12px; }
 .hp-faq a { color: #14532d !important; font-weight: 700; }
-@media (max-width: 1023px) { .hp-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1023px) { .hp-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) {
-  .hp-contact { grid-template-columns: 1fr; gap: 8px; }
+  .hp-contact { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .hp-c { padding: 12px 14px; border-radius: 14px; }
   .hp-send { flex-direction: column-reverse; align-items: stretch; } .hp-send .pt-btn { width: 100%; }
   .hp-ta { font-size: 16px; }

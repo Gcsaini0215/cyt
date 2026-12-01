@@ -251,7 +251,7 @@ const CSS = `
 .gl-b.line { background: #fff; border: 1.5px solid #cfe3d6; color: #14532d !important; }
 .gl-b:disabled { opacity: .6; }
 .gl-foot { font-size: 12.5px; color: #8a978f; margin: 8px 0 20px; }
-@media (max-width: 900px) { .gl-hero { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .gl-hero { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 575px) {
   .gl-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .gl-steps button span { font-size: 10.5px; }

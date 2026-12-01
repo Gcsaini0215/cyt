@@ -223,5 +223,5 @@ const MP_CSS = `
 .mp-hamt { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
 .mp-hamt b { font-size: 15px; font-weight: 800; color: #0b1712; font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .mp-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 767px) { .mp-grid { grid-template-columns: 1fr; } .pt-card-h { flex-wrap: wrap; } }
+@media (max-width: 767px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } .pt-card-h { flex-wrap: wrap; } }
 `;

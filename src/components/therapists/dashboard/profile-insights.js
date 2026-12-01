@@ -350,7 +350,7 @@ const CSS = `
 
 @media (max-width: 900px) {
   .pi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pi-grid { grid-template-columns: 1fr; }
+  .pi-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .pi { padding: 14px; border-radius: 16px; }
@@ -362,6 +362,6 @@ const CSS = `
   .pi-strength { flex-direction: column; align-items: stretch; }
   .pi-ring { align-self: center; }
   .pi-st-body li { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .pi-locked-blur { grid-template-columns: 1fr; }
+  .pi-locked-blur { grid-template-columns: minmax(0, 1fr); }
 }
 `;

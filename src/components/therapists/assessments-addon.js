@@ -388,7 +388,7 @@ const AA_CSS = `
 .aa-btn:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 700px) {
   .aa-steps { grid-template-columns: 1fr 1fr; }
-  .aa-grid, .aa-sum-items { grid-template-columns: 1fr; }
+  .aa-grid, .aa-sum-items { grid-template-columns: minmax(0, 1fr); }
   .aa-form-foot .aa-btn, .aa-box .aa-btn, .aa-row-end .aa-btn { width: 100%; }
 }
 `;

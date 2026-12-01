@@ -121,15 +121,15 @@ const DASH_CSS = `
 @media (min-width: 900px) and (max-width: 1199px) {
   .ov-motivate { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 300px; }
   .ov-main-grid, .ov-insight-grid { grid-template-columns: minmax(0, 1fr) 300px; }
-  .ov-motivate .gp-checks { grid-template-columns: 1fr; }
+  .ov-motivate .gp-checks { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 899px) {
-  .ov-main-grid, .ov-insight-grid { grid-template-columns: 1fr; }
+  .ov-main-grid, .ov-insight-grid { grid-template-columns: minmax(0, 1fr); }
   .ov-motivate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ov-motivate > :last-child { grid-column: 1 / -1; }
   .ov-main-grid > div > :last-child { flex: none; }
 }
-@media (max-width: 640px) { .ov-motivate { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ov-motivate { grid-template-columns: minmax(0, 1fr); } }
 
 /* ═══ Apple look (2026-11-17): matches the app-icon menu — big clean titles, white cards, colourful app tiles,
    iOS-style lists, the calendar's "today" circle. Only looks change; nothing moves or does anything new. ═══ */
@@ -242,7 +242,7 @@ const DASH_CSS = `
 /* goal / badge / profile views row: with only two cards they share the full width (no empty third slot) */
 .ov .ov-motivate:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 899px) { .ov .ov-motivate:not(:has(> :nth-child(3))) > :last-child { grid-column: auto; } }
-@media (max-width: 640px) { .ov .ov-motivate:not(:has(> :nth-child(3))) { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ov .ov-motivate:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); } }
 /* main area (no week strip): Upcoming full width, then reviews | invoices of equal height */
 .ov .ov-main-grid.ov-stack { display: flex; flex-direction: column; align-items: stretch; gap: 12px; } /* full width, never shrink to content */
 /* narrower screens (iPad Pro portrait, small laptops): the Next session details go under the client, not beside */
@@ -717,14 +717,15 @@ const BRAND_CSS = `
 .ov .ov-dc-ic, .ov .ov-kpi-ic { box-shadow: 0 6px 12px -7px var(--t2, var(--k2)), inset 0 1px 0 rgba(255,255,255,.3); }
 
 /* greeting: a compact dark-green band that stays in view */
-.ov .ov-today { position: relative; overflow: hidden; max-height: none; align-items: center; padding: 18px 22px; margin-bottom: 16px; border-radius: 22px; color: #fff;
+.ov .ov-today { position: relative; overflow: hidden; max-height: 260px; align-items: center; padding: 18px 22px; margin-bottom: 16px; border-radius: 22px; color: #fff;
   background: radial-gradient(120% 140% at 100% 0%, rgba(227,168,58,.22) 0%, rgba(227,168,58,0) 45%), linear-gradient(135deg, #27ad4f 0%, #178c3c 100%);
   box-shadow: 0 18px 36px -26px rgba(15,61,36,.75); }
 .ov .ov-today::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.04); pointer-events: none; }
 .ov .ov-today-date { display: inline-flex; align-items: center; height: 24px; padding: 0 11px; border-radius: 999px; background: #ffd36b; color: #3d2a00;
   font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; box-shadow: 0 4px 10px -6px rgba(0,0,0,.35); }
 /* folded: one slim line — "Good morning, Meera · 2 sessions today"; tap to open again */
-.ov .ov-today { transition: padding .45s cubic-bezier(.4,0,.2,1), border-radius .45s; }
+.ov .ov-today { transition: max-height .6s cubic-bezier(.4,0,.2,1), opacity .4s ease, margin .6s cubic-bezier(.4,0,.2,1), padding .6s cubic-bezier(.4,0,.2,1); }
+.ov .ov-today.gone { max-height: 0; opacity: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; box-shadow: none; pointer-events: none; }
 .ov .ov-today-mini { display: none; }
 .ov .ov-today.mini { cursor: pointer; padding: 10px 18px; border-radius: 16px; }
 .ov .ov-today.mini .ov-today-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }

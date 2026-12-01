@@ -47,12 +47,12 @@ function greeting(now) {
 
 /* ── 1. slim today bar ── */
 export function TodayBar({ firstName, now, todaySessions, nextSession, loading, refreshing, lastRefreshed, onRefresh, since, savingSince, onChangeSince, listing }) {
-  // the greeting says hello in full, then folds to a slim bar after a few seconds so the cards move up; tap it to open again (2026-12-02)
+  // the greeting shows for a few seconds, then slides away so the cards move up — phones, iPad and desktop alike (owner, 2026-12-02)
   const dateLine = new Date(now || Date.now()).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: IST });
-  const [mini, setMini] = React.useState(false);
-  React.useEffect(() => { if (loading) return undefined; const t = setTimeout(() => setMini(true), 6000); return () => clearTimeout(t); }, [loading]);
+  const [gone, setGone] = React.useState(false);
+  React.useEffect(() => { if (loading) return undefined; const t = setTimeout(() => setGone(true), 6000); return () => clearTimeout(t); }, [loading]);
   return (
-    <div className={`ov-today${mini ? " mini" : ""}`} onClick={mini ? () => setMini(false) : undefined} title={mini ? "Show today's summary" : undefined}>
+    <div className={`ov-today${gone ? " gone" : ""}`} aria-hidden={gone || undefined}>
       <div className="ov-today-main">
         <div className="ov-today-date">{dateLine}</div>
         <div className="ov-hello-row">
@@ -666,7 +666,7 @@ button.ov-btn { cursor: pointer; font-family: inherit; }
   .ov-kpi-label { white-space: normal; }
 }
 @media (max-width: 767px) {
-  .ov-next-grid { grid-template-columns: 1fr; }
+  .ov-next-grid { grid-template-columns: minmax(0, 1fr); }
   /* phones: keep the card short — who/when + one line of three buttons, no details panel */
   .ov-next-right { display: none; }
   .ov-only-phone, .ov-btn.ov-only-phone { display: inline-flex; } .ov-only-phone-inline { display: inline; } .ov-hide-phone { display: none; }

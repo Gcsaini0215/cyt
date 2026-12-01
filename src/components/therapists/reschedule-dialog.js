@@ -77,5 +77,5 @@ const RS_CSS = `
 .rs-btn.primary { background: #14532d; color: #fff; } .rs-btn.primary:hover { background: #0f3d24; }
 .rs-btn.ghost { background: #fff; color: #4b5a52; border-color: #e8e5dc; }
 .rs-btn:disabled { opacity: .6; cursor: default; }
-@media (max-width: 420px) { .rs-row { grid-template-columns: 1fr; gap: 0; } .rs input { font-size: 16px; } }
+@media (max-width: 420px) { .rs-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .rs input { font-size: 16px; } }
 `;

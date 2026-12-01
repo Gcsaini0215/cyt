@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { createPortal } from "react-dom";
 import ReflectPrompt from "../reflection/reflect-prompt";
 import { toast } from "react-toastify";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
@@ -358,6 +359,15 @@ const AppointmentsContent = ({ appointments: initialAppointments, onRefresh }) =
     return null;
   };
 
+  useEffect(() => {
+    if (!selected) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => { if (e.key === "Escape") setSelected(null); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [selected]);
+
   return (
     <div className="apx">
       <style dangerouslySetInnerHTML={{ __html: APX_CSS }} />
@@ -519,8 +529,9 @@ const AppointmentsContent = ({ appointments: initialAppointments, onRefresh }) =
         const started = safeDate(a.session_started_at);
         const completed = safeDate(a.session_completed_at);
         const file = cleanText(a.file);
-        return (
-          <>
+        // rendered on <body>, centred on every screen — so no parent layout can push it down the page (2026-12-02)
+        return createPortal(
+          <div className="apx apx-pop">
             <div className="apx-overlay" onClick={() => setSelected(null)} />
             <aside className="apx-drawer" role="dialog" aria-modal="true" aria-label={`Appointment with ${p.name}`}>
               <div className="apx-dr-head">
@@ -652,7 +663,8 @@ const AppointmentsContent = ({ appointments: initialAppointments, onRefresh }) =
                 </div>
               )}
             </aside>
-          </>
+          </div>,
+          document.body
         );
       })()}
 
@@ -729,7 +741,7 @@ const APX_CSS = `
 .apx-group h2 span { font-size: 11px; background: var(--g-bg); color: var(--g); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; }
 .apx-group h2.live { color: #b45309; } .apx-group h2.live span { background: #fef3c7; color: #b45309; }
 .apx-group.past h2 { color: var(--mut); } .apx-group.past h2 span { background: #eef2f0; color: var(--mut); }
-.apx-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.apx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @media (min-width: 1000px) { .apx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .apx-card { display: flex; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: pointer; transition: box-shadow .15s, transform .15s, border-color .15s; min-width: 0; }
@@ -1050,4 +1062,17 @@ const APX_CSS = `
 }
 @keyframes apxUp { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .apx .apx-drawer { animation: none !important; } }
+
+/* Details: a centred card on every screen — phone, iPad and desktop — never full screen, never a side panel (2026-12-02) */
+.apx.apx-pop { position: static; padding: 0; margin: 0; max-width: none; background: none; }
+.apx.apx-pop .apx-overlay { z-index: 1399; background: rgba(11,23,18,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.apx.apx-pop .apx-drawer { top: 50%; left: 50%; right: auto; bottom: auto; width: min(560px, calc(100vw - 32px)); max-height: min(86vh, 780px); max-height: min(86dvh, 780px);
+  transform: translate(-50%, -50%); border-radius: 24px; overflow: hidden; z-index: 1400; box-shadow: 0 30px 80px -30px rgba(4,30,16,.6); animation: apxPop .22s cubic-bezier(.2,.9,.3,1); }
+.apx.apx-pop .apx-drawer::before { display: none; }
+.apx.apx-pop .apx-dr-body { overflow-y: auto; overflow-x: hidden; min-height: 0; }
+@keyframes apxPop { from { opacity: 0; transform: translate(-50%, -48%) scale(.97); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@media (max-width: 640px) {
+  .apx.apx-pop .apx-drawer { width: calc(100vw - 24px); max-height: 84vh; max-height: 84dvh; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .apx.apx-pop .apx-drawer { animation: none; } }
 `;

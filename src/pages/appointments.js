@@ -16,7 +16,7 @@ const skeletonStyles = `
   .aps-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 16px;}
   .aps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
   @media (max-width:1100px){.aps-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:768px){.aps-stats{grid-template-columns:repeat(2,1fr);}.aps-grid{grid-template-columns:1fr;}}
+  @media (max-width:768px){.aps-stats{grid-template-columns:repeat(2,1fr);}.aps-grid{grid-template-columns: minmax(0, 1fr);}}
   @media (prefers-reduced-motion:reduce){.aps-blk{animation:none;}}
 `;
 

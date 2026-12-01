@@ -216,8 +216,8 @@ const CSS = `
 .aq-ans p.clip { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .aq-more { border: 0; background: none; color: var(--g2); font-weight: 800; padding: 6px 0 0; cursor: pointer; font-family: inherit; font-size: 13.5px; }
 .aq-ans-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-@media (max-width: 900px) { .aq-grid { grid-template-columns: 1fr; } }
-@media (max-width: 575px) { .aq-card { padding: 16px 14px; } .aq-two { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .aq-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 575px) { .aq-card { padding: 16px 14px; } .aq-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* Apple look (2026-11-18) */
 .aq-head h1 { font-size: clamp(26px, 2.6vw, 32px); letter-spacing: -.03em; color: #1c1c1e; }

@@ -258,7 +258,7 @@ const SP_CSS = `
 .spp-b:disabled { opacity: .6; cursor: default; }
 .spp-note { margin: 0; font-size: 12.5px; color: var(--mut); text-align: center; max-width: 440px; }
 @media (max-width: 1023px) {
-  .spp { grid-template-columns: 1fr; }
+  .spp { grid-template-columns: minmax(0, 1fr); }
   .spp-preview { position: static; order: -1; }
 }
 @media (max-width: 575px) {

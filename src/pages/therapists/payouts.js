@@ -193,5 +193,5 @@ const PO_CSS = `
 .po-acct small { display: block; font-size: 12.5px; color: #5d6d64; font-variant-numeric: tabular-nums; }
 .po-missing { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px; }
 .po-missing b { font-size: 14px; color: #92400e; } .po-missing p { font-size: 12.5px; color: #92400e; margin: 2px 0 10px; }
-@media (max-width: 1023px) { .po-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1023px) { .po-grid { grid-template-columns: minmax(0, 1fr); } }
 `;

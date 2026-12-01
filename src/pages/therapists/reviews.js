@@ -354,13 +354,13 @@ const RV_CSS = `
 .rv-empty b { display: block; font-size: 16px; margin-bottom: 4px; }
 .rv-empty p { font-size: 13.5px; color: var(--mut); max-width: 440px; margin: 0 auto 14px; line-height: 1.55; }
 @media (max-width: 1023px) {
-  .rv-top { grid-template-columns: 1fr; }
+  .rv-top { grid-template-columns: minmax(0, 1fr); }
   .rv-mini { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 767px) {
   .rv-ask-wrap { place-items: end center; padding: 0; }
   .rv-ask { border-radius: 18px 18px 0 0; max-height: 92dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
-  .rv-grid { grid-template-columns: 1fr; }
+  .rv-grid { grid-template-columns: minmax(0, 1fr); }
   .rv-summary { gap: 14px; padding: 14px; }
   .rv-big { min-width: 92px; }
   .rv-big b { font-size: 38px; }

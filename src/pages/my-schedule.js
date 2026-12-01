@@ -346,7 +346,7 @@ export default function MySchedule() {
         @media (max-width: 767px) {
           .ms-title { display: none; } /* the app bar already says My Schedule */
           .ms-sub { margin: 0 0 12px; font-size: 13.5px; }
-          .ms-setup-strip { grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+          .ms-setup-strip { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 12px; }
           .ms-tabs { margin-bottom: 14px; }
           .ms-segtabs { flex: 1 1 100%; }
           .ms-tab { flex-direction: column; gap: 2px; height: 50px; padding: 0 2px; font-size: 12px; }

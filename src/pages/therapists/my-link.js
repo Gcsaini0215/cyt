@@ -250,7 +250,7 @@ const ML_CSS = `
 .ml-stats b { display: block; font-size: 26px; font-weight: 800; color: #135c37; }
 .ml-stats span { font-size: 12.5px; color: var(--mut); }
 .ml-tip { margin: 0; font-size: 13px; color: #6b5a3a; background: #fdf7ea; border: 1px solid #f0dfba; border-radius: 10px; padding: 9px 12px; }
-@media (max-width: 1023px) { .ml-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1023px) { .ml-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 575px) {
   .ml-hero { padding: 18px 16px; }
   .ml-hero-acts { width: 100%; }

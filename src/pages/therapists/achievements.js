@@ -159,7 +159,7 @@ const AC_CSS = `
 .ac-ladder li { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12px; background: #fbfdfb; }
 .ac-ladder b { display: block; color: var(--g-dk); font-size: 12.5px; } .ac-ladder span { color: var(--mut); }
 .ac-level-body small { font-size: 11.5px; color: var(--faint); }
-@media (max-width: 700px) { .ac-level { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .ac-level { grid-template-columns: minmax(0, 1fr); } }
 .ac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .ac-skel { height: 200px; border-radius: 16px; background: linear-gradient(90deg,#eef2f0,#f7f9f8,#eef2f0); background-size: 400px 100%; animation: acSh 1.2s infinite linear; }
 @keyframes acSh { from { background-position: -200px 0; } to { background-position: 200px 0; } }

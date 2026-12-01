@@ -347,7 +347,7 @@ const CSS = `
 .gp-gap a { display: inline-block; margin-left: 6px; font-weight: 800; color: #14532d !important; text-decoration: none !important; }
 .gp-gap.ok { background: #f0f8f3; border-color: #cfe3d6; color: #14532d; }
 
-@media (max-width: 900px) { .gp-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .gp-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
   .gp-card { padding: 14px; border-radius: 16px; }
   .gp-fu-row { flex-wrap: wrap; }
