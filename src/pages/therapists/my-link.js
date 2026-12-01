@@ -288,7 +288,7 @@ const ML_CSS = `
 .ml-row:first-of-type { box-shadow: none; }
 .ml-row-ic { color: #fff !important; }
 .ml-p-ig .ml-row-ic { background: linear-gradient(160deg, #feda75, #d62976 55%, #962fbf); box-shadow: 0 6px 12px -7px #d62976; }
-.ml-p-wa .ml-row-ic { background: linear-gradient(160deg, #4cd387, #179a52); box-shadow: 0 6px 12px -7px #1faa4f; }
+.ml-p-wa .ml-row-ic { background: linear-gradient(160deg, #2fbf63, #0f8a3e); box-shadow: 0 6px 12px -7px #1faa4f; }
 .ml-p-card .ml-row-ic { background: linear-gradient(160deg, #ffd36b, #f0a01c); box-shadow: 0 6px 12px -7px #f07b12; }
 .ml-row-t b { font-size: 15px; font-weight: 600; color: #1c1c1e; }
 .ml-row-t span { color: #8e8e93; }

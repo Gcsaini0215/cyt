@@ -47,10 +47,12 @@ function greeting(now) {
 
 /* ── 1. slim today bar ── */
 export function TodayBar({ firstName, now, todaySessions, nextSession, loading, refreshing, lastRefreshed, onRefresh, since, savingSince, onChangeSince, listing }) {
-  // a compact branded header that stays: the date, the day's sessions and the listing status are always in view (2026-12-02)
+  // the greeting says hello in full, then folds to a slim bar after a few seconds so the cards move up; tap it to open again (2026-12-02)
   const dateLine = new Date(now || Date.now()).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: IST });
+  const [mini, setMini] = React.useState(false);
+  React.useEffect(() => { if (loading) return undefined; const t = setTimeout(() => setMini(true), 6000); return () => clearTimeout(t); }, [loading]);
   return (
-    <div className="ov-today">
+    <div className={`ov-today${mini ? " mini" : ""}`} onClick={mini ? () => setMini(false) : undefined} title={mini ? "Show today's summary" : undefined}>
       <div className="ov-today-main">
         <div className="ov-today-date">{dateLine}</div>
         <div className="ov-hello-row">
@@ -59,6 +61,7 @@ export function TodayBar({ firstName, now, todaySessions, nextSession, loading, 
             <span className={refreshing ? "spin" : ""}>↻</span>
           </button>
         </div>
+        <span className="ov-today-mini">{todaySessions || 0} session{todaySessions === 1 ? "" : "s"} today</span>
         <div className="ov-today-line">
           {loading ? "Loading your day…" : (
             <>
@@ -228,7 +231,8 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
   const when = mins === null ? "" : mins <= 0 ? "Happening now" : mins < 60 ? `in ${mins} min` : mins < 1440 ? `in ${Math.floor(mins / 60)}h ${mins % 60}m` : fmtDay(s.date);
   const paid = Number(b.transaction?.amount?.$numberDecimal ?? b.transaction?.amount ?? b.amount?.$numberDecimal ?? b.amount) || 0;
   const forOther = /other/i.test(b.whom || "") ? [clean(b.cname), clean(b.relation_with_client)].filter(Boolean).join(" · ") : "";
-  const about = [clean(b.age || b.client?.age) && `${clean(b.age || b.client?.age)} yrs`, clean(b.client?.gender)].filter(Boolean).join(" · ");
+  const ageYrs = clean(b.age || b.client_age || (forOther ? "" : b.client?.age)); // the backend fills client_age from any booking or the Profile page
+  const about = [ageYrs && `${ageYrs} yrs`, clean(b.client?.gender)].filter(Boolean).join(" · ");
   const phone = digits(b.client?.phone);
   const notes = clean(b.notes);
   const assess = bookingAssessments(b, amap);
@@ -279,7 +283,7 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
             </div>
             <div className="ov-next-info">
               <div className="ov-next-name"><span className="ov-next-nm">{s.name}</span>{paid > 0 && payOk && <span className="ov-paid-stamp" title="Paid">Paid</span>}</div>
-              <div className="ov-next-sub">{fmtDay(s.date)} · {fmtTime(s.date)}</div>
+              <div className="ov-next-sub">{fmtDay(s.date)} · {fmtTime(s.date)}{ageYrs && <span className="ov-next-age"> · {ageYrs} yrs</span>}</div>
               {phone && (
                 <div className="ov-next-contact">
                   {phone && <a href={`tel:${phone}`} className="ov-pill call"><i aria-hidden="true"><CallRoundedIcon /></i>Call</a>}
@@ -302,17 +306,10 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
             {onReschedule && s.status !== "Started"
               ? <button type="button" className="ov-btn ghost" onClick={() => onReschedule(s)}><EventRepeatRoundedIcon />Reschedule</button>
               : <Link href="/appointments" className="ov-btn ghost">Details</Link>}
-            {report && <Link href={`/assessment-report/${report.reportId}`} className="ov-btn ghost ov-assess-btn ov-only-phone"><AssignmentRoundedIcon />{report.short} report{report.flag ? " ⚠" : ""}</Link>}
           </div>
           <button type="button" className="ov-more" aria-expanded={moreOpen} onClick={() => setMoreOpen((o) => !o)}>
             Session details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" /></svg>
           </button>
-          {assess.length > 0 && (
-            <div className="ov-next-assess ov-phone-block">
-              <span>Clinical assessment</span>
-              <AssessmentChips b={b} map={amap} />
-            </div>
-          )}
         </div>
 
         <div className="ov-next-right">

@@ -135,15 +135,15 @@ export const TILES = {
   "/my-schedule": G("#8be3a9", "#2aa55f", "rgba(42,165,95,.5)"),
   "/therapists/toolkit": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
   "/therapists/brain-explorer": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/messages": G("#4cd387", "#179a52", "rgba(23,154,82,.5)"),
+  "/therapists/messages": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
   "/therapists/notifications": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
   "/therapists/reviews": G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)"),
   "/therapists/my-link": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
   "/therapists/social-posts": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
   "/therapists/questions": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
-  "/therapists/google-listing": G("#4cd387", "#179a52", "rgba(23,154,82,.5)"),
+  "/therapists/google-listing": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
   "/therapists/achievements": G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)"),
-  "/therapists/payouts": G("#4cd387", "#179a52", "rgba(23,154,82,.5)"),
+  "/therapists/payouts": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
   "/my-plans": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
   "/therapist-questionnaires": G("#8be3a9", "#2aa55f", "rgba(42,165,95,.5)"),
   "/coupons": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
@@ -153,7 +153,7 @@ export const TILES = {
   "/therapists/help": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
 };
 const GOLD = G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)");
-export const tileOf = (item, up = false) => (up ? GOLD : TILES[item.to] || G("#4cd387", "#179a52", "rgba(23,154,82,.5)"));
+export const tileOf = (item, up = false) => (up ? GOLD : TILES[item.to] || G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"));
 
 export const isActive = (item, pathname) => (item.match || [item.to]).some((m) => pathname === m || pathname.startsWith(m.endsWith("/") ? m : `${m}/`));
 
@@ -227,7 +227,7 @@ html.tsn-anim .tsn-rail { transition: width .22s cubic-bezier(.2,.8,.2,1); }
   transition: background .15s ease, color .15s ease;
 }
 .tsn-ic { position: relative; flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
-  background: var(--tile, linear-gradient(160deg, #4cd387, #179a52)); box-shadow: 0 6px 12px -7px var(--tile-sh, rgba(18,128,74,.55)), inset 0 1px 0 rgba(255,255,255,.35);
+  background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e)); box-shadow: 0 6px 12px -7px var(--tile-sh, rgba(18,128,74,.55)), inset 0 1px 0 rgba(255,255,255,.35);
   transition: transform .15s ease, box-shadow .15s ease; }
 .tsn-ic svg { font-size: 20px; color: #fff; }
 .tsn-item:hover { background: #f3f6f4; color: #0b1712; }
