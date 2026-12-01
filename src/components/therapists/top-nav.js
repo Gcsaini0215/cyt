@@ -274,7 +274,7 @@ export default function DashboardTopNav() {
         </button>
         {/* phones / iPad: the page's name, like an app (the profile chip moves to the right as an avatar) */}
         <img src="/icons/cyt-icon-192.png" alt="Choose Your Therapist" className="tn-mark" width="34" height="34" />
-        <span className="tn-app-title"><em className="tn-who">Therapist</em>{pageTitle}</span>
+        <span className="tn-app-title">{pageTitle}</span>
         <a href="https://www.chooseyourtherapist.in" target="_blank" rel="noopener noreferrer" className="tn-app-site">WWW.CHOOSEYOURTHERAPIST.IN</a>
 
         {/* who's signed in — name, what they are, and whether the profile is live */}
