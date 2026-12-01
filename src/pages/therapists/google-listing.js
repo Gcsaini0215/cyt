@@ -121,7 +121,7 @@ export default function GoogleListingPage() {
           <div className="pt-card gl-card gl-no">
             <h2>First, a couple of things in your profile</h2>
             <p>Google only lists a place where clients actually come to see you — online-only practices can&apos;t have a Maps listing (it gets suspended).</p>
-            <ul>{data.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+            <ul>{(data.reasons || []).map((r) => <li key={r}>{r}</li>)}</ul>
             <Link href="/settings" className="gl-b main">Open Settings</Link>
           </div>
         )}

@@ -24,12 +24,14 @@ const STATUS = { assigned: ["Not opened yet", "new"], draft: ["Filling it in", "
 const dt = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "");
 const photoOf = (p) => (!p || /pngegg|default/i.test(p) ? "" : /^(https?:|data:)/.test(p) ? p : `${imagePath}/${p}`);
 
+const arr = (x) => (Array.isArray(x) ? x : []); // a missing list never crashes the page
+
 export default function ToolkitPage() {
   const router = useRouter();
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
   const [panel, setPanel] = useState(null); // { kind: "share" | "send" | "upgrade" | "why", tool } — worksheets themselves open as pages
-  const load = useCallback(() => fetchById(`${apiUrl}/therapist/worksheets`).then((r) => (r?.status ? setD(r.data) : setErr(r?.message || "Couldn't load"))).catch(() => setErr("Couldn't load your toolkit")), []);
+  const load = useCallback(() => fetchById(`${apiUrl}/therapist/worksheets`).then((r) => (r?.status ? setD({ ...(r.data || {}), mine: arr(r.data?.mine), entries: arr(r.data?.entries), links: arr(r.data?.links) }) : setErr(r?.message || "Couldn't load"))).catch(() => setErr("Couldn't load your toolkit")), []);
   useEffect(() => { load(); }, [load]);
   // worksheets clients send show up without a reload: refresh every 30 s while the page is open, and on return
   useEffect(() => {

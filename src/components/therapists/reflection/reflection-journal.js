@@ -174,8 +174,8 @@ export default function ReflectionJournal() {
       {data && (
         <section className="rj-list" aria-label="My reflections">
           <h2>My reflections</h2>
-          {!data.entries.length && <p className="rj-empty">Nothing yet. After a session that stays with you, take five minutes here.</p>}
-          {data.entries.map((e) => (
+          {!(data.entries || []).length && <p className="rj-empty">Nothing yet. After a session that stays with you, take five minutes here.</p>}
+          {(Array.isArray(data.entries) ? data.entries : []).map((e) => (
             <article key={e._id} className="rj-item">
               <button type="button" className="rj-item-h" onClick={() => setOpenId(openId === e._id ? "" : e._id)} aria-expanded={openId === e._id}>
                 <span><b>{e.label || "Session"}</b><small>{fmt(e.at)}</small></span>

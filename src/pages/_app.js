@@ -132,6 +132,8 @@ function MyApp({ Component, pageProps }) {
     "/coupons",
     "/settings",
     "/my-schedule",
+    "/my-plans", // therapist portal pages: no public "Request callback" tab or booking banner here (2026-12-02)
+    "/therapist-questionnaires",
     "/create-workshop",
     "/add-offline-client",
     "/therapist-blogs",

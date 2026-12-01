@@ -134,8 +134,8 @@ export default function MyPlans() {
 
         <div className="pt-stats">
           <div className="pt-stat"><small>Active plans</small><b>{data ? `${activeCount} of 3` : "—"}</b><span>Listing, Assessments, Coupons</span></div>
-          <div className="pt-stat"><small>Paid to CYT · all time</small><b>{data ? inr(data.totals.paid) : "—"}</b><span>{data?.totals.count ? `${data.totals.count} record${data.totals.count === 1 ? "" : "s"}` : "No payments yet"}</span></div>
-          <div className="pt-stat"><small>With CYT since</small><b>{data?.totals.since ? day(data.totals.since) : "—"}</b><span>First plan</span></div>
+          <div className="pt-stat"><small>Paid to CYT · all time</small><b>{data ? inr(data.totals?.paid || 0) : "—"}</b><span>{data?.totals?.count ? `${data.totals?.count} record${data.totals?.count === 1 ? "" : "s"}` : "No payments yet"}</span></div>
+          <div className="pt-stat"><small>With CYT since</small><b>{data?.totals?.since ? day(data.totals?.since) : "—"}</b><span>First plan</span></div>
         </div>
 
         <div className="mp-grid">

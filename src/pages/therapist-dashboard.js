@@ -838,6 +838,13 @@ const BRAND_CSS = `
 .ov .ov-iamt b { font-size: 15px; font-weight: 800; color: #14532d; }
 .ov .ov-iamt small { font-size: 11.5px; color: #7c8a83; }
 
+/* load error strip */
+.ov .ov-loaderr { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 12px 16px; border-radius: 16px;
+  background: #fff4ec; border: 1px solid #f6d3bd; color: #8a3a12; font-size: 13.5px; font-weight: 600; }
+.ov .ov-loaderr button { border: 0; height: 34px; padding: 0 14px; border-radius: 999px; background: #e8622c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ov .ov-loaderr button:disabled { opacity: .6; }
+.ov .ov-todo-wait { display: grid; place-items: center; min-height: 140px; color: #7c8a83; font-size: 13.5px; }
+
 /* empty lists */
 .ov .ov-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 16px; text-align: center; }
 .ov .ov-empty span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #f4f1e9; color: #9fb3a7; }
@@ -1453,6 +1460,10 @@ export default function TherapistDashboard() {
   const [doneBookings, setDoneBookings] = React.useState(null); // → "reflect on this session?" popup
   const [refreshing, setRefreshing] = React.useState(false);
   const [lastRefreshed, setLastRefreshed] = React.useState(null);
+  // "Couldn't load": the bookings call failed. A failed auto-refresh keeps what's on screen (2026-12-02 bug fix:
+  // one network blip used to wipe the page to "No upcoming sessions · ₹0" for a minute)
+  const [loadErr, setLoadErr] = React.useState(false);
+  const hasDataRef = React.useRef(false);
   const [clockTime, setClockTime] = React.useState(null);
 
   const [stats, setStats] = React.useState({
@@ -1518,17 +1529,23 @@ export default function TherapistDashboard() {
       setNextLoading(false);
       if (bookingsRes.status === "fulfilled" && bookingsRes.value?.status) setDoneBookings((bookingsRes.value.data || []).filter((b) => b.status === "Completed"));
       const [workshopRes, dashRes, reviewsRes] = await othersP;
+      const bookingsOk = bookingsRes.status === "fulfilled" && !!bookingsRes.value?.status;
+      if (!bookingsOk) {
+        setLoadErr(true); // keep the last good numbers (if any) and say so
+        return;
+      }
+      setLoadErr(false);
       const bookingsData = bookingsRes.status === "fulfilled" ? bookingsRes.value : {};
       const workshopData = workshopRes.status === "fulfilled" ? workshopRes.value : {};
       const dashResData = dashRes.status === "fulfilled" ? dashRes.value : {};
       const reviewsData = reviewsRes.status === "fulfilled" ? reviewsRes.value : {};
 
-      setMyReviews(reviewsData?.status ? reviewsData.data || [] : []);
-      const dashData = dashResData?.status ? dashResData.data || {} : {};
+      if (reviewsData?.status) setMyReviews(reviewsData.data || []); // a failed reviews call keeps the last list
+      const dashData = dashResData?.status ? dashResData.data || {} : { since: undefined };
       // Overview only counts from the therapist's "start fresh" date, if set —
       // records themselves are untouched (appointments page shows everything).
       const sinceDate = safeDate(dashData.since);
-      setSince(dashData.since || null);
+      if (dashResData?.status) setSince(dashData.since || null);
       const inRange = (d) => !sinceDate || (d && d >= sinceDate);
       const bookings = (bookingsData?.status ? bookingsData.data || [] : [])
         .filter((b) => inRange(safeDate(b.booking_date)));
@@ -1544,6 +1561,9 @@ export default function TherapistDashboard() {
       const totalClients = Number(dashData.client) || 0;
 
       let monthEarnings = 0, lastMonthEarnings = 0, todayRevenue = 0;
+      // the trend compares like with like: this month so far vs the same number of days last month
+      const lastMonthSameDay = new Date(lastMonthStart.getTime() + (now - monthStart));
+      let lastMonthToDate = 0, lastMonthSessionsToDate = 0;
       let completedCount = 0, pendingCount = 0, monthSessions = 0, lastMonthSessions = 0;
       const firstSeen = new Map(); // client id -> first booking date
       const todayClientIds = new Set();
@@ -1555,10 +1575,10 @@ export default function TherapistDashboard() {
         const amt = earningOf(b); // your share (70% to start, more with achievements)
         if (bd) {
           if (bd >= monthStart) monthEarnings += amt;
-          else if (bd >= lastMonthStart) lastMonthEarnings += amt;
+          else if (bd >= lastMonthStart) { lastMonthEarnings += amt; if (bd < lastMonthSameDay) lastMonthToDate += amt; }
           if (bStatus !== "Cancelled") {
             if (bd >= monthStart) monthSessions++;
-            else if (bd >= lastMonthStart) lastMonthSessions++;
+            else if (bd >= lastMonthStart) { lastMonthSessions++; if (bd < lastMonthSameDay) lastMonthSessionsToDate++; }
           }
           const cid = b.client?._id ? b.client._id.toString() : null;
           if (cid && (!firstSeen.has(cid) || bd < firstSeen.get(cid))) firstSeen.set(cid, bd);
@@ -1577,7 +1597,7 @@ export default function TherapistDashboard() {
         const wd = safeDate(w.createdAt || w.created_at || w.date);
         if (wd) {
           if (wd >= monthStart) monthEarnings += amt;
-          else if (wd >= lastMonthStart) lastMonthEarnings += amt;
+          else if (wd >= lastMonthStart) { lastMonthEarnings += amt; if (wd < lastMonthSameDay) lastMonthToDate += amt; }
           if (wd.toDateString() === todayStr) todayRevenue += amt;
         }
       });
@@ -1611,9 +1631,11 @@ export default function TherapistDashboard() {
       const weekStart = new Date(now);
       weekStart.setDate(now.getDate() - 6);
       weekStart.setHours(0, 0, 0, 0);
+      const weekEnd = new Date(now);
+      weekEnd.setHours(23, 59, 59, 999);
       bookings.forEach((b) => {
         const d = safeDate(b.booking_date);
-        if (d && d >= weekStart) {
+        if (d && d >= weekStart && d <= weekEnd) { // upcoming sessions no longer land on last week's days
           const k = DAY_NAMES[d.getDay()];
           weekMap[k].sessions++;
           weekMap[k].revenue += earningOf(b);
@@ -1661,8 +1683,8 @@ export default function TherapistDashboard() {
         .sort((a, b) => (a.status === "Success") - (b.status === "Success"));
 
       let monthGrowth = null;
-      if (lastMonthEarnings > 0) {
-        const pct = Math.round(((monthEarnings - lastMonthEarnings) / lastMonthEarnings) * 100);
+      if (lastMonthToDate > 0) {
+        const pct = Math.round(((monthEarnings - lastMonthToDate) / lastMonthToDate) * 100);
         monthGrowth = `${pct > 0 ? "+" : ""}${Math.abs(pct) > 999 ? (pct > 0 ? ">999" : "<-999") : pct}%`;
       }
 
@@ -1678,10 +1700,11 @@ export default function TherapistDashboard() {
         completedCount,
         completionRate,
         monthGrowth,
-        monthGrowthUp: monthEarnings >= lastMonthEarnings,
+        monthGrowthUp: monthEarnings >= lastMonthToDate,
         lastMonthEarnings: Math.round(lastMonthEarnings),
         monthSessions,
         lastMonthSessions,
+        lastMonthSessionsToDate,
         newClients: [...firstSeen.values()].filter((d) => d >= monthStart).length,
       });
       setUpcomingSessions(upcomingList);
@@ -1690,7 +1713,9 @@ export default function TherapistDashboard() {
       setMonthlyData(Array.from(monthlyMap.values()));
       setInvoices(inv);
       setLastRefreshed(new Date());
+      hasDataRef.current = true;
     } catch (e) {
+      setLoadErr(true);
       console.error("Dashboard error:", e);
     } finally {
       setLoading(false);
@@ -1786,7 +1811,9 @@ export default function TherapistDashboard() {
     }
     return live ? { label: "Free · live", tone: "ok", title: "Your profile is live" } : { label: "Not live yet", tone: "warn", title: "Choose a package to go live" };
   })();
-  const sessionTrend = stats.lastMonthSessions > 0 ? `${Math.round(((stats.monthSessions - stats.lastMonthSessions) / stats.lastMonthSessions) * 100)}%` : undefined;
+  const sessionPct = stats.lastMonthSessionsToDate > 0 ? Math.round(((stats.monthSessions - stats.lastMonthSessionsToDate) / stats.lastMonthSessionsToDate) * 100) : null;
+  const sessionTrend = sessionPct === null ? undefined : `${sessionPct > 0 ? "+" : ""}${Math.abs(sessionPct) > 999 ? (sessionPct > 0 ? ">999" : "<-999") : sessionPct}%`;
+  const noData = loading || (loadErr && !hasDataRef.current); // first load failed: show "—", not false zeros
   const todoItems = [
     ...actionTodos,
     ...(timingsTodo ? [timingsTodo] : []),
@@ -1835,6 +1862,13 @@ export default function TherapistDashboard() {
           <RescheduleDialog booking={rescheduling} onClose={() => setRescheduling(null)}
             onDone={(_, msg) => { toast.success(msg || "Session rescheduled"); load(true); }} />
 
+          {loadErr && (
+            <div className="ov-loaderr" role="alert">
+              <span>{hasDataRef.current ? "Couldn't refresh — showing what loaded last." : "Couldn't load your dashboard. Check your connection and try again."}</span>
+              <button type="button" onClick={() => load(true)} disabled={refreshing}>{refreshing ? "Trying…" : "Try again"}</button>
+            </div>
+          )}
+
           {/* notice from the CYT team (newest unread) */}
           <TeamBanner />
 
@@ -1842,13 +1876,13 @@ export default function TherapistDashboard() {
           {/* the Next session card shows only when a booking is coming up (no empty "No sessions booked yet" card) */}
           <div className={`ov-top${!nextLoading && !nextSession ? " no-next" : ""}`}>
             {(nextLoading || nextSession) && <NextSessionSlider sessions={upcomingSessions} loading={nextLoading} therapist={therapistInfo} onJoin={(x) => joinSession(x.id, x.meet).catch((e) => toast.error(e.message))} onReschedule={(x) => setRescheduling(x)} onChanged={() => load(true)} />}
-            <TodoCard items={todoItems} pct={completionPct} />
+            {therapistInfo?.user ? <TodoCard items={todoItems} pct={completionPct} /> : <div className="ov-card ov-todo ov-todo-wait">To-do loads with your profile…</div>}
             <KpiHead since={since} savingSince={savingSince} onChangeSince={changeSince} />
             <div className="ov-kpis">
-              <KpiCard label="Your earnings · month" short="Earnings" value={stats.monthEarnings} isCurrency trend={stats.monthGrowth} trendUp={stats.monthGrowthUp} spark={monthlyData.map((m) => m.revenue)} labels={monthlyData.map((m) => m.name)} caption="Your share · last 6 months" href="/therapists/payouts" tone="green" loading={loading} Icon={CurrencyRupeeRoundedIcon} hint="Your share · Payouts" />
-              <KpiCard label="Sessions · month" short="Sessions" value={stats.monthSessions} trend={sessionTrend} trendUp={stats.monthSessions >= stats.lastMonthSessions} spark={monthlyData.map((m) => m.sessions)} labels={monthlyData.map((m) => m.name)} caption="Sessions per month" href="/appointments" tone="teal" loading={loading} Icon={EventAvailableRoundedIcon} hint="Sessions" chart="bars" />
-              <KpiCard label="New clients" value={stats.newClients} spark={monthlyData.map((m) => m.clients || 0)} labels={monthlyData.map((m) => m.name)} caption="First-time clients per month" href="/appointments" tone="gold" loading={loading} Icon={PersonAddAlt1RoundedIcon} hint="Clients" />
-              <KpiCard label={`Rating (${myReviews.length})`} value={ratingAvg === "—" ? "—" : `${ratingAvg} ★`} href="/therapists/reviews" tone="amber" loading={loading} Icon={StarRateRoundedIcon} hint={myReviews.length ? "Reviews" : "Ask clients for a review"} chart="stars" rating={ratingAvg === "—" ? 0 : Number(ratingAvg)} count={myReviews.length} caption="Average client rating" />
+              <KpiCard label="Your earnings · month" short="Earnings" value={stats.monthEarnings} isCurrency trend={stats.monthGrowth} trendUp={stats.monthGrowthUp} spark={monthlyData.map((m) => m.revenue)} labels={monthlyData.map((m) => m.name)} caption="Your share · last 6 months" href="/therapists/payouts" tone="green" loading={noData} Icon={CurrencyRupeeRoundedIcon} hint="Your share · Payouts" />
+              <KpiCard label="Sessions · month" short="Sessions" value={stats.monthSessions} trend={sessionTrend} trendUp={stats.monthSessions >= (stats.lastMonthSessionsToDate || 0)} spark={monthlyData.map((m) => m.sessions)} labels={monthlyData.map((m) => m.name)} caption="Sessions per month" href="/appointments" tone="teal" loading={noData} Icon={EventAvailableRoundedIcon} hint="Sessions" chart="bars" />
+              <KpiCard label="New clients" value={stats.newClients} spark={monthlyData.map((m) => m.clients || 0)} labels={monthlyData.map((m) => m.name)} caption="First-time clients per month" href="/appointments" tone="gold" loading={noData} Icon={PersonAddAlt1RoundedIcon} hint="Clients" />
+              <KpiCard label={`Rating (${myReviews.length})`} value={ratingAvg === "—" ? "—" : `${ratingAvg} ★`} href="/therapists/reviews" tone="amber" loading={noData} Icon={StarRateRoundedIcon} hint={myReviews.length ? "Reviews" : "Ask clients for a review"} chart="stars" rating={ratingAvg === "—" ? 0 : Number(ratingAvg)} count={myReviews.length} caption="Average client rating" />
             </div>
           </div>
 
@@ -1872,7 +1906,7 @@ export default function TherapistDashboard() {
                     <Pager pg={upPg} compact />
                   </>
                 ) : (
-                  <EmptyState icon={EventAvailableRoundedIcon} text="No upcoming sessions" />
+                  <EmptyState icon={EventAvailableRoundedIcon} text={noData && loadErr ? "Couldn't load your sessions" : "No upcoming sessions"} />
                 )}
               </DashCard>
             <div className="ov-pair">
@@ -1913,7 +1947,7 @@ export default function TherapistDashboard() {
           <div className="ov-insight-grid">
             <DashCard icon={InsightsRoundedIcon} tone="purple" title="Performance" sub="Your earnings & sessions trend" disablePad>
               {stats.monthGrowth && (
-                <div className="ov-compare">This month vs last: <b className={stats.monthGrowthUp ? "up" : "down"}>{stats.monthGrowth}</b> earnings · {stats.monthSessions} vs {stats.lastMonthSessions} sessions</div>
+                <div className="ov-compare">This month vs the same days last month: <b className={stats.monthGrowthUp ? "up" : "down"}>{stats.monthGrowth}</b> earnings · {stats.monthSessions} vs {stats.lastMonthSessionsToDate} sessions</div>
               )}
               {mounted ? (
                 <PerformanceChart weeklyData={weeklyData} monthlyData={monthlyData} />
