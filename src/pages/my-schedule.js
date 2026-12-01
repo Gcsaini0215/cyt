@@ -231,7 +231,7 @@ export default function MySchedule() {
           box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); transition: transform .15s ease; }
         .ms-sum:hover { transform: translateY(-1px); }
         .ms-sum > i { width: 36px; height: 36px; border-radius: 11px; color: #fff; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; background: linear-gradient(160deg, #5ab0ff, #0a6cff); box-shadow: 0 6px 12px -7px #0f766e; }
-        .ms-sum + .ms-sum > i { background: linear-gradient(160deg, #6be585, #22b14c); box-shadow: 0 6px 12px -7px #12804a; }
+        .ms-sum + .ms-sum > i { background: linear-gradient(160deg, #55d273, #1c9c43); box-shadow: 0 6px 12px -7px #12804a; }
         .ms-sum > span { flex: 1; min-width: 0; }
         .ms-sum small { display: block; font-size: 12.5px; font-weight: 600; color: #8e8e93; }
         .ms-sum b { display: block; font-size: 15px; font-weight: 600; color: #1c1c1e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -256,7 +256,7 @@ export default function MySchedule() {
           background: #fff; border: 0; border-radius: 18px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); min-width: 0; }
         .ms-card-s > i { grid-area: ic; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 15px; }
         .ms-card-s.c1 > i { background: linear-gradient(160deg, #5ab0ff, #0a6cff); } .ms-card-s.c2 > i { background: linear-gradient(160deg, #ffcc4d, #ff9500); }
-        .ms-card-s.c3 > i { background: linear-gradient(160deg, #6be585, #22b14c); } .ms-card-s.c4 > i { background: linear-gradient(160deg, #b98cff, #7d4ed8); }
+        .ms-card-s.c3 > i { background: linear-gradient(160deg, #55d273, #1c9c43); } .ms-card-s.c4 > i { background: linear-gradient(160deg, #b98cff, #7d4ed8); }
         .ms-card-s small { grid-area: lab; font-size: 13.5px; font-weight: 600; color: #1c1c1e; }
         .ms-card-s b { grid-area: num; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -.03em; color: #1c1c1e; margin-top: 6px; }
         .ms-card-s span { grid-area: sub; font-size: 12.5px; color: #8e8e93; }

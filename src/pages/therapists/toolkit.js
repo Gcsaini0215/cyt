@@ -546,7 +546,7 @@ const CSS = `
 .tk-pick label.on { background: #fff; }
 .tk-pick input { position: absolute; opacity: 0; pointer-events: none; }
 .tk-pick img, .tk-pick .tk-av { width: 36px; height: 36px; border-radius: 50%; }
-.tk-pick .tk-av { display: grid; place-items: center; background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; font-weight: 700; }
+.tk-pick .tk-av { display: grid; place-items: center; background: linear-gradient(160deg, #55d273, #1c9c43); color: #fff; font-weight: 700; }
 .tk-pick-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tk-pick-t b { font-size: 15px; font-weight: 600; color: #1c1c1e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tk-pick-t small { font-size: 12px; color: #8e8e93; }

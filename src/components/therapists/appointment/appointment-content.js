@@ -959,7 +959,7 @@ const APX_CSS = `
 .apx .apx-time span { font-size: 11.5px; color: var(--ap-2); }
 .apx .apx-time em { background: #fff; color: #c2570c; font-weight: 700; }
 .apx .apx-main { padding: 6px 8px 4px 10px; gap: 8px; }
-.apx .apx-av { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; font-size: 12.5px; font-weight: 700; }
+.apx .apx-av { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(160deg, #55d273, #1c9c43); color: #fff; font-size: 12.5px; font-weight: 700; }
 .apx .apx-card.done .apx-av, .apx .apx-card.cancel .apx-av { background: linear-gradient(160deg, #b98cff, #7d4ed8); }
 .apx .apx-who-txt b { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
 .apx .apx-who-txt span { font-size: 12.5px; color: var(--ap-3); }
@@ -987,7 +987,7 @@ const APX_CSS = `
 /* details drawer: an iPad sheet — light header, inset grouped sections */
 .apx .apx-drawer { background: #f2f4f3; }
 .apx .apx-dr-head { background: #fff; color: var(--ap-ink); border-bottom: 1px solid var(--ap-line); }
-.apx .apx-dr-head .apx-av { background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; border-radius: 50%; }
+.apx .apx-dr-head .apx-av { background: linear-gradient(160deg, #55d273, #1c9c43); color: #fff; border-radius: 50%; }
 .apx .apx-dr-who b { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
 .apx .apx-dr-who span { color: var(--ap-2); }
 .apx .apx-x { border: 0; border-radius: 50%; background: var(--ap-fill); color: var(--ap-ink); }

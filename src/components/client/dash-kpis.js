@@ -141,7 +141,7 @@ export function ScreeningSection({ due = false }) {
 export const KPI_CSS = `
 .ck-scr { background: #fff; border: 1px solid #e6ece8; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 24px -20px rgba(15,23,42,.35); }
 .ck-scr-h { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.ck-scr-ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none; background: linear-gradient(160deg, #6be585, #22b14c); box-shadow: 0 6px 14px -6px rgba(18,128,74,.6); }
+.ck-scr-ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none; background: linear-gradient(160deg, #55d273, #1c9c43); box-shadow: 0 6px 14px -6px rgba(18,128,74,.6); }
 .ck-scr-ic svg { font-size: 23px; }
 .ck-scr-h > div { flex: 1; min-width: 0; }
 .ck-scr-h b { display: block; font-size: 17px; font-weight: 800; color: #0b1712; }
@@ -187,7 +187,7 @@ a.ck:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(15,
 .ck-v { font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ck-l { font-size: 13px; font-weight: 700; color: #2e3d35; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ck-s { font-size: 11.5px; font-weight: 600; color: var(--ck-ink); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.ck.done { --ck-tile: linear-gradient(160deg, #6be585, #22b14c); --ck-sh: rgba(34,177,76,.5); --ck-soft: #e3f6ea; --ck-ink: #15803d; }
+.ck.done { --ck-tile: linear-gradient(160deg, #55d273, #1c9c43); --ck-sh: rgba(28,156,67,.5); --ck-soft: #e3f6ea; --ck-ink: #15803d; }
 .ck.up { --ck-tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --ck-sh: rgba(10,108,255,.5); --ck-soft: #e3effd; --ck-ink: #0f766e; }
 .ck.month { --ck-tile: linear-gradient(160deg, #b98cff, #7d4ed8); --ck-sh: rgba(125,78,216,.5); --ck-soft: #efe8fd; --ck-ink: #0f766e; }
 .ck.ther { --ck-tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --ck-sh: rgba(255,45,85,.5); --ck-soft: #fde7ed; --ck-ink: #be123c; }

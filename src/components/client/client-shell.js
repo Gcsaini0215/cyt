@@ -82,20 +82,20 @@ const CLS_TILES = {
   "/client/find": TG("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
   "/client/favrioute-therapits": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
   "/client/ask": TG("#5fc9b5", "#0a6cff", "rgba(10,108,255,.5)"),
-  "/client/messages": TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/client/messages": TG("#55d273", "#1c9c43", "rgba(28,156,67,.5)"),
   "/my-settings": TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
   "/client/check-ins": TG("#5fc9b5", "#0a6cff", "rgba(10,108,255,.5)"),
   "/self-assessment": TG("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
   "/therapy-for/relationships": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
   "/therapy-for/parenting": TG("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
-  "/noida-appointment": TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/noida-appointment": TG("#55d273", "#1c9c43", "rgba(28,156,67,.5)"),
   "/blogs": TG("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
   checks: TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
   links: TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
-  talk: TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  talk: TG("#55d273", "#1c9c43", "rgba(28,156,67,.5)"),
   out: TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
 };
-const tileOf = (k) => CLS_TILES[k] || TG("#6be585", "#22b14c", "rgba(34,177,76,.5)");
+const tileOf = (k) => CLS_TILES[k] || TG("#55d273", "#1c9c43", "rgba(28,156,67,.5)");
 
 const CYCLE_ITEM = { to: "/client/cycle", label: "Cycle & Mood", Icon: SpaRoundedIcon };
 // worksheets from my therapist (pages/client/worksheets)
@@ -579,20 +579,20 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-mob-line { display: none; }
   .cls-mob { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); overflow: visible; }
   .cls-mob-item { position: relative; gap: 4px; font-size: 11px; font-weight: 700; color: #4b5a52 !important; min-height: 66px; }
-  .cls-mob-ic { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
+  .cls-mob-ic { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43));
     box-shadow: 0 6px 12px -6px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .cls-mob-ic svg { font-size: 22px; color: #fff; }
   .cls-mob-item.on { color: #0b1712 !important; font-weight: 800; }
-  .cls-mob-item.on .cls-mob-ic { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); transform: translateY(-2px); }
+  .cls-mob-item.on .cls-mob-ic { background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43)); transform: translateY(-2px); }
   .cls-mob-item.on::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
-  .cls-mob-item[data-k="home"]      { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .cls-mob-item[data-k="home"]      { --tile: linear-gradient(160deg, #55d273, #1c9c43); --tile-sh: rgba(28,156,67,.5); }
   .cls-mob-item[data-k="sessions"]  { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .cls-mob-item[data-k="explore"]   { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
   .cls-mob-item[data-k="shortlist"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
   .cls-mob-item[data-k="more"]      { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
 
   /* More sheet: colourful app icons */
-  .cls-tile-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
+  .cls-tile-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43));
     box-shadow: 0 10px 18px -10px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .cls-tile-ic svg { color: #fff !important; font-size: 26px; }
   .cls-tiles > .on .cls-tile-ic { background: var(--tile); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
@@ -602,7 +602,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-tiles > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .cls-tiles > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
   .cls-tiles > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
-  .cls-tiles > :nth-child(8n+4) { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .cls-tiles > :nth-child(8n+4) { --tile: linear-gradient(160deg, #55d273, #1c9c43); --tile-sh: rgba(28,156,67,.5); }
   .cls-tiles > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
   .cls-tiles > :nth-child(8n+6) { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
   .cls-tiles > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
@@ -688,7 +688,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
   .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
-  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #55d273, #1c9c43); --tile-sh: rgba(28,156,67,.5); }
   .cls-mob { gap: 10px; }
   .cls-mob-item { width: 80px; font-size: 11.5px; white-space: nowrap; }
   .cls-dock-l { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -742,7 +742,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-me-btn { color: #1c1c1e; border-radius: 999px; padding: 0 10px 0 4px; }
   .cls-me-btn:hover { background: #f4f6f5; }
   .cls-me-btn svg { color: #8e8e93; }
-  .cls-av { border-radius: 50%; background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5fd08f; }
+  .cls-av { border-radius: 50%; background: linear-gradient(160deg, #55d273, #1c9c43); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5fd08f; }
 
   /* rail: white, each page a colourful app tile */
   .cls-rail { border-right: 1px solid rgba(15,23,42,.07); gap: 4px; }

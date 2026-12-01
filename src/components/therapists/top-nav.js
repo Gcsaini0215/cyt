@@ -696,11 +696,11 @@ const TN_CSS = `
   .tn-mob-line { display: none; }
   .tn-mob-nav { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); overflow: visible; }
   .tn-mob-item { gap: 4px; font-size: 11px; font-weight: 700; color: #4b5a52; min-height: 66px; }
-  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
+  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43));
     box-shadow: 0 6px 12px -6px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-mob-ico svg { font-size: 22px; color: #fff; }
   .tn-mob-item.active { color: #0b1712; font-weight: 800; }
-  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); transform: translateY(-2px); }
+  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43)); transform: translateY(-2px); }
   .tn-mob-item.active::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
   /* bottom bar: iPhone-style app colours (owner pick 2026-12-02) — blue, orange, red calendar, grey Settings, purple More */
   .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.6); }
@@ -710,16 +710,16 @@ const TN_CSS = `
   .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.6); }
 
   /* menu tiles: colourful app icons */
-  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
+  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43));
     box-shadow: 0 10px 18px -10px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-drawer-group a svg, .tn-drawer-group > button svg { color: #fff !important; font-size: 26px; }
-  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
+  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #55d273, #1c9c43)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
   .tn-drawer-group a:active .tn-dr-ic { background: var(--tile); transform: scale(.9); }
   .tn-dr-lbl { color: #1f2a24; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
   .tn-page > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .tn-page > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
   .tn-page > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
-  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #55d273, #1c9c43); --tile-sh: rgba(28,156,67,.5); }
   .tn-page > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
   .tn-page > :nth-child(8n+6) { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
   .tn-page > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
@@ -804,7 +804,7 @@ const TN_CSS = `
   .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
   .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
-  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #55d273, #1c9c43); --tile-sh: rgba(28,156,67,.5); }
   .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
   .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
   .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }

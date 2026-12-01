@@ -363,7 +363,7 @@ const HOME_CSS = `
 .ch-quick a:nth-child(1) { --qa: linear-gradient(160deg, #ff8a9a, #ff2d55); --qa-sh: rgba(255,45,85,.5); }
 .ch-quick a:nth-child(2) { --qa: linear-gradient(160deg, #5fc9b5, #0a6cff); --qa-sh: rgba(10,108,255,.5); }
 .ch-quick a:nth-child(3) { --qa: linear-gradient(160deg, #b98cff, #7d4ed8); --qa-sh: rgba(125,78,216,.5); }
-.ch-quick a:nth-child(4) { --qa: linear-gradient(160deg, #6be585, #22b14c); --qa-sh: rgba(34,177,76,.5); }
+.ch-quick a:nth-child(4) { --qa: linear-gradient(160deg, #55d273, #1c9c43); --qa-sh: rgba(28,156,67,.5); }
 .ch-band { grid-area: band; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .ch-band > * { flex: 1 1 300px; min-width: 0; margin: 0 !important; }
 .ch-band > .ch-mood { flex: 2 1 620px; display: flex; }
