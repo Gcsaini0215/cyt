@@ -38,7 +38,7 @@ export default function InvoicesHeader({ invoices = [], loading, since }) {
 
   return (
     <Box sx={{ mb: { xs: 2, md: 2.5 } }}>
-      <Box component="nav" aria-label="breadcrumb" sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: 13, color: "#64748b", fontWeight: 600 }}>
+      <Box component="nav" aria-label="breadcrumb" sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: 13, color: "#5d6d64", fontWeight: 600 }}>
         <Link href="/therapist-dashboard" style={{ color: "inherit", textDecoration: "none" }}>Dashboard</Link>
         <ChevronRightRoundedIcon sx={{ fontSize: 16 }} />
         <Box component="span" sx={{ color: "#14532d" }}>Invoices</Box>
@@ -47,7 +47,7 @@ export default function InvoicesHeader({ invoices = [], loading, since }) {
       <Box sx={{
         position: "relative", overflow: "hidden", borderRadius: "16px", color: "#fff",
         p: { xs: 2, sm: 2.5, md: 3 },
-        background: "radial-gradient(120% 140% at 100% 0%, rgba(74,222,128,.22) 0%, transparent 55%), linear-gradient(135deg, #0f3d24 0%, #134e2b 55%, #17663a 100%)",
+        background: "radial-gradient(120% 140% at 100% 0%, rgba(74,222,128,.22) 0%, transparent 55%), linear-gradient(135deg, #1f8a4c 0%, #1a7d45 55%, #166b3c 100%)",
         boxShadow: "0 18px 40px -22px rgba(15,61,36,.55)",
       }}>
         <Box sx={{ position: "absolute", top: -70, right: -50, width: 220, height: 220, borderRadius: "50%", border: "1px solid rgba(255,255,255,.08)", pointerEvents: "none" }} />

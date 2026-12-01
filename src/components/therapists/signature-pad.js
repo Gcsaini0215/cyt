@@ -45,14 +45,14 @@ export default function SignaturePad({ value, onChange, disabled }) {
     drawing.current = true;
     last.current = pos(e);
     const ctx = ref.current.getContext("2d");
-    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(last.current.x, last.current.y, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0b1712"; ctx.beginPath(); ctx.arc(last.current.x, last.current.y, 1.5, 0, Math.PI * 2); ctx.fill();
   };
   const move = (e) => {
     if (!drawing.current) return;
     e.preventDefault();
     const ctx = ref.current.getContext("2d");
     const p = pos(e);
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "#0b1712"; ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath(); ctx.moveTo(last.current.x, last.current.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     last.current = p;
   };
@@ -92,9 +92,9 @@ const SGP_CSS = `
 .sgp-box { position: relative; width: 100%; max-width: 440px; }
 .sgp-c { display: block; width: 100%; aspect-ratio: 3 / 1; background: #fff; border: 1.5px dashed #b9d4c3; border-radius: 12px; touch-action: none; cursor: crosshair; }
 .sgp-c.off { cursor: default; opacity: .7; }
-.sgp-line { position: absolute; left: 18px; right: 18px; bottom: 22%; border-top: 1px solid #cbd5e1; font-size: 10px; color: #94a3b8; padding-top: 2px; pointer-events: none; }
+.sgp-line { position: absolute; left: 18px; right: 18px; bottom: 22%; border-top: 1px solid #d6d3c9; font-size: 10px; color: #8a978f; padding-top: 2px; pointer-events: none; }
 .sgp-acts { display: flex; gap: 14px; margin-top: 6px; }
-.sgp-acts button, .sgp-acts label { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: #1d4ed8; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.sgp-acts .off, .sgp-acts button:disabled { color: #94a3b8; cursor: default; }
+.sgp-acts button, .sgp-acts label { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: #0f766e; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.sgp-acts .off, .sgp-acts button:disabled { color: #8a978f; cursor: default; }
 .sgp-err { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: #b91c1c; }
 `;

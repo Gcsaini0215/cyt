@@ -112,10 +112,10 @@ const SV_CSS = `
 .sv { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: center; margin: 14px 0; padding: 20px; border-radius: 22px;
   background: radial-gradient(90% 120% at 100% 0%, rgba(236,199,125,.28), transparent 55%), linear-gradient(135deg, #fffaf0 0%, #f3f8f4 100%); border: 1px solid #e8dfc8; box-shadow: 0 10px 26px -20px rgba(15,23,42,.35); }
 .sv-l { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
-.sv-ic { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #2fa36a, #14532d); box-shadow: 0 10px 18px -10px #14532d; }
+.sv-ic { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #8be3a9, #2aa55f); box-shadow: 0 10px 18px -10px #14532d; }
 .sv-eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #a16207; margin-bottom: 4px; }
 .sv h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: #10241a; }
-.sv-l p { margin: 0; font-size: 14px; line-height: 1.55; color: #475569; }
+.sv-l p { margin: 0; font-size: 14px; line-height: 1.55; color: #4b5a52; }
 .sv-r { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sv-btn { height: 46px; padding: 0 20px; border: 0; border-radius: 14px; background: #14532d; color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 18px -12px rgba(20,83,45,.9); }
 .sv-btn:hover { background: #0f3f23; } .sv-btn:disabled { opacity: .55; cursor: default; }
@@ -141,7 +141,7 @@ const SV_CSS = `
 .sv-acts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sv-link { border: 0; background: none; padding: 0; color: #15803d; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 .sv-err { margin: 0; color: #b42318; font-size: 13.5px; font-weight: 700; }
-.sv-done > b { font-size: 16px; color: #15803d; } .sv-done > span { font-size: 13.5px; color: #475569; }
-.sv-reply { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 13.5px; color: #334155; }
+.sv-done > b { font-size: 16px; color: #15803d; } .sv-done > span { font-size: 13.5px; color: #4b5a52; }
+.sv-reply { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 13.5px; color: #2e3d35; }
 @media (max-width: 900px) { .sv { grid-template-columns: minmax(0, 1fr); } }
 `;

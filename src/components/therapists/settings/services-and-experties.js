@@ -163,7 +163,7 @@ export default function ServicesAndExperties({ onDirty }) {
         </div>
 
         <div style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #eef2f0" }}>
-          <div style={{ fontSize: 12.5, fontWeight: 700, color: "#334155", marginBottom: 8 }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: "#2e3d35", marginBottom: 8 }}>
             Selected · {selectedExpertise.length}
           </div>
           {selectedExpertise.length ? (

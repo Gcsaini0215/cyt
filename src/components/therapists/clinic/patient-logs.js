@@ -349,7 +349,7 @@ export default function ClientLogs() {
               sx={{ 
                 mb: 4, 
                 borderRadius: '16px', 
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e8e5dc',
                 boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
                 background: '#ffffff',
                 position: 'relative',
@@ -456,7 +456,7 @@ export default function ClientLogs() {
                       '& .MuiOutlinedInput-root': { 
                         borderRadius: '6px',
                         bgcolor: '#ffffff',
-                        color: '#1e293b'
+                        color: '#14231b'
                       },
                       '& .MuiOutlinedInput-input': {
                         py: { xs: 0.8, sm: 1.2 },
@@ -562,9 +562,9 @@ export default function ClientLogs() {
                         variant="contained"
                         disabled={submitting}
                         sx={{ 
-                          bgcolor: formData.id ? '#1e40af' : '#1e7a4c', 
-                          '&:hover': { bgcolor: formData.id ? '#1e3a8a' : '#1b6843' },
-                          '&:disabled': { bgcolor: '#cbd5e1', color: '#94a3b8' },
+                          bgcolor: formData.id ? '#0f766e' : '#1e7a4c', 
+                          '&:hover': { bgcolor: formData.id ? '#0f766e' : '#1b6843' },
+                          '&:disabled': { bgcolor: '#d6d3c9', color: '#8a978f' },
                           borderRadius: '12px',
                           py: isMobile ? 1.5 : 1.2,
                           fontWeight: 800,
@@ -625,7 +625,7 @@ export default function ClientLogs() {
                 elevation={0} 
                 sx={{ 
                   borderRadius: '16px', 
-                  border: '1px solid #e2e8f0', 
+                  border: '1px solid #e8e5dc', 
                   overflow: 'auto',
                   boxShadow: '0 4px 25px rgba(0,0,0,0.02)',
                   background: '#ffffff',
@@ -652,24 +652,24 @@ export default function ClientLogs() {
                       <TableRow key={log.id} sx={{ '&:hover': { bgcolor: '#fbfcfd' }, transition: 'background 0.2s' }}>
                         <TableCell sx={{ pl: 4, py: 2.5 }}>
                           <Box>
-                            <Typography variant="body1" sx={{ fontWeight: 900, color: '#1e293b', fontSize: '1.3rem' }}>{log.name}</Typography>
+                            <Typography variant="body1" sx={{ fontWeight: 900, color: '#14231b', fontSize: '1.3rem' }}>{log.name}</Typography>
                             {log.email && (
                               <Typography variant="body2" sx={{ color: '#1e7a4c', fontWeight: 700, fontSize: '1.15rem', display: 'block' }}>
                                 {log.email}
                               </Typography>
                             )}
-                            {log.phone && <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 700, fontSize: '1.15rem' }}>{log.phone}</Typography>}
+                            {log.phone && <Typography variant="caption" sx={{ color: '#5d6d64', fontWeight: 700, fontSize: '1.15rem' }}>{log.phone}</Typography>}
                           </Box>
                         </TableCell>
-                        <TableCell sx={{ color: '#475569', fontSize: '1.25rem', fontWeight: 800 }}>{log.date}</TableCell>
+                        <TableCell sx={{ color: '#4b5a52', fontSize: '1.25rem', fontWeight: 800 }}>{log.date}</TableCell>
                         <TableCell>
                           <Box>
                             <Chip 
                               label={log.type === 'Clinic' ? 'In-Person' : log.type} 
                               size="small" 
                               sx={{ 
-                                bgcolor: log.type === 'Clinic' ? '#f0fdf4' : '#eff6ff', 
-                                color: log.type === 'Clinic' ? '#14532d' : '#1e40af', 
+                                bgcolor: log.type === 'Clinic' ? '#f0fdf4' : '#e6f6f2', 
+                                color: log.type === 'Clinic' ? '#14532d' : '#0f766e', 
                                 fontWeight: 900, 
                                 borderRadius: '6px',
                                 fontSize: '14px',
@@ -678,14 +678,14 @@ export default function ClientLogs() {
                                 mb: 0.5
                               }} 
                             />
-                            <Typography sx={{ fontSize: '1.1rem', color: '#64748b', fontWeight: 700 }}>
+                            <Typography sx={{ fontSize: '1.1rem', color: '#5d6d64', fontWeight: 700 }}>
                               {log.packageName || log.medicineName || 'Individual Session'}
                             </Typography>
                           </Box>
                         </TableCell>
                         <TableCell>
                           <Box>
-                            <Typography sx={{ fontWeight: 900, color: '#1e293b', fontSize: '1.4rem' }}>
+                            <Typography sx={{ fontWeight: 900, color: '#14231b', fontSize: '1.4rem' }}>
                               ₹{log.amount}
                             </Typography>
                             <Typography sx={{ fontSize: '1.1rem', color: '#1e7a4c', fontWeight: 700 }}>
@@ -734,7 +734,7 @@ export default function ClientLogs() {
                                   size="medium" 
                                   onClick={() => handleEdit(log)} 
                                   disabled={submitting}
-                                  sx={{ color: '#1976d2', bgcolor: 'rgba(25, 118, 210, 0.05)', '&:hover': { bgcolor: 'rgba(25, 118, 210, 0.1)' } }}
+                                  sx={{ color: '#0f766e', bgcolor: 'rgba(25, 118, 210, 0.05)', '&:hover': { bgcolor: 'rgba(25, 118, 210, 0.1)' } }}
                                 >
                                   <EditIcon fontSize="medium" />
                                 </IconButton>
@@ -759,7 +759,7 @@ export default function ClientLogs() {
                     {logs.length === 0 && (
                       <TableRow>
                         <TableCell colSpan={6} align="center" sx={{ py: 8 }}>
-                          <Typography sx={{ color: '#94a3b8', fontWeight: 600 }}>No client records found</Typography>
+                          <Typography sx={{ color: '#8a978f', fontWeight: 600 }}>No client records found</Typography>
                         </TableCell>
                       </TableRow>
                     )}
@@ -780,23 +780,23 @@ export default function ClientLogs() {
                     sx={{ 
                       p: 2.5, 
                       borderRadius: '20px', 
-                      border: '1px solid #f1f5f9',
+                      border: '1px solid #f3f1ea',
                       boxShadow: '0 4px 15px rgba(0,0,0,0.02)',
                       background: '#fff'
                     }}
                   >
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
                       <Box>
-                        <Typography variant="h6" sx={{ fontWeight: 900, color: '#1e293b', fontSize: '1.25rem' }}>{log.name}</Typography>
-                        <Typography variant="body2" sx={{ color: '#64748b', fontWeight: 700 }}>{log.date} • {log.type === 'Clinic' ? 'In-Person' : log.type}</Typography>
+                        <Typography variant="h6" sx={{ fontWeight: 900, color: '#14231b', fontSize: '1.25rem' }}>{log.name}</Typography>
+                        <Typography variant="body2" sx={{ color: '#5d6d64', fontWeight: 700 }}>{log.date} • {log.type === 'Clinic' ? 'In-Person' : log.type}</Typography>
                         <Typography sx={{ fontSize: '0.85rem', color: '#1e7a4c', fontWeight: 800, mt: 0.5 }}>{log.packageName || log.medicineName || 'Individual Session'}</Typography>
                       </Box>
                     </Box>
 
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5, p: 2, bgcolor: '#f8fafc', borderRadius: '14px' }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5, p: 2, bgcolor: '#faf8f2', borderRadius: '14px' }}>
                       <Box>
-                        <Typography sx={{ fontSize: '11px', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Fees ({log.paidVia || log.medication || 'Online'})</Typography>
-                        <Typography sx={{ fontSize: '1.4rem', fontWeight: 900, color: '#1e293b' }}>₹{log.amount}</Typography>
+                        <Typography sx={{ fontSize: '11px', color: '#8a978f', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Fees ({log.paidVia || log.medication || 'Online'})</Typography>
+                        <Typography sx={{ fontSize: '1.4rem', fontWeight: 900, color: '#14231b' }}>₹{log.amount}</Typography>
                       </Box>
                       {log.remainingAmount && (
                         <Box sx={{ textAlign: 'right' }}>
@@ -829,7 +829,7 @@ export default function ClientLogs() {
                       </Button>
                       <IconButton 
                         onClick={() => handleEdit(log)}
-                        sx={{ bgcolor: 'rgba(25, 118, 210, 0.08)', color: '#1976d2', borderRadius: '10px' }}
+                        sx={{ bgcolor: 'rgba(25, 118, 210, 0.08)', color: '#0f766e', borderRadius: '10px' }}
                       >
                         <EditIcon />
                       </IconButton>
@@ -844,7 +844,7 @@ export default function ClientLogs() {
                 ))}
                 {logs.length === 0 && (
                   <Box sx={{ py: 8, textAlign: 'center' }}>
-                    <Typography sx={{ color: '#94a3b8', fontWeight: 600 }}>No client records found</Typography>
+                    <Typography sx={{ color: '#8a978f', fontWeight: 600 }}>No client records found</Typography>
                   </Box>
                 )}
               </Box>
@@ -863,9 +863,9 @@ export default function ClientLogs() {
                     <Box sx={{ width: 44, height: 44, borderRadius: 1.5, background: '#1e7a4c', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
                       <ReceiptLongIcon />
                     </Box>
-                    <Typography variant="h6" sx={{ fontWeight: 900, color: '#1e293b' }}>Invoice</Typography>
+                    <Typography variant="h6" sx={{ fontWeight: 900, color: '#14231b' }}>Invoice</Typography>
                   </Box>
-                  <IconButton onClick={handleCloseInvoice} sx={{ color: '#64748b' }}>
+                  <IconButton onClick={handleCloseInvoice} sx={{ color: '#5d6d64' }}>
                     <FaTimes size={20} />
                   </IconButton>
                 </Box>
@@ -878,11 +878,11 @@ export default function ClientLogs() {
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
                     <Box>
                       <Typography sx={{ fontSize: '1.4rem', fontWeight: 900, color: '#1e7a4c', m: 0 }}>ChooseYourTherapist</Typography>
-                      <Typography sx={{ color: '#64748b', fontSize: 13, fontWeight: 500, m: 0 }}>Professional Therapy Services</Typography>
+                      <Typography sx={{ color: '#5d6d64', fontSize: 13, fontWeight: 500, m: 0 }}>Professional Therapy Services</Typography>
                     </Box>
                     <Box sx={{ textAlign: 'right' }}>
-                      <Typography sx={{ m: 0, fontSize: 12, color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Invoice ID</Typography>
-                      <Typography sx={{ m: 0, fontWeight: 800, color: '#1e293b' }}>#{selectedLog.id?.toString().slice(-8)}</Typography>
+                      <Typography sx={{ m: 0, fontSize: 12, color: '#8a978f', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Invoice ID</Typography>
+                      <Typography sx={{ m: 0, fontWeight: 800, color: '#14231b' }}>#{selectedLog.id?.toString().slice(-8)}</Typography>
                     </Box>
                   </Box>
 
@@ -891,14 +891,14 @@ export default function ClientLogs() {
                   {/* Details Grid */}
                   <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mb: 3 }}>
                     <Box>
-                      <Typography sx={{ m: 0, fontSize: 11, color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Billed To</Typography>
-                      <Typography sx={{ m: 0, fontWeight: 800, color: '#1e293b', fontSize: '1.1rem' }}>{selectedLog.name}</Typography>
-                      <Typography sx={{ m: 0, color: '#64748b', fontSize: 13, fontWeight: 500 }}>Phone: {selectedLog.phone}</Typography>
+                      <Typography sx={{ m: 0, fontSize: 11, color: '#8a978f', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Billed To</Typography>
+                      <Typography sx={{ m: 0, fontWeight: 800, color: '#14231b', fontSize: '1.1rem' }}>{selectedLog.name}</Typography>
+                      <Typography sx={{ m: 0, color: '#5d6d64', fontSize: 13, fontWeight: 500 }}>Phone: {selectedLog.phone}</Typography>
                     </Box>
                     <Box sx={{ textAlign: 'right' }}>
-                      <Typography sx={{ m: 0, fontSize: 11, color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Invoice Date</Typography>
-                      <Typography sx={{ m: 0, fontWeight: 700, color: '#1e293b' }}>{selectedLog.date}</Typography>
-                      <Typography sx={{ m: '12px 0 4px 0', fontSize: 11, color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase' }}>Type</Typography>
+                      <Typography sx={{ m: 0, fontSize: 11, color: '#8a978f', fontWeight: 800, textTransform: 'uppercase', mb: 0.5 }}>Invoice Date</Typography>
+                      <Typography sx={{ m: 0, fontWeight: 700, color: '#14231b' }}>{selectedLog.date}</Typography>
+                      <Typography sx={{ m: '12px 0 4px 0', fontSize: 11, color: '#8a978f', fontWeight: 800, textTransform: 'uppercase' }}>Type</Typography>
                       <Chip 
                         label={selectedLog.type} 
                         size="small"
@@ -908,9 +908,9 @@ export default function ClientLogs() {
                   </Box>
 
                   {/* Amount Box */}
-                  <Box sx={{ background: '#f8fafc', p: 2.5, borderRadius: 2, mb: 3 }}>
+                  <Box sx={{ background: '#faf8f2', p: 2.5, borderRadius: 2, mb: 3 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1.5 }}>
-                      <Typography sx={{ m: 0, fontWeight: 600, color: '#64748b' }}>{selectedLog.type} Consultation Fee</Typography>
+                      <Typography sx={{ m: 0, fontWeight: 600, color: '#5d6d64' }}>{selectedLog.type} Consultation Fee</Typography>
                       <Typography sx={{ m: 0, fontWeight: 700 }}>₹{selectedLog.amount}</Typography>
                     </Box>
                     <Divider sx={{ my: 2 }} />
@@ -938,54 +938,54 @@ export default function ClientLogs() {
                               <title>Invoice - ${selectedLog.name}</title>
                               <style>
                                 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-                                body { font-family: "Inter", sans-serif; margin: 0; padding: 40px 20px; color: #1e293b; background: #f1f5f9; }
-                                .invoice-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 20px 50px rgba(0,0,0,0.08); max-width: 850px; margin: 0 auto; position: relative; }
+                                body { font-family: "Inter", sans-serif; margin: 0; padding: 40px 20px; color: #14231b; background: #f3f1ea; }
+                                .invoice-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e8e5dc; box-shadow: 0 20px 50px rgba(0,0,0,0.08); max-width: 850px; margin: 0 auto; position: relative; }
                                 .top-banner { background: linear-gradient(90deg, #1e7a4c 0%, #1b6843 100%); height: 8px; width: 100%; }
                                 .content { padding: 40px; }
-                                .header { display: flex; justify-content: space-between; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #f1f5f9; }
+                                .header { display: flex; justify-content: space-between; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #f3f1ea; }
                                 .brand-info h1 { color: #1e7a4c; font-weight: 900; font-size: 26px; margin: 0; letter-spacing: -0.5px; }
-                                .brand-info p { color: #64748b; font-size: 13px; margin: 5px 0 0 0; font-weight: 600; }
+                                .brand-info p { color: #5d6d64; font-size: 13px; margin: 5px 0 0 0; font-weight: 600; }
                                 .invoice-meta { text-align: right; }
-                                .invoice-meta h2 { font-size: 28px; font-weight: 900; color: #cbd5e1; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
-                                .invoice-meta p { font-weight: 800; color: #1e293b; margin: 8px 0 0 0; font-size: 15px; }
+                                .invoice-meta h2 { font-size: 28px; font-weight: 900; color: #d6d3c9; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+                                .invoice-meta p { font-weight: 800; color: #14231b; margin: 8px 0 0 0; font-size: 15px; }
                                 
-                                .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 1px solid #f1f5f9; position: relative; }
-                                .info-block h3 { font-size: 10px; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 1.2px; }
-                                .info-block p { font-weight: 700; color: #1e293b; font-size: 15px; margin: 0; }
-                                .info-block span { color: #64748b; font-size: 12px; display: block; margin-top: 3px; font-weight: 500; }
+                                .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; background: #faf8f2; padding: 25px; border-radius: 15px; border: 1px solid #f3f1ea; position: relative; }
+                                .info-block h3 { font-size: 10px; color: #8a978f; font-weight: 800; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 1.2px; }
+                                .info-block p { font-weight: 700; color: #14231b; font-size: 15px; margin: 0; }
+                                .info-block span { color: #5d6d64; font-size: 12px; display: block; margin-top: 3px; font-weight: 500; }
                                 
                                 .qr-code { position: absolute; right: 25px; top: 25px; text-align: center; }
-                                .qr-code img { width: 65px; height: 65px; border: 1px solid #e2e8f0; padding: 4px; border-radius: 8px; background: white; }
-                                .qr-code p { font-size: 8px; color: #94a3b8; margin-top: 4px; font-weight: 700; text-transform: uppercase; }
+                                .qr-code img { width: 65px; height: 65px; border: 1px solid #e8e5dc; padding: 4px; border-radius: 8px; background: white; }
+                                .qr-code p { font-size: 8px; color: #8a978f; margin-top: 4px; font-weight: 700; text-transform: uppercase; }
 
-                                .items-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 30px; border: 1px solid #f1f5f9; border-radius: 12px; overflow: hidden; }
-                                .items-table th { text-align: left; padding: 12px 15px; background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #f1f5f9; }
-                                .items-table td { padding: 20px 15px; border-bottom: 1px solid #f1f5f9; color: #1e293b; font-weight: 600; font-size: 14px; }
+                                .items-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 30px; border: 1px solid #f3f1ea; border-radius: 12px; overflow: hidden; }
+                                .items-table th { text-align: left; padding: 12px 15px; background: #faf8f2; color: #5d6d64; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #f3f1ea; }
+                                .items-table td { padding: 20px 15px; border-bottom: 1px solid #f3f1ea; color: #14231b; font-weight: 600; font-size: 14px; }
                                 .items-table tr:last-child td { border-bottom: none; }
                                 .items-table td:last-child { text-align: right; font-weight: 800; font-size: 16px; }
-                                .item-desc { color: #64748b; font-size: 12px; font-weight: 500; margin-top: 3px; line-height: 1.4; }
+                                .item-desc { color: #5d6d64; font-size: 12px; font-weight: 500; margin-top: 3px; line-height: 1.4; }
                                 
                                 .totals-section { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px; }
                                 .terms-section { max-width: 450px; }
-                                .terms-section h4 { font-size: 10px; color: #1e293b; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
-                                .terms-section p { font-size: 10px; color: #94a3b8; line-height: 1.6; margin: 0; }
-                                .totals-table { width: 250px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #f1f5f9; }
+                                .terms-section h4 { font-size: 10px; color: #14231b; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+                                .terms-section p { font-size: 10px; color: #8a978f; line-height: 1.6; margin: 0; }
+                                .totals-table { width: 250px; background: #faf8f2; padding: 20px; border-radius: 12px; border: 1px solid #f3f1ea; }
                                 .total-row { display: flex; justify-content: space-between; padding: 6px 0; }
-                                .total-row.grand-total { border-top: 2px solid #e2e8f0; margin-top: 10px; padding-top: 12px; }
-                                .total-row span:first-child { color: #64748b; font-weight: 700; font-size: 13px; }
-                                .total-row span:last-child { color: #1e293b; font-weight: 800; font-size: 14px; }
-                                .grand-total span:first-child { color: #1e293b; font-weight: 900; font-size: 14px; }
+                                .total-row.grand-total { border-top: 2px solid #e8e5dc; margin-top: 10px; padding-top: 12px; }
+                                .total-row span:first-child { color: #5d6d64; font-weight: 700; font-size: 13px; }
+                                .total-row span:last-child { color: #14231b; font-weight: 800; font-size: 14px; }
+                                .grand-total span:first-child { color: #14231b; font-weight: 900; font-size: 14px; }
                                 .grand-total span:last-child { color: #1e7a4c; font-weight: 900; font-size: 20px; }
                                 
                                 .signature-area { display: flex; justify-content: flex-end; margin-top: 50px; text-align: center; }
-                                .sig-box { width: 180px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
-                                .sig-box p { font-size: 11px; font-weight: 700; color: #64748b; margin: 0; text-transform: uppercase; }
-                                .sig-box span { font-size: 9px; color: #94a3b8; font-style: italic; }
+                                .sig-box { width: 180px; border-top: 1px solid #e8e5dc; padding-top: 10px; }
+                                .sig-box p { font-size: 11px; font-weight: 700; color: #5d6d64; margin: 0; text-transform: uppercase; }
+                                .sig-box span { font-size: 9px; color: #8a978f; font-style: italic; }
 
                                 .paid-stamp { position: absolute; top: 180px; left: 50%; transform: translateX(-50%) rotate(-15deg); border: 4px solid #1e7a4c; color: #1e7a4c; padding: 8px 25px; border-radius: 12px; font-size: 36px; font-weight: 900; text-transform: uppercase; opacity: 0.1; pointer-events: none; }
                                 
-                                .footer { margin-top: 60px; padding-top: 25px; border-top: 1px solid #f1f5f9; text-align: center; }
-                                .footer p { color: #94a3b8; font-size: 12px; line-height: 1.6; margin: 0; font-weight: 500; }
+                                .footer { margin-top: 60px; padding-top: 25px; border-top: 1px solid #f3f1ea; text-align: center; }
+                                .footer p { color: #8a978f; font-size: 12px; line-height: 1.6; margin: 0; font-weight: 500; }
                                 .footer .brand { color: #1e7a4c; font-weight: 800; margin-top: 8px; display: block; font-size: 13px; }
                                 
                                 @media print {
@@ -1002,9 +1002,9 @@ export default function ClientLogs() {
                                 <div class="content">
                                   <div class="header">
                                     <div class="brand-info">
-                                      <h1>Choose Your Therapist <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">LLP</span></h1>
+                                      <h1>Choose Your Therapist <span style="font-size: 12px; color: #8a978f; font-weight: 700;">LLP</span></h1>
                                       <p>Official Health & Wellness Clinic Receipt</p>
-                                      <p style="font-size: 11px; margin-top: 4px; color: #94a3b8;">Email: support@chooseyourtherapist.in | Web: www.chooseyourtherapist.in</p>
+                                      <p style="font-size: 11px; margin-top: 4px; color: #8a978f;">Email: support@chooseyourtherapist.in | Web: www.chooseyourtherapist.in</p>
                                     </div>
                                     <div class="invoice-meta">
                                       <h2>RECEIPT</h2>
@@ -1117,54 +1117,54 @@ export default function ClientLogs() {
                               <title>Invoice - ${selectedLog.name}</title>
                               <style>
                                 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-                                body { font-family: "Inter", sans-serif; margin: 0; padding: 40px 20px; color: #1e293b; background: #f1f5f9; }
-                                .invoice-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 20px 50px rgba(0,0,0,0.08); max-width: 850px; margin: 0 auto; position: relative; }
+                                body { font-family: "Inter", sans-serif; margin: 0; padding: 40px 20px; color: #14231b; background: #f3f1ea; }
+                                .invoice-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e8e5dc; box-shadow: 0 20px 50px rgba(0,0,0,0.08); max-width: 850px; margin: 0 auto; position: relative; }
                                 .top-banner { background: linear-gradient(90deg, #1e7a4c 0%, #1b6843 100%); height: 8px; width: 100%; }
                                 .content { padding: 40px; }
-                                .header { display: flex; justify-content: space-between; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #f1f5f9; }
+                                .header { display: flex; justify-content: space-between; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #f3f1ea; }
                                 .brand-info h1 { color: #1e7a4c; font-weight: 900; font-size: 26px; margin: 0; letter-spacing: -0.5px; }
-                                .brand-info p { color: #64748b; font-size: 13px; margin: 5px 0 0 0; font-weight: 600; }
+                                .brand-info p { color: #5d6d64; font-size: 13px; margin: 5px 0 0 0; font-weight: 600; }
                                 .invoice-meta { text-align: right; }
-                                .invoice-meta h2 { font-size: 28px; font-weight: 900; color: #cbd5e1; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
-                                .invoice-meta p { font-weight: 800; color: #1e293b; margin: 8px 0 0 0; font-size: 15px; }
+                                .invoice-meta h2 { font-size: 28px; font-weight: 900; color: #d6d3c9; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+                                .invoice-meta p { font-weight: 800; color: #14231b; margin: 8px 0 0 0; font-size: 15px; }
                                 
-                                .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; background: #f8fafc; padding: 25px; border-radius: 15px; border: 1px solid #f1f5f9; position: relative; }
-                                .info-block h3 { font-size: 10px; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 1.2px; }
-                                .info-block p { font-weight: 700; color: #1e293b; font-size: 15px; margin: 0; }
-                                .info-block span { color: #64748b; font-size: 12px; display: block; margin-top: 3px; font-weight: 500; }
+                                .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; background: #faf8f2; padding: 25px; border-radius: 15px; border: 1px solid #f3f1ea; position: relative; }
+                                .info-block h3 { font-size: 10px; color: #8a978f; font-weight: 800; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 1.2px; }
+                                .info-block p { font-weight: 700; color: #14231b; font-size: 15px; margin: 0; }
+                                .info-block span { color: #5d6d64; font-size: 12px; display: block; margin-top: 3px; font-weight: 500; }
                                 
                                 .qr-code { position: absolute; right: 25px; top: 25px; text-align: center; }
-                                .qr-code img { width: 65px; height: 65px; border: 1px solid #e2e8f0; padding: 4px; border-radius: 8px; background: white; }
-                                .qr-code p { font-size: 8px; color: #94a3b8; margin-top: 4px; font-weight: 700; text-transform: uppercase; }
+                                .qr-code img { width: 65px; height: 65px; border: 1px solid #e8e5dc; padding: 4px; border-radius: 8px; background: white; }
+                                .qr-code p { font-size: 8px; color: #8a978f; margin-top: 4px; font-weight: 700; text-transform: uppercase; }
 
-                                .items-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 30px; border: 1px solid #f1f5f9; border-radius: 12px; overflow: hidden; }
-                                .items-table th { text-align: left; padding: 12px 15px; background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #f1f5f9; }
-                                .items-table td { padding: 20px 15px; border-bottom: 1px solid #f1f5f9; color: #1e293b; font-weight: 600; font-size: 14px; }
+                                .items-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 30px; border: 1px solid #f3f1ea; border-radius: 12px; overflow: hidden; }
+                                .items-table th { text-align: left; padding: 12px 15px; background: #faf8f2; color: #5d6d64; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #f3f1ea; }
+                                .items-table td { padding: 20px 15px; border-bottom: 1px solid #f3f1ea; color: #14231b; font-weight: 600; font-size: 14px; }
                                 .items-table tr:last-child td { border-bottom: none; }
                                 .items-table td:last-child { text-align: right; font-weight: 800; font-size: 16px; }
-                                .item-desc { color: #64748b; font-size: 12px; font-weight: 500; margin-top: 3px; line-height: 1.4; }
+                                .item-desc { color: #5d6d64; font-size: 12px; font-weight: 500; margin-top: 3px; line-height: 1.4; }
                                 
                                 .totals-section { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 20px; }
                                 .terms-section { max-width: 450px; }
-                                .terms-section h4 { font-size: 10px; color: #1e293b; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
-                                .terms-section p { font-size: 10px; color: #94a3b8; line-height: 1.6; margin: 0; }
-                                .totals-table { width: 250px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #f1f5f9; }
+                                .terms-section h4 { font-size: 10px; color: #14231b; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+                                .terms-section p { font-size: 10px; color: #8a978f; line-height: 1.6; margin: 0; }
+                                .totals-table { width: 250px; background: #faf8f2; padding: 20px; border-radius: 12px; border: 1px solid #f3f1ea; }
                                 .total-row { display: flex; justify-content: space-between; padding: 6px 0; }
-                                .total-row.grand-total { border-top: 2px solid #e2e8f0; margin-top: 10px; padding-top: 12px; }
-                                .total-row span:first-child { color: #64748b; font-weight: 700; font-size: 13px; }
-                                .total-row span:last-child { color: #1e293b; font-weight: 800; font-size: 14px; }
-                                .grand-total span:first-child { color: #1e293b; font-weight: 900; font-size: 14px; }
+                                .total-row.grand-total { border-top: 2px solid #e8e5dc; margin-top: 10px; padding-top: 12px; }
+                                .total-row span:first-child { color: #5d6d64; font-weight: 700; font-size: 13px; }
+                                .total-row span:last-child { color: #14231b; font-weight: 800; font-size: 14px; }
+                                .grand-total span:first-child { color: #14231b; font-weight: 900; font-size: 14px; }
                                 .grand-total span:last-child { color: #1e7a4c; font-weight: 900; font-size: 20px; }
                                 
                                 .signature-area { display: flex; justify-content: flex-end; margin-top: 50px; text-align: center; }
-                                .sig-box { width: 180px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
-                                .sig-box p { font-size: 11px; font-weight: 700; color: #64748b; margin: 0; text-transform: uppercase; }
-                                .sig-box span { font-size: 9px; color: #94a3b8; font-style: italic; }
+                                .sig-box { width: 180px; border-top: 1px solid #e8e5dc; padding-top: 10px; }
+                                .sig-box p { font-size: 11px; font-weight: 700; color: #5d6d64; margin: 0; text-transform: uppercase; }
+                                .sig-box span { font-size: 9px; color: #8a978f; font-style: italic; }
 
                                 .paid-stamp { position: absolute; top: 180px; left: 50%; transform: translateX(-50%) rotate(-15deg); border: 4px solid #1e7a4c; color: #1e7a4c; padding: 8px 25px; border-radius: 12px; font-size: 36px; font-weight: 900; text-transform: uppercase; opacity: 0.1; pointer-events: none; }
                                 
-                                .footer { margin-top: 60px; padding-top: 25px; border-top: 1px solid #f1f5f9; text-align: center; }
-                                .footer p { color: #94a3b8; font-size: 12px; line-height: 1.6; margin: 0; font-weight: 500; }
+                                .footer { margin-top: 60px; padding-top: 25px; border-top: 1px solid #f3f1ea; text-align: center; }
+                                .footer p { color: #8a978f; font-size: 12px; line-height: 1.6; margin: 0; font-weight: 500; }
                                 .footer .brand { color: #1e7a4c; font-weight: 800; margin-top: 8px; display: block; font-size: 13px; }
                                 
                                 @media print {
@@ -1181,9 +1181,9 @@ export default function ClientLogs() {
                                 <div class="content">
                                   <div class="header">
                                     <div class="brand-info">
-                                      <h1>Choose Your Therapist <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">LLP</span></h1>
+                                      <h1>Choose Your Therapist <span style="font-size: 12px; color: #8a978f; font-weight: 700;">LLP</span></h1>
                                       <p>Official Health & Wellness Clinic Receipt</p>
-                                      <p style="font-size: 11px; margin-top: 4px; color: #94a3b8;">Email: support@chooseyourtherapist.in | Web: www.chooseyourtherapist.in</p>
+                                      <p style="font-size: 11px; margin-top: 4px; color: #8a978f;">Email: support@chooseyourtherapist.in | Web: www.chooseyourtherapist.in</p>
                                     </div>
                                     <div class="invoice-meta">
                                       <h2>RECEIPT</h2>
@@ -1276,7 +1276,7 @@ export default function ClientLogs() {
                         iframe.contentWindow.print();
                         setTimeout(() => document.body.removeChild(iframe), 1000);
                       }}
-                      sx={{ borderColor: '#f1f5f9', color: '#64748b', borderRadius: '14px', py: 1.5, textTransform: 'none', fontWeight: 800, '&:hover': { borderColor: '#e2e8f0', background: '#f8fafc' } }}
+                      sx={{ borderColor: '#f3f1ea', color: '#5d6d64', borderRadius: '14px', py: 1.5, textTransform: 'none', fontWeight: 800, '&:hover': { borderColor: '#e8e5dc', background: '#faf8f2' } }}
                     >
                       Print
                     </Button>
@@ -1305,20 +1305,20 @@ export default function ClientLogs() {
           <DialogContent sx={{ p: 0, display: 'flex', flexDirection: 'column', height: '100%' }}>
             <Box sx={{ p: { xs: 2.5, sm: 4 }, flexGrow: 1, overflowY: 'auto', pb: { xs: 12, sm: 4 } }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: 900, color: '#1e293b', fontSize: { xs: '1.3rem', sm: '1.5rem' } }}>Send Invoice Email</Typography>
-                <IconButton onClick={() => setEmailDialogOpen(false)} sx={{ bgcolor: '#f1f5f9' }}>
+                <Typography variant="h5" sx={{ fontWeight: 900, color: '#14231b', fontSize: { xs: '1.3rem', sm: '1.5rem' } }}>Send Invoice Email</Typography>
+                <IconButton onClick={() => setEmailDialogOpen(false)} sx={{ bgcolor: '#f3f1ea' }}>
                   <FaTimes size={18} />
                 </IconButton>
               </Box>
               
-              <Box sx={{ bgcolor: '#f8fafc', p: { xs: 2, sm: 3 }, borderRadius: 4, border: '1px solid #e2e8f0', mb: 4 }}>
-                <Typography sx={{ fontSize: 13, color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', mb: 1.5, letterSpacing: 1 }}>Email Preview</Typography>
-                <Box sx={{ bgcolor: '#fff', p: { xs: 1.5, sm: 2.5 }, borderRadius: 3, border: '1px solid #f1f5f9', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 1, color: '#475569' }}><strong>From:</strong> appointment.cyt@gmail.com</Typography>
-                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 1, color: '#475569' }}><strong>To:</strong> {selectedLog?.email}</Typography>
-                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 2, color: '#1e293b', fontWeight: 700 }}><strong>Subject:</strong> Invoice from Choose Your Therapist - #{selectedLog?.id?.toString().slice(-8)}</Typography>
+              <Box sx={{ bgcolor: '#faf8f2', p: { xs: 2, sm: 3 }, borderRadius: 4, border: '1px solid #e8e5dc', mb: 4 }}>
+                <Typography sx={{ fontSize: 13, color: '#8a978f', fontWeight: 800, textTransform: 'uppercase', mb: 1.5, letterSpacing: 1 }}>Email Preview</Typography>
+                <Box sx={{ bgcolor: '#fff', p: { xs: 1.5, sm: 2.5 }, borderRadius: 3, border: '1px solid #f3f1ea', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 1, color: '#4b5a52' }}><strong>From:</strong> appointment.cyt@gmail.com</Typography>
+                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 1, color: '#4b5a52' }}><strong>To:</strong> {selectedLog?.email}</Typography>
+                  <Typography sx={{ fontSize: { xs: 13, sm: 14 }, mb: 2, color: '#14231b', fontWeight: 700 }}><strong>Subject:</strong> Invoice from Choose Your Therapist - #{selectedLog?.id?.toString().slice(-8)}</Typography>
                   <Divider sx={{ mb: 2 }} />
-                  <Typography sx={{ fontSize: { xs: 14, sm: 15 }, whiteSpace: 'pre-wrap', mb: 3, color: '#334155', lineHeight: 1.6 }}>{emailMessage}</Typography>
+                  <Typography sx={{ fontSize: { xs: 14, sm: 15 }, whiteSpace: 'pre-wrap', mb: 3, color: '#2e3d35', lineHeight: 1.6 }}>{emailMessage}</Typography>
                   <Box sx={{ p: 2, bgcolor: '#f0fdf4', borderRadius: 2, border: '1px dashed #1e7a4c', textAlign: 'center' }}>
                     <Typography sx={{ fontSize: { xs: 12, sm: 13 }, color: '#1e7a4c', fontWeight: 700, wordBreak: 'break-all' }}>
                       🔗 View Invoice: https://chooseyourtherapist.in/invoice/{selectedLog?.id}
@@ -1327,7 +1327,7 @@ export default function ClientLogs() {
                 </Box>
               </Box>
 
-              <Typography sx={{ fontSize: 13, color: '#94a3b8', fontWeight: 800, mb: 1.5, letterSpacing: 1 }}>CUSTOM MESSAGE</Typography>
+              <Typography sx={{ fontSize: 13, color: '#8a978f', fontWeight: 800, mb: 1.5, letterSpacing: 1 }}>CUSTOM MESSAGE</Typography>
               <TextField
                 fullWidth
                 multiline
@@ -1349,7 +1349,7 @@ export default function ClientLogs() {
 
             <Box sx={{ 
               p: 2.5, 
-              borderTop: '1px solid #e2e8f0', 
+              borderTop: '1px solid #e8e5dc', 
               bgcolor: '#fff',
               position: isMobile ? 'fixed' : 'relative',
               bottom: 0,

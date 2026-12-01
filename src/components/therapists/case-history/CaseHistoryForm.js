@@ -196,7 +196,7 @@ export default function CaseHistoryForm() {
           {savingStatus === "saving" || savingStatus === "autosaving" ? (
             <>
               <CircularProgress size={14} sx={{ color: '#1e7a4c' }} />
-              <Typography sx={{ fontSize: '12px', fontWeight: 500, color: '#64748b' }}>Saving...</Typography>
+              <Typography sx={{ fontSize: '12px', fontWeight: 500, color: '#5d6d64' }}>Saving...</Typography>
             </>
           ) : savingStatus === "saved" ? (
             <>
@@ -211,9 +211,9 @@ export default function CaseHistoryForm() {
 
   const CaseSummaryPreview = ({ data }) => {
     const SummaryRow = ({ label, value }) => (
-      <Box sx={{ mb: 2, display: 'flex', borderBottom: '1px solid #f1f5f9', pb: 1 }}>
-        <Typography sx={{ width: '180px', fontWeight: 700, color: '#64748b', fontSize: '14px' }}>{label}:</Typography>
-        <Typography sx={{ flex: 1, fontWeight: 500, color: '#1e293b', fontSize: '14px' }}>{value || 'Not provided'}</Typography>
+      <Box sx={{ mb: 2, display: 'flex', borderBottom: '1px solid #f3f1ea', pb: 1 }}>
+        <Typography sx={{ width: '180px', fontWeight: 700, color: '#5d6d64', fontSize: '14px' }}>{label}:</Typography>
+        <Typography sx={{ flex: 1, fontWeight: 500, color: '#14231b', fontSize: '14px' }}>{value || 'Not provided'}</Typography>
       </Box>
     );
 
@@ -255,13 +255,13 @@ export default function CaseHistoryForm() {
 
         <Box sx={{ mb: 4 }}>
           <Typography variant="h6" sx={{ color: '#1e7a4c', fontWeight: 700, mb: 2, textTransform: 'uppercase', fontSize: '16px' }}>2. Clinical History</Typography>
-          <Box sx={{ mb: 3, p: 2, bgcolor: '#f8fafc', borderRadius: '8px' }}>
-            <Typography sx={{ fontWeight: 700, color: '#64748b', mb: 1, fontSize: '13px' }}>PRESENTING COMPLAINTS:</Typography>
-            <Typography sx={{ color: '#1e293b', lineHeight: 1.6 }}>{data.presentingComplaints || 'None reported'}</Typography>
+          <Box sx={{ mb: 3, p: 2, bgcolor: '#faf8f2', borderRadius: '8px' }}>
+            <Typography sx={{ fontWeight: 700, color: '#5d6d64', mb: 1, fontSize: '13px' }}>PRESENTING COMPLAINTS:</Typography>
+            <Typography sx={{ color: '#14231b', lineHeight: 1.6 }}>{data.presentingComplaints || 'None reported'}</Typography>
           </Box>
-          <Box sx={{ p: 2, bgcolor: '#f8fafc', borderRadius: '8px' }}>
-            <Typography sx={{ fontWeight: 700, color: '#64748b', mb: 1, fontSize: '13px' }}>MEDICAL HISTORY:</Typography>
-            <Typography sx={{ color: '#1e293b', lineHeight: 1.6 }}>{data.medicalHistory || 'No significant history'}</Typography>
+          <Box sx={{ p: 2, bgcolor: '#faf8f2', borderRadius: '8px' }}>
+            <Typography sx={{ fontWeight: 700, color: '#5d6d64', mb: 1, fontSize: '13px' }}>MEDICAL HISTORY:</Typography>
+            <Typography sx={{ color: '#14231b', lineHeight: 1.6 }}>{data.medicalHistory || 'No significant history'}</Typography>
           </Box>
         </Box>
 
@@ -270,9 +270,9 @@ export default function CaseHistoryForm() {
           <Grid container spacing={2}>
             {MSE_FIELDS.map(field => (
               <Grid item xs={12} md={6} key={field.id}>
-                <Box sx={{ p: 1.5, border: '1px solid #f1f5f9', borderRadius: '8px' }}>
-                  <Typography sx={{ fontWeight: 700, color: '#64748b', fontSize: '12px', mb: 0.5 }}>{field.label.toUpperCase()}</Typography>
-                  <Typography sx={{ color: '#1e293b', fontWeight: 500 }}>{data.mse[field.id] || 'Not recorded'}</Typography>
+                <Box sx={{ p: 1.5, border: '1px solid #f3f1ea', borderRadius: '8px' }}>
+                  <Typography sx={{ fontWeight: 700, color: '#5d6d64', fontSize: '12px', mb: 0.5 }}>{field.label.toUpperCase()}</Typography>
+                  <Typography sx={{ color: '#14231b', fontWeight: 500 }}>{data.mse[field.id] || 'Not recorded'}</Typography>
                 </Box>
               </Grid>
             ))}
@@ -281,14 +281,14 @@ export default function CaseHistoryForm() {
 
         <Box sx={{ mb: 4 }}>
           <Typography variant="h6" sx={{ color: '#1e7a4c', fontWeight: 700, mb: 2, textTransform: 'uppercase', fontSize: '16px' }}>4. Case Conceptualization</Typography>
-          <Box sx={{ p: 2.5, bgcolor: '#f0f9ff', borderRadius: '12px', border: '1px solid #e0f2fe' }}>
-            <Typography sx={{ color: '#0369a1', fontWeight: 500, lineHeight: 1.8, fontStyle: 'italic' }}>
+          <Box sx={{ p: 2.5, bgcolor: '#f0f9ff', borderRadius: '12px', border: '1px solid #e6f6f2' }}>
+            <Typography sx={{ color: '#0f766e', fontWeight: 500, lineHeight: 1.8, fontStyle: 'italic' }}>
               {data.caseConceptualization || 'No narrative conceptualization provided.'}
             </Typography>
           </Box>
         </Box>
 
-        <Box sx={{ mt: 8, pt: 4, borderTop: '1px dashed #cbd5e1', display: 'flex', justifyContent: 'space-between' }}>
+        <Box sx={{ mt: 8, pt: 4, borderTop: '1px dashed #d6d3c9', display: 'flex', justifyContent: 'space-between' }}>
           <Box>
             <Typography sx={{ fontWeight: 700, fontSize: '14px' }}>Therapist Signature</Typography>
             <Box sx={{ mt: 4, width: 200, height: 1, bgcolor: '#000' }} />
@@ -307,11 +307,11 @@ export default function CaseHistoryForm() {
       <Stack spacing={4}>
         
         {/* 1. IDENTIFYING INFORMATION */}
-        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f1f5f9', bgcolor: '#fff' }}>
+        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f3f1ea', bgcolor: '#fff' }}>
           <SectionTitle title="1. Identifying Information" subtitle="Personal Identification & Background" />
           <Grid container spacing={3}>
             <Grid item xs={12} md={3}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Name</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Name</Typography>
               <TextField 
                 fullWidth 
                 name="clientName" 
@@ -319,16 +319,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Name"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={6} md={1.5}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Age</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Age</Typography>
               <TextField 
                 fullWidth 
                 name="age" 
@@ -337,16 +337,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="00"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={6} md={3}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Date of Birth</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Date of Birth</Typography>
               <TextField 
                 fullWidth 
                 name="dob" 
@@ -354,9 +354,9 @@ export default function CaseHistoryForm() {
                 value={formData.dob} 
                 onChange={handleChange} 
                 variant="standard" 
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
@@ -364,7 +364,7 @@ export default function CaseHistoryForm() {
             </Grid>
             <Grid item xs={12} md={4.5}>
               <FormControl component="fieldset" variant="standard">
-                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1 }}>Gender</Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1 }}>Gender</Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                   {["Male", "Female", "Other"].map((opt) => (
                     <Chip
@@ -377,12 +377,12 @@ export default function CaseHistoryForm() {
                         px: 2,
                         cursor: 'pointer',
                         bgcolor: formData.gender === opt ? '#eefdf5' : '#fff',
-                        color: formData.gender === opt ? '#1e7a4c' : '#64748b',
-                        border: `1px solid ${formData.gender === opt ? '#1e7a4c' : '#f1f5f9'}`,
+                        color: formData.gender === opt ? '#1e7a4c' : '#5d6d64',
+                        border: `1px solid ${formData.gender === opt ? '#1e7a4c' : '#f3f1ea'}`,
                         fontWeight: formData.gender === opt ? 700 : 500,
                         transition: 'all 0.2s',
                         borderRadius: '8px',
-                        '&:hover': { bgcolor: '#f8fafc' }
+                        '&:hover': { bgcolor: '#faf8f2' }
                       }}
                     />
                   ))}
@@ -391,7 +391,7 @@ export default function CaseHistoryForm() {
             </Grid>
 
             <Grid item xs={12} md={3}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Occupation</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Occupation</Typography>
               <TextField 
                 fullWidth 
                 name="occupation" 
@@ -399,16 +399,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Occupation"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={12} md={2}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Education</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Education</Typography>
               <TextField 
                 fullWidth 
                 name="education" 
@@ -416,9 +416,9 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="e.g. Post-Graduate"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
@@ -426,7 +426,7 @@ export default function CaseHistoryForm() {
             </Grid>
             <Grid item xs={12} md={7}>
               <FormControl component="fieldset" variant="standard">
-                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1 }}>Marital Status</Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1 }}>Marital Status</Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                   {["Single", "Married", "Divorced", "Widowed"].map((opt) => (
                     <Chip
@@ -439,12 +439,12 @@ export default function CaseHistoryForm() {
                         px: 2,
                         cursor: 'pointer',
                         bgcolor: formData.maritalStatus === opt ? '#eefdf5' : '#fff',
-                        color: formData.maritalStatus === opt ? '#1e7a4c' : '#64748b',
-                        border: `1px solid ${formData.maritalStatus === opt ? '#1e7a4c' : '#f1f5f9'}`,
+                        color: formData.maritalStatus === opt ? '#1e7a4c' : '#5d6d64',
+                        border: `1px solid ${formData.maritalStatus === opt ? '#1e7a4c' : '#f3f1ea'}`,
                         fontWeight: formData.maritalStatus === opt ? 700 : 500,
                         transition: 'all 0.2s',
                         borderRadius: '8px',
-                        '&:hover': { bgcolor: '#f8fafc' }
+                        '&:hover': { bgcolor: '#faf8f2' }
                       }}
                     />
                   ))}
@@ -453,7 +453,7 @@ export default function CaseHistoryForm() {
             </Grid>
 
             <Grid item xs={12} md={4}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Contact Details</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Contact Details</Typography>
               <TextField 
                 fullWidth 
                 name="contactNumber" 
@@ -461,16 +461,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="+91 XXXXX XXXXX"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={12} md={4}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Alternative Phone</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Alternative Phone</Typography>
               <TextField 
                 fullWidth 
                 name="alternateContactNumber" 
@@ -478,16 +478,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="+91 XXXXX XXXXX"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={12} md={4}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Email ID</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Email ID</Typography>
               <TextField 
                 fullWidth 
                 name="email" 
@@ -495,9 +495,9 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="example@email.com"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
@@ -505,7 +505,7 @@ export default function CaseHistoryForm() {
             </Grid>
 
             <Grid item xs={12} md={6}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Referred By / Source</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Referred By / Source</Typography>
               <TextField 
                 fullWidth 
                 name="referredBy" 
@@ -513,16 +513,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Source of referral"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Address</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Address</Typography>
               <TextField 
                 fullWidth 
                 name="address" 
@@ -530,9 +530,9 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Enter complete address"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
@@ -542,11 +542,11 @@ export default function CaseHistoryForm() {
         </Paper>
 
         {/* 2. CLINICAL PRESENTATION */}
-        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f1f5f9', bgcolor: '#fff' }}>
+        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f3f1ea', bgcolor: '#fff' }}>
           <SectionTitle title="2. Clinical Presentation" subtitle="Clinical Complaints & Medical History" />
           <Grid container spacing={3}>
             <Grid item xs={12}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1 }}>Quick Select: Presenting Complaints</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1 }}>Quick Select: Presenting Complaints</Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
                 {QUICK_COMPLAINTS.map((tag) => (
                   <Chip
@@ -556,15 +556,15 @@ export default function CaseHistoryForm() {
                     sx={{ 
                       borderRadius: '8px', 
                       fontSize: '14px',
-                      bgcolor: formData.presentingComplaints.includes(tag) ? '#eefdf5' : '#f8fafc',
-                      color: formData.presentingComplaints.includes(tag) ? '#1e7a4c' : '#64748b',
-                      border: `1px solid ${formData.presentingComplaints.includes(tag) ? '#1e7a4c' : '#f1f5f9'}`,
-                      '&:hover': { bgcolor: '#f1f5f9' }
+                      bgcolor: formData.presentingComplaints.includes(tag) ? '#eefdf5' : '#faf8f2',
+                      color: formData.presentingComplaints.includes(tag) ? '#1e7a4c' : '#5d6d64',
+                      border: `1px solid ${formData.presentingComplaints.includes(tag) ? '#1e7a4c' : '#f3f1ea'}`,
+                      '&:hover': { bgcolor: '#f3f1ea' }
                     }}
                   />
                 ))}
               </Box>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Presenting Complaints</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Presenting Complaints</Typography>
               <TextField 
                 fullWidth 
                 name="presentingComplaints" 
@@ -574,16 +574,16 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Enter presenting complaints"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
               />
             </Grid>
             <Grid item xs={12}>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1 }}>Quick Select: Medical History</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1 }}>Quick Select: Medical History</Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
                 {QUICK_MEDICAL_HISTORY.map((tag) => (
                   <Chip
@@ -593,15 +593,15 @@ export default function CaseHistoryForm() {
                     sx={{ 
                       borderRadius: '8px', 
                       fontSize: '14px',
-                      bgcolor: formData.medicalHistory.includes(tag) ? '#eefdf5' : '#f8fafc',
-                      color: formData.medicalHistory.includes(tag) ? '#1e7a4c' : '#64748b',
-                      border: `1px solid ${formData.medicalHistory.includes(tag) ? '#1e7a4c' : '#f1f5f9'}`,
-                      '&:hover': { bgcolor: '#f1f5f9' }
+                      bgcolor: formData.medicalHistory.includes(tag) ? '#eefdf5' : '#faf8f2',
+                      color: formData.medicalHistory.includes(tag) ? '#1e7a4c' : '#5d6d64',
+                      border: `1px solid ${formData.medicalHistory.includes(tag) ? '#1e7a4c' : '#f3f1ea'}`,
+                      '&:hover': { bgcolor: '#f3f1ea' }
                     }}
                   />
                 ))}
               </Box>
-              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 0.5 }}>Medical History</Typography>
+              <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 0.5 }}>Medical History</Typography>
               <TextField 
                 fullWidth 
                 name="medicalHistory" 
@@ -611,9 +611,9 @@ export default function CaseHistoryForm() {
                 onChange={handleChange} 
                 variant="standard" 
                 placeholder="Enter medical history"
-                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                 sx={{
-                  '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                  '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                   '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                   '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                 }}
@@ -623,7 +623,7 @@ export default function CaseHistoryForm() {
         </Paper>
 
         {/* 3. MENTAL STATUS EXAMINATION (MSE) */}
-        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f1f5f9', bgcolor: '#fff' }}>
+        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f3f1ea', bgcolor: '#fff' }}>
           <SectionTitle title="3. Mental Status Examination" subtitle="Detailed behavioral & cognitive assessment" />
           
           <Grid container spacing={4}>
@@ -639,7 +639,7 @@ export default function CaseHistoryForm() {
               { id: 'judgment', label: 'Judgment' },
             ].map((mseField) => (
               <Grid item xs={12} md={6} key={mseField.id}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1 }}>{mseField.label}</Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1 }}>{mseField.label}</Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
                   {MSE_OPTIONS[mseField.id].map((tag) => (
                     <Chip
@@ -650,8 +650,8 @@ export default function CaseHistoryForm() {
                         borderRadius: '8px', 
                         fontSize: '14px',
                         bgcolor: formData.mse[mseField.id].includes(tag) ? '#eefdf5' : '#fff',
-                        color: formData.mse[mseField.id].includes(tag) ? '#1e7a4c' : '#64748b',
-                        border: `1px solid ${formData.mse[mseField.id].includes(tag) ? '#1e7a4c' : '#f1f5f9'}`,
+                        color: formData.mse[mseField.id].includes(tag) ? '#1e7a4c' : '#5d6d64',
+                        border: `1px solid ${formData.mse[mseField.id].includes(tag) ? '#1e7a4c' : '#f3f1ea'}`,
                       }}
                     />
                   ))}
@@ -662,9 +662,9 @@ export default function CaseHistoryForm() {
                   placeholder={`Details about ${mseField.label.toLowerCase()}...`}
                   value={formData.mse[mseField.id]}
                   onChange={(e) => handleMseChange(mseField.id, e.target.value)}
-                  inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#1e293b' } }}
+                  inputProps={{ sx: { fontSize: '15px', py: 0.5, fontWeight: 500, color: '#14231b' } }}
                   sx={{
-                    '& .MuiInput-underline:before': { borderBottomColor: '#f1f5f9' },
+                    '& .MuiInput-underline:before': { borderBottomColor: '#f3f1ea' },
                     '& .MuiInput-underline:hover:not(.Mui-disabled):before': { borderBottomColor: '#1e7a4c' },
                     '& .MuiInput-underline:after': { borderBottomColor: '#1e7a4c' },
                   }}
@@ -675,10 +675,10 @@ export default function CaseHistoryForm() {
         </Paper>
 
         {/* 4. CASE CONCEPTUALIZATION */}
-        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f1f5f9', bgcolor: '#fff' }}>
+        <Paper elevation={0} sx={{ p: 4, borderRadius: '24px', border: '1px solid #f3f1ea', bgcolor: '#fff' }}>
           <SectionTitle title="4. Case Conceptualization" subtitle="Narrative understanding & formulation of the case" />
           <Box>
-            <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#64748b', mb: 1.5 }}>Formulation (Narrative Sentence Form)</Typography>
+            <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#5d6d64', mb: 1.5 }}>Formulation (Narrative Sentence Form)</Typography>
             <TextField 
               fullWidth 
               multiline 
@@ -688,12 +688,12 @@ export default function CaseHistoryForm() {
               value={formData.caseConceptualization} 
               onChange={handleChange} 
               variant="outlined"
-              inputProps={{ sx: { fontSize: '15px', py: 1, fontWeight: 500, color: '#1e293b', lineHeight: 1.6 } }}
+              inputProps={{ sx: { fontSize: '15px', py: 1, fontWeight: 500, color: '#14231b', lineHeight: 1.6 } }}
               sx={{
                 '& .MuiOutlinedInput-root': { 
                   borderRadius: '16px',
                   bgcolor: '#fcfcfc',
-                  '& fieldset': { borderColor: '#f1f5f9' },
+                  '& fieldset': { borderColor: '#f3f1ea' },
                   '&:hover fieldset': { borderColor: '#1e7a4c' },
                   '&.Mui-focused fieldset': { borderColor: '#1e7a4c' },
                 } 
@@ -710,20 +710,20 @@ export default function CaseHistoryForm() {
           onClick={() => setShowSummary(true)}
           startIcon={<VisibilityIcon />}
           sx={{
-            bgcolor: '#f8fafc',
-            color: '#1e293b',
+            bgcolor: '#faf8f2',
+            color: '#14231b',
             borderRadius: '12px',
             px: 4,
             py: 1.5,
             fontSize: '16px',
             fontWeight: 700,
             textTransform: 'none',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #e8e5dc',
             boxShadow: 'none',
             '&:hover': {
-              bgcolor: '#f1f5f9',
+              bgcolor: '#f3f1ea',
               boxShadow: 'none',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #d6d3c9',
             },
           }}
         >
@@ -778,7 +778,7 @@ export default function CaseHistoryForm() {
             <IconButton onClick={() => window.print()} sx={{ color: '#1e7a4c', mr: 1 }}>
               <PrintIcon />
             </IconButton>
-            <IconButton onClick={() => setShowSummary(false)} sx={{ color: '#64748b' }}>
+            <IconButton onClick={() => setShowSummary(false)} sx={{ color: '#5d6d64' }}>
               <CloseIcon />
             </IconButton>
           </Box>
@@ -790,7 +790,7 @@ export default function CaseHistoryForm() {
           <Button 
             onClick={() => setShowSummary(false)}
             variant="outlined"
-            sx={{ borderRadius: '12px', px: 4, py: 1, fontWeight: 700, color: '#64748b', borderColor: '#e2e8f0' }}
+            sx={{ borderRadius: '12px', px: 4, py: 1, fontWeight: 700, color: '#5d6d64', borderColor: '#e8e5dc' }}
           >
             Close Preview
           </Button>

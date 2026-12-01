@@ -250,9 +250,9 @@ html.tsn-anim .tsn-rail { transition: width .22s cubic-bezier(.2,.8,.2,1); }
 .tsn-group.up .tsn-item:not(.active):hover { background: #fdf6e3; }
 
 /* icon-only rail: tooltip outside the rail */
-.tsn-tip { position: fixed; z-index: 1200; transform: translateY(-50%); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 600;
+.tsn-tip { position: fixed; z-index: 1200; transform: translateY(-50%); background: #0b1712; color: #fff; font-size: 12.5px; font-weight: 600;
   padding: 6px 11px; border-radius: 8px; white-space: nowrap; box-shadow: 0 10px 28px rgba(15,23,42,.28); pointer-events: none; animation: tsnTip .12s ease-out; }
-.tsn-tip::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: #0f172a; transform: rotate(45deg); }
+.tsn-tip::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: #0b1712; transform: rotate(45deg); }
 @keyframes tsnTip { from { opacity: 0; margin-left: -4px; } to { opacity: 1; margin-left: 0; } }
 
 /* widened rail: labels + group titles */

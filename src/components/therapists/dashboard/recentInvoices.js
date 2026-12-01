@@ -16,7 +16,7 @@ function statusStyle(status) {
 }
 
 function avatarColor(name) {
-  const colors = ["#0ea5e9","#8b5cf6","#f59e0b","#14532d","#f43f5e","#14b8a6"];
+  const colors = ["#12857a","#12857a","#f59e0b","#14532d","#f43f5e","#14b8a6"];
   const idx = (name?.charCodeAt(0) || 0) % colors.length;
   return colors[idx];
 }
@@ -30,10 +30,10 @@ export default function RecentInvoices({ data }) {
       <Box sx={{
         display: "flex", justifyContent: "space-between", alignItems: "center",
         px: { xs: "16px", md: "22px" }, py: { xs: "14px", md: "18px" },
-        borderBottom: "1px solid #f8fafc",
+        borderBottom: "1px solid #faf8f2",
       }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: "14px", color: "#1e293b" }}>Recent Invoices</Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: "14px", color: "#14231b" }}>Recent Invoices</Typography>
           <Chip label={invoices.length} size="small" sx={{ height: 18, fontSize: "10px", fontWeight: 700, background: "#f0fdf4", color: "#14532d", borderRadius: "5px" }} />
         </Box>
         <Button component={Link} href="/clinic-patients"
@@ -52,7 +52,7 @@ export default function RecentInvoices({ data }) {
               display: "flex", alignItems: "center",
               px: { xs: "16px", md: "22px" }, py: { xs: "12px", md: "14px" },
               gap: { xs: 1.4, md: 2 },
-              borderBottom: i < invoices.length - 1 ? "1px solid #f8fafc" : "none",
+              borderBottom: i < invoices.length - 1 ? "1px solid #faf8f2" : "none",
               "&:hover": { background: "#fafafa" },
               transition: "background 0.15s",
             }}>
@@ -65,22 +65,22 @@ export default function RecentInvoices({ data }) {
               </Avatar>
 
               <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: { xs: "12px", md: "13px" }, color: "#1e293b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <Typography sx={{ fontWeight: 700, fontSize: { xs: "12px", md: "13px" }, color: "#14231b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {inv.client_name}
                 </Typography>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.2 }}>
-                  <Typography sx={{ fontSize: "10px", color: "#94a3b8", fontWeight: 600 }}>
+                  <Typography sx={{ fontSize: "10px", color: "#8a978f", fontWeight: 600 }}>
                     #{inv.invoice_id}
                   </Typography>
-                  <Box sx={{ width: 2, height: 2, borderRadius: "50%", background: "#e2e8f0" }} />
-                  <Typography sx={{ fontSize: "10px", color: "#94a3b8", fontWeight: 500 }}>
+                  <Box sx={{ width: 2, height: 2, borderRadius: "50%", background: "#e8e5dc" }} />
+                  <Typography sx={{ fontSize: "10px", color: "#8a978f", fontWeight: 500 }}>
                     {inv.booking_date}
                   </Typography>
                 </Box>
               </Box>
 
               <Box sx={{ textAlign: "right", flexShrink: 0 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: { xs: "13px", md: "14px" }, color: "#1e293b", letterSpacing: "-0.3px" }}>
+                <Typography sx={{ fontWeight: 800, fontSize: { xs: "13px", md: "14px" }, color: "#14231b", letterSpacing: "-0.3px" }}>
                   ₹{Number(inv.amount || 0).toLocaleString("en-IN")}
                 </Typography>
                 <Chip label={label} size="small" sx={{
@@ -93,8 +93,8 @@ export default function RecentInvoices({ data }) {
         })
       ) : (
         <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", py: 5, gap: 1 }}>
-          <ReceiptLongIcon sx={{ fontSize: 36, color: "#e2e8f0" }} />
-          <Typography sx={{ color: "#94a3b8", fontSize: "12px", fontWeight: 500 }}>No invoices yet</Typography>
+          <ReceiptLongIcon sx={{ fontSize: 36, color: "#e8e5dc" }} />
+          <Typography sx={{ color: "#8a978f", fontSize: "12px", fontWeight: 500 }}>No invoices yet</Typography>
         </Box>
       )}
     </Paper>

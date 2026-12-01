@@ -175,14 +175,14 @@ export default function AvailabilityGrid({ onSuccess }) {
         .avg-tools button { border: 1px solid #d5e3da; background: #fff; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #0f3d24; cursor: pointer; font-family: inherit; }
         .avg-tools button:hover { background: #f0fdf4; }
         .avg-tools .danger { color: #b91c1c; border-color: #fecaca; }
-        .avg-count { margin-left: auto; font-size: 13px; font-weight: 700; color: #475569; }
+        .avg-count { margin-left: auto; font-size: 13px; font-weight: 700; color: #4b5a52; }
         .avg-note { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 12px; }
         .avg-wrap { overflow-x: auto; border: 1px solid #e3ebe6; border-radius: 12px; user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
         .avg-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 620px; }
         .avg-table th { position: sticky; top: 0; z-index: 1; background: #f6faf7; padding: 8px 4px; border-bottom: 1px solid #e3ebe6; }
         .avg-day { width: 100%; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #0f3d24; padding: 2px 0; }
-        .avg-day small { display: block; font-size: 10.5px; font-weight: 600; color: #94a3b8; }
-        .avg-time { border: none; background: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; color: #64748b; white-space: nowrap; padding: 0 10px; width: 100%; text-align: left; }
+        .avg-day small { display: block; font-size: 10.5px; font-weight: 600; color: #8a978f; }
+        .avg-time { border: none; background: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; color: #5d6d64; white-space: nowrap; padding: 0 10px; width: 100%; text-align: left; }
         .avg-table td { padding: 2px; border-bottom: 1px solid #f3f6f4; }
         .avg-table td.t { width: 78px; background: #fbfdfc; }
         /* the time column stays put while the days slide */
@@ -190,7 +190,7 @@ export default function AvailabilityGrid({ onSuccess }) {
         .avg-table thead th:first-child { z-index: 3; background: #f6faf7; }
         .avg-swipe { display: none; }
         @media (max-width: 767px) {
-          .avg-swipe { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12.5px; color: #64748b; font-weight: 600; }
+          .avg-swipe { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12.5px; color: #5d6d64; font-weight: 600; }
           .avg-table { min-width: 560px; }
           .avg-table td.t { width: 64px; } .avg-time { padding: 0 6px; font-size: 11.5px; }
         }

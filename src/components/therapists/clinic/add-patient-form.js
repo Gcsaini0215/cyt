@@ -58,7 +58,7 @@ export default function AddClientForm() {
         sx={{ 
           p: 4, 
           borderRadius: '24px', 
-          border: '1px solid #f1f5f9',
+          border: '1px solid #f3f1ea',
           boxShadow: '0 4px 20px rgba(0,0,0,0.03)'
         }}
       >
@@ -67,10 +67,10 @@ export default function AddClientForm() {
             <PersonAddIcon />
           </Avatar>
           <Box>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#1e293b' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#14231b' }}>
               Manual Client Entry
             </Typography>
-            <Typography variant="body2" sx={{ color: '#64748b' }}>
+            <Typography variant="body2" sx={{ color: '#5d6d64' }}>
               Record details for offline walk-in clients.
             </Typography>
           </Box>
@@ -102,7 +102,7 @@ export default function AddClientForm() {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <PhoneIcon sx={{ fontSize: 20, color: '#94a3b8' }} />
+                      <PhoneIcon sx={{ fontSize: 20, color: '#8a978f' }} />
                     </InputAdornment>
                   ),
                 }}
@@ -120,7 +120,7 @@ export default function AddClientForm() {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <EmailIcon sx={{ fontSize: 20, color: '#94a3b8' }} />
+                      <EmailIcon sx={{ fontSize: 20, color: '#8a978f' }} />
                     </InputAdornment>
                   ),
                 }}

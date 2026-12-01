@@ -381,14 +381,14 @@ export default function Profile({ onDirty }) {
         <div className="stg-dlg" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
           <div style={{ padding: "16px 18px", borderBottom: "1px solid #e4ece7" }}>
             <b style={{ fontSize: 16 }}>Adjust your photo</b>
-            <div style={{ fontSize: 12.5, color: "#64748b", marginTop: 2 }}>Drag to position, pinch or use the slider to zoom.</div>
+            <div style={{ fontSize: 12.5, color: "#5d6d64", marginTop: 2 }}>Drag to position, pinch or use the slider to zoom.</div>
           </div>
-          <div style={{ position: "relative", width: "100%", height: "min(60vh, 380px)", background: "#0f172a" }}>
+          <div style={{ position: "relative", width: "100%", height: "min(60vh, 380px)", background: "#0b1712" }}>
             <Cropper image={imageToCrop} crop={crop} zoom={zoom} aspect={1} cropShape="round" showGrid={false}
               onCropChange={setCrop} onCropComplete={onCropComplete} onZoomChange={setZoom} />
           </div>
           <div style={{ padding: "12px 18px 4px", display: "flex", alignItems: "center", gap: 14 }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#64748b" }}>Zoom</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#5d6d64" }}>Zoom</span>
             <Slider value={zoom} min={1} max={3} step={0.05} aria-label="Zoom" onChange={(e, z) => setZoom(z)} sx={{ color: "#14532d" }} />
           </div>
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, padding: "8px 18px 18px" }}>

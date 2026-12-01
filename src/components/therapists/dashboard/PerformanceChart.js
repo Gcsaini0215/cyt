@@ -14,18 +14,18 @@ const CustomTooltip = ({ active, payload, label, metric }) => {
   return (
     <Box sx={{
       background: "#fff",
-      border: "1.5px solid #f1f5f9",
+      border: "1.5px solid #f3f1ea",
       borderRadius: "12px",
       p: "10px 14px",
       boxShadow: "0 8px 24px rgba(0,0,0,0.10)",
       minWidth: 130,
     }}>
-      <Typography sx={{ fontSize: "10px", color: "#94a3b8", fontWeight: 700, mb: 0.8, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+      <Typography sx={{ fontSize: "10px", color: "#8a978f", fontWeight: 700, mb: 0.8, textTransform: "uppercase", letterSpacing: "0.5px" }}>
         {label}
       </Typography>
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
         <Box sx={{ width: 8, height: 8, borderRadius: "50%", background: entry?.color || "#14532d", flexShrink: 0 }} />
-        <Typography sx={{ fontSize: "14px", color: "#1e293b", fontWeight: 900, letterSpacing: "-0.3px" }}>
+        <Typography sx={{ fontSize: "14px", color: "#14231b", fontWeight: 900, letterSpacing: "-0.3px" }}>
           {metric === "revenue"
             ? `₹${Number(entry?.value || 0).toLocaleString("en-IN")}`
             : `${entry?.value ?? 0} sessions`}
@@ -53,21 +53,21 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
         display: "flex", justifyContent: "space-between", alignItems: "center",
         flexWrap: "wrap", gap: 2,
         px: { xs: "16px", md: "26px" }, pt: { xs: "16px", md: "20px" }, pb: { xs: "12px", md: "14px" },
-        borderBottom: "1px solid #f8fafc",
+        borderBottom: "1px solid #faf8f2",
       }}>
         {/* totals */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
           <Box>
-            <Typography sx={{ fontSize: "9px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", mb: 0.3 }}>
+            <Typography sx={{ fontSize: "9px", color: "#8a978f", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", mb: 0.3 }}>
               {period === 0 ? "Your share · week" : "Your share · 6 mo"}
             </Typography>
             <Typography sx={{ fontSize: { xs: "18px", md: "22px" }, fontWeight: 900, color: "#1b5e20", lineHeight: 1, letterSpacing: "-0.5px" }}>
               ₹{totalRev.toLocaleString("en-IN")}
             </Typography>
           </Box>
-          <Box sx={{ width: "1.5px", height: 36, background: "#f1f5f9", flexShrink: 0 }} />
+          <Box sx={{ width: "1.5px", height: 36, background: "#f3f1ea", flexShrink: 0 }} />
           <Box>
-            <Typography sx={{ fontSize: "9px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", mb: 0.3 }}>
+            <Typography sx={{ fontSize: "9px", color: "#8a978f", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", mb: 0.3 }}>
               {period === 0 ? "Week Sessions" : "6-Mo Sessions"}
             </Typography>
             <Typography sx={{ fontSize: { xs: "18px", md: "22px" }, fontWeight: 900, color: "#c98a1c", lineHeight: 1, letterSpacing: "-0.5px" }}>
@@ -79,7 +79,7 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
         {/* controls */}
         <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 1 }}>
           {/* period toggle */}
-          <Box sx={{ display: "flex", background: "#f8fafc", borderRadius: "10px", p: "2.5px", gap: "2px" }}>
+          <Box sx={{ display: "flex", background: "#faf8f2", borderRadius: "10px", p: "2.5px", gap: "2px" }}>
             {[
               { label: "Week",  icon: <ShowChartIcon sx={{ fontSize: 12 }} /> },
               { label: "6 Mo",  icon: <BarChartIcon  sx={{ fontSize: 12 }} /> },
@@ -88,7 +88,7 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
                 display: "flex", alignItems: "center", gap: 0.5,
                 px: 1.4, py: 0.5, borderRadius: "8px", cursor: "pointer",
                 background: period === i ? "#fff" : "transparent",
-                color: period === i ? "#1e293b" : "#94a3b8",
+                color: period === i ? "#14231b" : "#8a978f",
                 fontSize: "11px", fontWeight: 700,
                 boxShadow: period === i ? "0 1px 4px rgba(0,0,0,0.08)" : "none",
                 transition: "all 0.2s",
@@ -107,8 +107,8 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
               <Chip key={m.key} label={m.label} size="small" onClick={() => setMetric(m.key)}
                 sx={{
                   height: 22, fontSize: "10px", fontWeight: 700, cursor: "pointer", borderRadius: "6px",
-                  background: metric === m.key ? m.bg : "#f8fafc",
-                  color: metric === m.key ? m.color : "#94a3b8",
+                  background: metric === m.key ? m.bg : "#faf8f2",
+                  color: metric === m.key ? m.color : "#8a978f",
                   border: `1px solid ${metric === m.key ? m.color + "40" : "transparent"}`,
                   transition: "all 0.15s",
                 }}
@@ -133,10 +133,10 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
                   <stop offset="95%" stopColor="#c98a1c" stopOpacity={0}    />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f1ea" />
               <XAxis dataKey="name" axisLine={false} tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 600 }} dy={8} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }}
+                tick={{ fill: "#8a978f", fontSize: 11, fontWeight: 600 }} dy={8} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#8a978f", fontSize: 10 }}
                 tickFormatter={v => metric === "revenue" ? (v >= 1000 ? `₹${(v/1000).toFixed(0)}k` : `₹${v}`) : v} />
               <Tooltip content={<CustomTooltip metric={metric} />} />
               <Area type="monotone" dataKey={metric}
@@ -148,10 +148,10 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
             </AreaChart>
           ) : (
             <BarChart data={data} margin={{ top: 6, right: 6, left: -22, bottom: 0 }} barSize={24}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f1ea" />
               <XAxis dataKey="name" axisLine={false} tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 600 }} dy={8} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }}
+                tick={{ fill: "#8a978f", fontSize: 11, fontWeight: 600 }} dy={8} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#8a978f", fontSize: 10 }}
                 tickFormatter={v => metric === "revenue" ? (v >= 1000 ? `₹${(v/1000).toFixed(0)}k` : `₹${v}`) : v} />
               <Tooltip content={<CustomTooltip metric={metric} />} />
               <Bar dataKey={metric} fill={strokeColor} radius={[6, 6, 0, 0]} />

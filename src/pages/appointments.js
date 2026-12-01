@@ -69,14 +69,14 @@ export default function AppointmentsPage() {
     <MainLayout>
       {loading ? <AppointmentsSkeleton /> : data && data.length === 0 ? (
         <div style={{ fontFamily: "Inter, system-ui, sans-serif", maxWidth: 1240, margin: "0 auto" }}>
-          <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 14px", color: "#0f172a", fontFamily: "inherit" }}>Appointments</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 14px", color: "#0b1712", fontFamily: "inherit" }}>Appointments</h1>
           <div style={{ background: "linear-gradient(165deg, #e6f7ec, #fff 60%)", border: "1px solid #cdebd7", borderTop: "3px solid #16a34a", borderRadius: 16,
             padding: "44px 20px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
             <div style={{ width: 64, height: 64, borderRadius: 18, background: "linear-gradient(135deg, #14532d, #16a34a)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, color: "#fff" }}>
               <i className="feather-calendar" style={{ fontSize: 28 }}></i>
             </div>
-            <h3 style={{ fontSize: 19, fontWeight: 800, color: "#0f172a", margin: "0 0 6px", fontFamily: "inherit" }}>No bookings yet</h3>
-            <p style={{ fontSize: 14, color: "#64748b", maxWidth: 380, margin: 0 }}>
+            <h3 style={{ fontSize: 19, fontWeight: 800, color: "#0b1712", margin: "0 0 6px", fontFamily: "inherit" }}>No bookings yet</h3>
+            <p style={{ fontSize: 14, color: "#5d6d64", maxWidth: 380, margin: 0 }}>
               Bookings show up here the moment a client schedules a session. Keep your hours and profile up to date so clients can book you.
             </p>
           </div>

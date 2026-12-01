@@ -405,7 +405,7 @@ const CSS = `
 .tk-abcd { display: flex; gap: 6px; }
 .tk-abcd i { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 900; font-size: 17px; }
 .tk-tags { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.tk-tags em.free { background: #e0f2fe; color: #0369a1; }
+.tk-tags em.free { background: #e6f6f2; color: #0f766e; }
 .tk-tags em.lock { background: #fff4dd; color: #92651a; }
 .tk-btn.locked { background: #fffaf0 !important; color: #92651a !important; border: 1.5px solid #ecd59c !important; }
 .tk-btn.ghost:disabled { opacity: .6; }
@@ -544,7 +544,7 @@ const CSS = `
 .tk-pick label.on { background: #fff; }
 .tk-pick input { position: absolute; opacity: 0; pointer-events: none; }
 .tk-pick img, .tk-pick .tk-av { width: 36px; height: 36px; border-radius: 50%; }
-.tk-pick .tk-av { display: grid; place-items: center; background: linear-gradient(160deg, #4fd38b, #12804a); color: #fff; font-weight: 700; }
+.tk-pick .tk-av { display: grid; place-items: center; background: linear-gradient(160deg, #4cd387, #179a52); color: #fff; font-weight: 700; }
 .tk-pick-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tk-pick-t b { font-size: 15px; font-weight: 600; color: #1c1c1e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tk-pick-t small { font-size: 12px; color: #8e8e93; }
@@ -575,7 +575,7 @@ const CSS = `
 /* Relapse Prevention pack (2026-11-19): its own section under the main worksheets, smaller cards */
 .tk-pack { margin: 6px 0 22px; }
 .tk-pack-h { display: flex; align-items: center; gap: 14px; margin: 0 2px 14px; }
-.tk-pack-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(160deg, #5eead4, #0f766e); box-shadow: 0 8px 16px -9px #0f766e; }
+.tk-pack-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(160deg, #8be3a9, #2aa55f); box-shadow: 0 8px 16px -9px #0f766e; }
 .tk-pack-h h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: #1c1c1e; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tk-pack-h h2 em { font-style: normal; font-size: 12px; font-weight: 800; color: #0f766e; background: #e6f4f1; border-radius: 999px; padding: 3px 10px; letter-spacing: 0; }
 .tk-pack-h p { margin: 3px 0 0; font-size: 14px; color: #6e6e73; }

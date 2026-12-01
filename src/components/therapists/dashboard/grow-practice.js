@@ -280,17 +280,17 @@ const CSS = `
 .gp-goal-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .gp-goal-txt > b { font-size: 22px; font-weight: 900; color: #13261c; }
 .gp-goal-txt > b span { font-size: 14px; font-weight: 700; color: #8a7342; }
-.gp-goal-txt em { font-style: normal; font-size: 13.5px; color: #475569; }
+.gp-goal-txt em { font-style: normal; font-size: 13.5px; color: #4b5a52; }
 .gp-goal-txt em.ok { color: #14532d; font-weight: 700; }
 .gp-goal-txt small { font-size: 11.5px; color: #8a948f; }
 
 .gp-badge-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .gp-medal { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; background: linear-gradient(135deg, #cfd6d2, #a8b3ad); }
 .gp-badge.on .gp-medal { background: linear-gradient(135deg, #f0cf7a, #c48a1c); box-shadow: 0 6px 16px -6px rgba(196,138,28,.7); }
-.gp-badge-top p { margin: 0; padding: 0; font-size: 13px; line-height: 1.5; color: #475569; }
+.gp-badge-top p { margin: 0; padding: 0; font-size: 13px; line-height: 1.5; color: #4b5a52; }
 .gp-badge.on { border-color: #ecd49a; background: linear-gradient(135deg, #fffaf0, #fff 60%); }
 .gp-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.gp-checks li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 10px; border-radius: 10px; background: #f7f9f8; font-size: 13px; color: #475569; }
+.gp-checks li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 10px; border-radius: 10px; background: #f7f9f8; font-size: 13px; color: #4b5a52; }
 .gp-checks li::before { content: none; }
 .gp-checks li i { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cbd5d0; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 900; color: #fff; }
 .gp-checks li.ok i { background: #1e7a4c; border-color: #1e7a4c; }

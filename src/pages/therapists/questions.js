@@ -124,7 +124,7 @@ export default function TherapistQuestions() {
 
 const CSS = `
 .tq-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-.tq-tabs button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 13.5px; color: #334155; cursor: pointer; font-family: inherit; }
+.tq-tabs button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 13.5px; color: #2e3d35; cursor: pointer; font-family: inherit; }
 .tq-tabs button.on { border-color: #1e7a4c; background: #ecfdf3; color: #14532d; }
 .tq-ok { background: #ecfdf3; border: 1px solid #c7ecd5; color: #14532d; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
 .tq-warn { background: #fdf3dc; border: 1px solid #f3dca6; color: #8a5a06; border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
@@ -133,8 +133,8 @@ const CSS = `
 .tq-q-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
 .tq-tag { font-size: 12px; font-weight: 800; color: #14532d; background: #ecfdf3; padding: 3px 9px; border-radius: 999px; }
 .tq-urgent { font-size: 12px; font-weight: 800; color: #b42318; background: #fef3f2; padding: 3px 9px; border-radius: 999px; }
-.tq-pub { font-size: 12px; font-weight: 800; color: #1d4ed8; background: #eff6ff; padding: 3px 9px; border-radius: 999px; }
-.tq-date { margin-left: auto; font-size: 12px; color: #94a3b8; }
+.tq-pub { font-size: 12px; font-weight: 800; color: #0f766e; background: #e6f6f2; padding: 3px 9px; border-radius: 999px; }
+.tq-date { margin-left: auto; font-size: 12px; color: #8a978f; }
 .tq-q { margin: 0; font-size: 15px; line-height: 1.65; color: #1f2937; white-space: pre-line; }
 .tq-a { margin: 12px 0 0; padding: 12px 14px; background: #f3f8f4; border-left: 3px solid #1e7a4c; border-radius: 0 12px 12px 0; font-size: 14px; line-height: 1.65; white-space: pre-line; color: #1f2937; }
 .tq-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--mut); }
@@ -142,7 +142,7 @@ const CSS = `
 .tq-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .tq-ctx { font-size: 12.5px; color: var(--mut); margin-top: 6px; }
 .tq-help { margin-top: 10px; font-size: 13px; color: #b42318; background: #fef3f2; border-radius: 10px; padding: 8px 12px; }
-.tq-tips { margin: 14px 0; padding: 12px 14px 12px 30px; background: #fbf8f0; border-radius: 12px; font-size: 13px; color: #334155; line-height: 1.6; }
+.tq-tips { margin: 14px 0; padding: 12px 14px 12px 30px; background: #fbf8f0; border-radius: 12px; font-size: 13px; color: #2e3d35; line-height: 1.6; }
 .tq-write textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.6; font-family: inherit; resize: vertical; height: auto; }
 .tq-write textarea:focus { outline: none; border-color: #1e7a4c; }
 .tq-count { text-align: right; font-size: 12px; color: #14532d; font-weight: 700; margin-top: 4px; }
@@ -153,5 +153,5 @@ const CSS = `
 .tq-b.line { background: #fff; border: 1.5px solid #cfe3d6; color: #14532d; }
 .tq-b.sm { height: 38px; font-size: 13.5px; padding: 0 16px; }
 .tq-b:disabled { opacity: .55; cursor: default; }
-.tq-hold { font-size: 12px; color: #94a3b8; margin: 10px 0 0; }
+.tq-hold { font-size: 12px; color: #8a978f; margin: 10px 0 0; }
 `;

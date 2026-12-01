@@ -221,13 +221,13 @@ const CSS = `
 .gl-no p { color: var(--mut); margin: 0 0 8px; }
 .gl-no ul { margin: 0 0 14px; padding-left: 18px; color: #8a5a06; line-height: 1.7; }
 .gl-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-.gl-steps button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 0; background: none; cursor: pointer; font-family: inherit; color: #64748b; font-size: 12px; font-weight: 700; text-align: center; position: relative; }
-.gl-steps button i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: #eef2ee; color: #64748b; font-weight: 800; }
+.gl-steps button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 0; background: none; cursor: pointer; font-family: inherit; color: #5d6d64; font-size: 12px; font-weight: 700; text-align: center; position: relative; }
+.gl-steps button i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: #eef2ee; color: #5d6d64; font-weight: 800; }
 .gl-steps button.done i { background: #dcf3e4; color: #14532d; }
 .gl-steps button.on i { background: #14532d; color: #fff; box-shadow: 0 6px 14px -6px rgba(20,83,45,.6); }
 .gl-steps button.on { color: #14532d; }
-.gl-url label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px; }
-.gl-url label small { font-weight: 500; color: #94a3b8; }
+.gl-url label { display: block; font-size: 13px; font-weight: 700; color: #2e3d35; margin-bottom: 6px; }
+.gl-url label small { font-weight: 500; color: #8a978f; }
 .gl-url > div { display: flex; gap: 8px; }
 .gl-url input { flex: 1; min-width: 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font-size: 14.5px; font-family: inherit; }
 .gl-open { display: inline-block; margin-top: 8px; font-weight: 800; color: #1e7a4c !important; font-size: 13.5px; }
@@ -236,12 +236,12 @@ const CSS = `
 .gl-guide > li { counter-increment: gl; position: relative; padding-left: 64px; }
 .gl-guide > li::before { content: counter(gl); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #ecfdf3; color: #14532d; font-weight: 800; }
 .gl-guide h3 { font-size: 16px; font-weight: 800; margin: 4px 0 8px; color: #0b1712; }
-.gl-guide p { margin: 0 0 10px; font-size: 14px; color: #334155; line-height: 1.6; }
+.gl-guide p { margin: 0 0 10px; font-size: 14px; color: #2e3d35; line-height: 1.6; }
 .gl-warn { color: #8a5a06 !important; background: #fdf3dc; border-radius: 10px; padding: 8px 12px; font-size: 13px !important; }
-.gl-hint { color: #64748b !important; font-size: 13px !important; }
-.gl-list { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: #334155; line-height: 1.7; }
+.gl-hint { color: #5d6d64 !important; font-size: 13px !important; }
+.gl-list { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: #2e3d35; line-height: 1.7; }
 .gl-copy { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid #f1f4f2; }
-.gl-copy-l { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #94a3b8; padding-top: 8px; }
+.gl-copy-l { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #8a978f; padding-top: 8px; }
 .gl-copy-v { background: #f6faf7; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px; color: #0b1712; overflow-wrap: anywhere; }
 .gl-copy-v.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .gl-copy-v.area { white-space: pre-line; line-height: 1.55; }
@@ -250,7 +250,7 @@ const CSS = `
 .gl-b.main { background: linear-gradient(180deg, #1f7a4a, #14532d); color: #fff !important; }
 .gl-b.line { background: #fff; border: 1.5px solid #cfe3d6; color: #14532d !important; }
 .gl-b:disabled { opacity: .6; }
-.gl-foot { font-size: 12.5px; color: #94a3b8; margin: 8px 0 20px; }
+.gl-foot { font-size: 12.5px; color: #8a978f; margin: 8px 0 20px; }
 @media (max-width: 900px) { .gl-hero { grid-template-columns: 1fr; } }
 @media (max-width: 575px) {
   .gl-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }

@@ -164,7 +164,7 @@ const DASH_CSS = `
 .ov .ov-kpi-ic svg { font-size: 20px; color: #fff; }
 .ov .ov-kpi.green { --k1: #4fd38b; --k2: #12804a; --kc: #15803d; --kc-b: #c6ead3; }
 .ov .ov-kpi.teal { --ov-teal: #f5922a; --k1: #ffc65a; --k2: #f07b12; --kc: #c2570c; --kc-b: #f6d8b8; }
-.ov .ov-kpi.gold { --ov-gold: #8a3fd6; --k1: #c58cff; --k2: #8a3fd6; --kc: #7c3aed; --kc-b: #e2d2fb; }
+.ov .ov-kpi.gold { --ov-gold: #12857a; --k1: #5fc9b5; --k2: #12857a; --kc: #12857a; --kc-b: #e6f6f2; }
 .ov .ov-kpi.amber { --k1: #ffd66b; --k2: #e09a12; --kc: #b7791f; --kc-b: #f3e0b0; } /* phones/iPad colour the title: same colour as the tile */
 .ov .ov-kpis .ov-kpi-label { font-size: 14px; font-weight: 600; color: var(--ap-ink); letter-spacing: -.01em; }
 .ov .ov-kpis .ov-kpi-val { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.035em; color: var(--ap-ink); }
@@ -281,7 +281,7 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-next-k span { background: #e3f4e9; border: 0; color: #14532d; font-size: 12.5px; font-weight: 700; padding: 4px 10px; }
 .ov .ov-next.hero.live .ov-next-k span { background: #34c759; color: #fff; }
 .ov .ov-next.hero .ov-mode { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #f2f4f3; color: var(--ap-ink); font-size: 12.5px; font-weight: 600; }
-.ov .ov-next.hero .ov-mode svg { font-size: 17px; color: #0a84ff; }
+.ov .ov-next.hero .ov-mode svg { font-size: 17px; color: #12857a; }
 .ov .ov-next.hero .ov-mode.ip svg { color: #f07b12; }
 .ov .ov-next.hero .ov-next-nav { background: #f2f4f3; border: 0; padding: 3px; }
 .ov .ov-next.hero .ov-next-nav button { color: var(--ap-ink); }
@@ -469,18 +469,18 @@ const DASH_CSS = `
   box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 38px -26px rgba(16,40,28,.45) !important; padding: 18px 20px; }
 .ov .ov-card.ov-next.hero.live { box-shadow: 0 0 0 2px #34c759, 0 0 0 7px rgba(52,199,89,.16), 0 18px 38px -26px rgba(16,40,28,.45) !important; }
 .ov .ov-next.hero .ov-next-k { color: #1c1c1e; }
-.ov .ov-next.hero .ov-next-k > span { background: #e5f0ff; color: #0a5bd3; border: 0; }
+.ov .ov-next.hero .ov-next-k > span { background: #e6f6f2; color: #0f766e; border: 0; }
 .ov .ov-next.hero.live .ov-next-k > span { background: #34c759; color: #fff; }
 .ov .ov-next.hero .ov-new-tag { background: #fff1e0; color: #b45309; box-shadow: none; animation: none; }
 .ov .ov-inv-btn { border: 1px solid rgba(60,60,67,.14); box-shadow: 0 3px 8px -5px rgba(0,0,0,.3); }
 .ov .ov-inv-btn span { background: none !important; padding: 0 !important; border-radius: 0 !important; color: #8e8e93; }
 .ov .ov-next.hero .ov-mode, .ov .ov-next.hero .ov-next-nav { background: #f2f4f3; color: #1c1c1e; box-shadow: none; }
-.ov .ov-next.hero .ov-mode svg { color: #0a84ff; } .ov .ov-next.hero .ov-mode.ip svg { color: #e5532a; }
+.ov .ov-next.hero .ov-mode svg { color: #12857a; } .ov .ov-next.hero .ov-mode.ip svg { color: #e5532a; }
 .ov .ov-next.hero .ov-next-nav button, .ov .ov-next.hero .ov-next-nav b { color: #1c1c1e; }
 .ov .ov-next.hero .ov-next-nav b i { color: #8e8e93; }
 .ov .ov-next.hero .ov-next-nav button:hover { background: #fff; }
 .ov .ov-next-cal { box-shadow: 0 0 0 1px rgba(60,60,67,.12), 0 8px 16px -10px rgba(0,0,0,.35); }
-.ov .ov-next-cal span { color: #0a84ff; }
+.ov .ov-next-cal span { color: #12857a; }
 .ov .ov-next.hero .ov-next-name { color: #1c1c1e; }
 .ov .ov-next.hero .ov-next-sub { color: #6e6e73; }
 .ov .ov-next.hero .ov-pill { background: #f2f4f3 !important; box-shadow: 0 0 0 1px rgba(60,60,67,.1) !important; }
@@ -492,11 +492,11 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-next-btns > :first-child:hover { background: linear-gradient(180deg, #34c172, #1f9455 55%, #17763f); }
 .ov .ov-next.hero .ov-next-btns > :first-child svg { color: #fff; }
 .ov .ov-next.hero.live .ov-next-btns > :first-child { background: linear-gradient(180deg, #3ddc84, #22b562 55%, #17963f); }
-.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens), .ov .ov-next.hero .ov-next-rbtns .ov-btn { background: #eef5ff; color: #0a5bd3 !important; box-shadow: none; }
-.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens):hover { background: #e1edff; }
-.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens) svg { color: #0a5bd3; }
-.ov .ov-next.hero .ov-btn.ov-opens { background: #eef5ff !important; color: #0a5bd3 !important; box-shadow: inset 0 0 0 1.5px rgba(10,91,211,.3) !important; }
-.ov .ov-next.hero .ov-btn.ov-opens svg { color: #0a84ff !important; } .ov .ov-next.hero .ov-btn.ov-opens b { color: #0a5bd3; }
+.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens), .ov .ov-next.hero .ov-next-rbtns .ov-btn { background: #e6f6f2; color: #0f766e !important; box-shadow: none; }
+.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens):hover { background: #e6f6f2; }
+.ov .ov-next.hero .ov-next-btns > :not(:first-child):not(.ov-opens) svg { color: #0f766e; }
+.ov .ov-next.hero .ov-btn.ov-opens { background: #e6f6f2 !important; color: #0f766e !important; box-shadow: inset 0 0 0 1.5px rgba(10,91,211,.3) !important; }
+.ov .ov-next.hero .ov-btn.ov-opens svg { color: #12857a !important; } .ov .ov-next.hero .ov-btn.ov-opens b { color: #0f766e; }
 /* details tiles: light blue-grey, no shadow */
 .ov-nd { background: #f5f8fc; box-shadow: none; }
 .ov-nd small { color: #8e8e93; } .ov-nd b { color: #1c1c1e; }
@@ -562,7 +562,7 @@ const DASH_CSS = `
 /* date tile like the iPhone Calendar icon: a coloured top strip with the weekday, a big dark day number */
 .ov .ov-next-cal { width: 64px; height: 70px; justify-content: flex-start; padding: 0; border-radius: 16px; background: #fff; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(60,60,67,.14), 0 10px 20px -10px rgba(15,23,42,.45); }
-.ov .ov-next-cal span { display: block; width: 100%; text-align: center; padding: 5px 0 4px; background: linear-gradient(180deg, #3d8bff, #0a5bd3); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; line-height: 1.1; }
+.ov .ov-next-cal span { display: block; width: 100%; text-align: center; padding: 5px 0 4px; background: linear-gradient(180deg, #5fc9b5, #0f766e); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; line-height: 1.1; }
 .ov .ov-next-cal b { flex: 1; display: grid; place-items: center; font-size: 32px; font-weight: 800; letter-spacing: -.04em; color: #1c1c1e; line-height: 1; margin: 0; }
 /* desktop too: the iPad landscape layout — client on the left, buttons on the right, details folded under "Session details" */
 @media (min-width: 600px) {
@@ -627,14 +627,14 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-inv-btn:hover span { color: #ffe08a !important; }
 /* strip chips in the same colours as the live card (owner, 2026-11-18): light blue date, peach New booking,
    white Invoice / mode / counter with coloured icons */
-.ov .ov-next.hero .ov-next-k > span, .ov .ov-next.hero.live .ov-next-k > span { background: #e5f0ff; color: #0a5bd3; box-shadow: none; }
+.ov .ov-next.hero .ov-next-k > span, .ov .ov-next.hero.live .ov-next-k > span { background: #e6f6f2; color: #0f766e; box-shadow: none; }
 .ov .ov-next.hero .ov-new-tag { background: #fff1e0; color: #b45309; }
 .ov .ov-next.hero .ov-inv-btn { background: #fff; color: #1c1c1e; box-shadow: 0 3px 8px -5px rgba(0,0,0,.35); }
 .ov .ov-next.hero .ov-inv-btn svg { color: #f07b12; }
 .ov .ov-next.hero .ov-inv-btn span { color: #8e8e93 !important; }
 .ov .ov-next.hero .ov-inv-btn:hover { background: #fff7ec; } .ov .ov-next.hero .ov-inv-btn:hover span { color: #f07b12 !important; }
 .ov .ov-next.hero .ov-next-top .ov-mode, .ov .ov-next.hero .ov-next-top .ov-next-nav { background: #fff; color: #1c1c1e; }
-.ov .ov-next.hero .ov-next-top .ov-mode svg { color: #0a84ff !important; } .ov .ov-next.hero .ov-next-top .ov-mode.ip svg { color: #e5532a !important; }
+.ov .ov-next.hero .ov-next-top .ov-mode svg { color: #12857a !important; } .ov .ov-next.hero .ov-next-top .ov-mode.ip svg { color: #e5532a !important; }
 .ov .ov-next.hero .ov-next-top .ov-next-nav button, .ov .ov-next.hero .ov-next-top .ov-next-nav b { color: #1c1c1e; }
 .ov .ov-next.hero .ov-next-top .ov-next-nav b i { color: #8e8e93; }
 .ov .ov-next.hero .ov-next-top .ov-next-nav button:hover { background: #f2f4f3; }
@@ -875,9 +875,9 @@ const BRAND_CSS = `
 
 const UI = {
   page: "#f8faf9",
-  text: "#0f172a",
+  text: "#0b1712",
   muted: "#5b6b7c",
-  faint: "#94a3b8",
+  faint: "#8a978f",
   line: "#eef2f0",
   cardBorder: "1px solid #e4ece7",
   cardRadius: 12,
@@ -1164,7 +1164,7 @@ function ProfileStrength({ pct, checks }) {
             {c.done ? (
               <CheckCircleRoundedIcon sx={{ fontSize: 16, color: UI.green.mid }} />
             ) : (
-              <RadioButtonUncheckedRoundedIcon sx={{ fontSize: 16, color: "#cbd5e1" }} />
+              <RadioButtonUncheckedRoundedIcon sx={{ fontSize: 16, color: "#d6d3c9" }} />
             )}
             <Typography
               sx={{ fontSize: "12px", fontWeight: 600, color: c.done ? UI.muted : UI.text, flex: 1 }}
@@ -1802,7 +1802,7 @@ export default function TherapistDashboard() {
     { icon: AccountBalanceWalletRoundedIcon, label: "Total Earnings", value: stats.totalEarnings, isCurrency: true, accent: "#16a34a", accentDark: "#0f3d24" },
     { icon: TrendingUpRoundedIcon, label: "This Month", value: stats.monthEarnings, isCurrency: true, accent: "#0ea5a3", accentDark: "#0f5c5a", trend: stats.monthGrowth, trendUp: stats.monthGrowthUp },
     { icon: EventRepeatRoundedIcon, label: "Upcoming", value: stats.upcoming, accent: "#f59e0b", accentDark: "#b45309" },
-    { icon: GroupsRoundedIcon, label: "Total Clients", value: stats.totalClients, accent: "#6366f1", accentDark: "#3730a3" },
+    { icon: GroupsRoundedIcon, label: "Total Clients", value: stats.totalClients, accent: "#12857a", accentDark: "#0f766e" },
     { icon: PaymentsRoundedIcon, label: "Today's Revenue", value: stats.todayRevenue, isCurrency: true, accent: "#059669", accentDark: "#065f46" },
     { icon: TaskAltRoundedIcon, label: "Sessions Done", value: stats.completedCount, accent: "#22c55e", accentDark: "#15803d", trend: stats.completionRate > 0 ? `${stats.completionRate}%` : undefined, trendUp: true },
   ];

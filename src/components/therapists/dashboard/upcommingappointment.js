@@ -8,7 +8,7 @@ export default function UpcomingAppointment({ data }) {
   const appointments = data || [];
 
   return (
-    <Paper elevation={0} sx={{ borderRadius: "16px", border: "1.5px solid #f1f5f9", overflow: "hidden", background: "#fff" }}>
+    <Paper elevation={0} sx={{ borderRadius: "16px", border: "1.5px solid #f3f1ea", overflow: "hidden", background: "#fff" }}>
       {appointments.length > 0 ? (
         appointments.map((appt, i) => (
           <Box
@@ -19,7 +19,7 @@ export default function UpcomingAppointment({ data }) {
               px: 2.5,
               py: 1.8,
               gap: 2,
-              borderBottom: i < appointments.length - 1 ? "1px solid #f8fafc" : "none",
+              borderBottom: i < appointments.length - 1 ? "1px solid #faf8f2" : "none",
               transition: "background 0.15s",
               "&:hover": { background: "#fafafa" },
             }}
@@ -34,7 +34,7 @@ export default function UpcomingAppointment({ data }) {
                 sx={{
                   fontWeight: 700,
                   fontSize: "13px",
-                  color: "#1e293b",
+                  color: "#14231b",
                   lineHeight: 1.3,
                   whiteSpace: "nowrap",
                   overflow: "hidden",
@@ -44,8 +44,8 @@ export default function UpcomingAppointment({ data }) {
                 {appt.name}
               </Typography>
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.6, mt: 0.3 }}>
-                <CalendarTodayIcon sx={{ fontSize: 10, color: "#94a3b8" }} />
-                <Typography sx={{ fontSize: "11px", color: "#64748b", fontWeight: 600 }}>
+                <CalendarTodayIcon sx={{ fontSize: 10, color: "#8a978f" }} />
+                <Typography sx={{ fontSize: "11px", color: "#5d6d64", fontWeight: 600 }}>
                   {appt.date}
                 </Typography>
               </Box>
@@ -58,8 +58,8 @@ export default function UpcomingAppointment({ data }) {
                 fontSize: "10px",
                 fontWeight: 700,
                 borderRadius: "5px",
-                background: appt.badge === "Offline" ? "#f1f5f9" : "#f0fdf4",
-                color: appt.badge === "Offline" ? "#64748b" : "#2ecc71",
+                background: appt.badge === "Offline" ? "#f3f1ea" : "#f0fdf4",
+                color: appt.badge === "Offline" ? "#5d6d64" : "#2ecc71",
                 flexShrink: 0,
                 display: { xs: "none", sm: "flex" },
               }}
@@ -87,7 +87,7 @@ export default function UpcomingAppointment({ data }) {
         ))
       ) : (
         <Box sx={{ p: 4, textAlign: "center" }}>
-          <Typography sx={{ color: "#94a3b8", fontSize: "13px", fontWeight: 500 }}>
+          <Typography sx={{ color: "#8a978f", fontSize: "13px", fontWeight: 500 }}>
             No upcoming sessions
           </Typography>
         </Box>

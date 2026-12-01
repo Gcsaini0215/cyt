@@ -136,21 +136,21 @@ const PW_CSS = `
 .pw { margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 16px; align-items: center; }
 .pw .pvc { margin: 0; }
 .pw-panel { background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); }
-.pw-sub { margin: 0 0 12px; font-size: 14.5px; color: #334155; font-weight: 600; }
+.pw-sub { margin: 0 0 12px; font-size: 14.5px; color: #2e3d35; font-weight: 600; }
 .pw-bar { height: 8px; border-radius: 999px; background: #e8eeeb; overflow: hidden; }
 .pw-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f766e, #d4a24c); }
 .pw.free .pw-bar i { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.pw-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: #64748b; }
+.pw-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: #5d6d64; }
 .pw-warn { margin: 14px 0 0; padding: 10px 12px; border-radius: 14px; background: #fff1e0; color: #7c3d06; font-size: 13.5px; line-height: 1.5; }
 .pw-btn { margin-top: 14px; height: 46px; padding: 0 22px; border: 0; border-radius: 14px; background: #0f5132; color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .pw-btn:hover { background: #0b4f4a; }
 .pw.free .pw-btn, .pw.off .pw-btn { background: #d4a24c; color: #3b2604; }
 .pw-btn.sm { margin-top: 0; height: 42px; background: #14532d; color: #fff; }
 .pw-btn:disabled { opacity: .55; cursor: default; }
-.pw-fine { display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; }
+.pw-fine { display: block; margin-top: 8px; font-size: 12px; color: #8a978f; }
 @media (max-width: 860px) { .pw { grid-template-columns: minmax(0, 1fr); } .pw .pvc { display: flex; justify-content: center; } }
 .pw-concern h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
-.pw-concern > p { margin: 0 0 12px; font-size: 14px; color: #64748b; }
+.pw-concern > p { margin: 0 0 12px; font-size: 14px; color: #5d6d64; }
 .pw-concern textarea { width: 100%; box-sizing: border-box; border: 1px solid #dfe7e4; border-radius: 14px; padding: 12px; font: inherit; font-size: 15px; resize: vertical; background: #fbfdfc; }
 .pw-concern textarea:focus { outline: none; border-color: #15803d; box-shadow: 0 0 0 3px rgba(21,128,61,.12); }
 .pw-c-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
@@ -158,8 +158,8 @@ const PW_CSS = `
 .pw-past { list-style: none; margin: 14px 0 0; padding: 0; }
 .pw-past li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; padding: 12px 0; border-top: 1px solid #eef2f0; }
 .pw-past li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.pw-past b { font-size: 14px; font-weight: 600; color: #1c1c1e; } .pw-past small { font-size: 12px; color: #94a3b8; }
+.pw-past b { font-size: 14px; font-weight: 600; color: #1c1c1e; } .pw-past small { font-size: 12px; color: #8a978f; }
 .pw-st { flex: none; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #fff1e0; color: #b45309; }
 .pw-st.resolved { background: #e3f4e9; color: #15803d; }
-.pw-reply { width: 100%; margin: 0; padding: 10px 12px; border-radius: 12px; background: #f3f7f5; font-size: 13.5px; color: #334155; }
+.pw-reply { width: 100%; margin: 0; padding: 10px 12px; border-radius: 12px; background: #f3f7f5; font-size: 13.5px; color: #2e3d35; }
 `;

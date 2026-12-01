@@ -86,16 +86,16 @@ export function InPersonStartDialog({ booking, clientName, onClose, onStarted })
 const IPS_CSS = `
 .ips-wrap { position: fixed; inset: 0; z-index: 2100; background: rgba(15,23,42,.5); display: grid; place-items: center; padding: 16px; }
 .ips { position: relative; width: min(400px, 100%); background: #fff; border-radius: 18px; padding: 24px 22px 18px; text-align: center; box-shadow: 0 30px 70px -20px rgba(0,0,0,.4); font-family: inherit; }
-.ips-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #f1f5f4; color: #334155; font-size: 22px; line-height: 1; cursor: pointer; }
+.ips-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #f1f5f4; color: #2e3d35; font-size: 22px; line-height: 1; cursor: pointer; }
 .ips-kick { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #92400e; background: #fef3c7; border-radius: 999px; padding: 3px 10px; }
-.ips h2 { margin: 10px 0 6px; font-size: 19px; font-weight: 800; color: #0f172a; font-family: inherit; }
-.ips-sub { margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.55; }
-.ips-code { width: 100%; height: 56px; border: 1.5px solid #d5e3da; border-radius: 12px; text-align: center; font-size: 28px; font-weight: 800; letter-spacing: 12px; font-family: ui-monospace, monospace; color: #0f172a; }
+.ips h2 { margin: 10px 0 6px; font-size: 19px; font-weight: 800; color: #0b1712; font-family: inherit; }
+.ips-sub { margin: 0 0 14px; font-size: 13.5px; color: #4b5a52; line-height: 1.55; }
+.ips-code { width: 100%; height: 56px; border: 1.5px solid #d5e3da; border-radius: 12px; text-align: center; font-size: 28px; font-weight: 800; letter-spacing: 12px; font-family: ui-monospace, monospace; color: #0b1712; }
 .ips-code:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
 .ips-msg { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #14532d; } .ips-msg.err { color: #b91c1c; }
 .ips-go { margin-top: 14px; width: 100%; height: 48px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #14532d, #16a34a); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit; }
 .ips-go:disabled { opacity: .55; cursor: not-allowed; }
 .ips-resend { margin-top: 8px; border: 0; background: none; color: #14532d; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
-.ips-resend:disabled { color: #94a3b8; cursor: default; }
+.ips-resend:disabled { color: #8a978f; cursor: default; }
 @media (max-width: 560px) { .ips-wrap { place-items: end center; padding: 0; } .ips { width: 100%; border-radius: 22px 22px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); } }
 `;

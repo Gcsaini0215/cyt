@@ -152,7 +152,7 @@ const AC_CSS = `
 .ac-stats b { display: block; font-size: 22px; font-weight: 800; color: var(--g-dk); } .ac-stats b i { font-style: normal; font-size: 14px; color: var(--faint); }
 .ac-stats span { font-size: 12px; color: var(--mut); }
 .ac-level { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-.ac-level-now { background: linear-gradient(160deg, #14532d, #1e7a4c); color: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+.ac-level-now { background: linear-gradient(160deg, #4cd387, #179a52); color: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
 .ac-level-now span { font-size: 12px; opacity: .85; } .ac-level-now b { font-size: 40px; font-weight: 900; line-height: 1.1; } .ac-level-now small { font-size: 12.5px; opacity: .9; }
 .ac-level-body p { margin: 0 0 10px; font-size: 14px; color: var(--ink); } .ac-level-body p.warn { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 10px; }
 .ac-ladder { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -166,7 +166,7 @@ const AC_CSS = `
 .ac-card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
 .ac-card.on { border-color: color-mix(in srgb, var(--t) 45%, #fff); background: linear-gradient(160deg, color-mix(in srgb, var(--t) 12%, #fff) 0%, #fff 55%); }
 .ac-top { display: flex; align-items: center; justify-content: space-between; }
-.ac-medal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f1f5f9; color: #94a3b8; }
+.ac-medal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f3f1ea; color: #8a978f; }
 .ac-card.on .ac-medal { background: var(--t); color: #fff; box-shadow: 0 8px 18px -10px var(--t); }
 .ac-medal svg { font-size: 24px; }
 .ac-tier { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--t); }
@@ -182,7 +182,7 @@ const AC_CSS = `
 .ac-ov { position: fixed; inset: 0; z-index: 2000; background: rgba(15,23,42,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .ac-dlg { background: #fff; border-radius: 16px; max-width: 980px; width: 100%; max-height: 92vh; overflow: auto; padding: 12px; }
 .ac-dlg-h { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; }
-.ac-dlg-h b { font-size: 15px; } .ac-dlg-h button { border: 0; background: #f1f5f9; border-radius: 9px; width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
+.ac-dlg-h b { font-size: 15px; } .ac-dlg-h button { border: 0; background: #f3f1ea; border-radius: 9px; width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
 .ac-dlg img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .ac-dlg-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 4px 4px; }
 @media (max-width: 700px) { .ac-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -213,7 +213,7 @@ export default function Availability({ onSuccess }) {
         {activeDays.length === 0 ? (
           <div className="av-empty">
             <div className="av-empty-icon">📅</div>
-            <p style={{ fontWeight:700, margin:0, fontSize:14, color:"#64748b" }}>No days selected</p>
+            <p style={{ fontWeight:700, margin:0, fontSize:14, color:"#5d6d64" }}>No days selected</p>
             <p style={{ fontSize:13, margin:"6px 0 0" }}>Tap the day buttons above to set your hours</p>
           </div>
         ) : (

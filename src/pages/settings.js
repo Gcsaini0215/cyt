@@ -164,7 +164,7 @@ export default function ProfileSettings() {
         PaperProps={{ style: { borderRadius: 18, margin: 16, width: "calc(100% - 32px)" } }}>
         <div className="stg-pv" style={{ padding: 20 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".5px", textTransform: "uppercase", color: "#94a3b8" }}>How clients see you</span>
+            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".5px", textTransform: "uppercase", color: "#8a978f" }}>How clients see you</span>
             <IconButton onClick={() => setPreviewOpen(false)} size="small" aria-label="Close preview"><CloseIcon fontSize="small" /></IconButton>
           </div>
           <PreviewCard t={t} photo={photo} name={name} />

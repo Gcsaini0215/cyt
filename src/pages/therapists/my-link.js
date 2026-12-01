@@ -269,7 +269,7 @@ const ML_CSS = `
 /* ═══ Apple look (2026-11-18): white link card, app-tile rows, bigger poster and desk-card previews ═══ */
 .ml-hero { background: #fff; color: #1c1c1e; border-radius: 22px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); margin-bottom: 16px; }
 .ml-hero::after { display: none; }
-.ml-hero-ic { width: 54px; height: 54px; border-radius: 16px; border: 0; color: #fff; background: linear-gradient(160deg, #7f9cff, #3b4fd1); box-shadow: 0 8px 16px -9px #3b4fd1; }
+.ml-hero-ic { width: 54px; height: 54px; border-radius: 16px; border: 0; color: #fff; background: linear-gradient(160deg, #4fd1b0, #0f8f6e); box-shadow: 0 8px 16px -9px #3b4fd1; }
 .ml-hero-t em { color: #8e8e93; letter-spacing: 0; text-transform: none; font-size: 13.5px; font-weight: 600; }
 .ml-url { color: #1c1c1e !important; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: -.02em; }
 .ml-b { border-radius: 12px; font-weight: 700; transition: transform .15s ease, background .15s ease; }
@@ -288,8 +288,8 @@ const ML_CSS = `
 .ml-row:first-of-type { box-shadow: none; }
 .ml-row-ic { color: #fff !important; }
 .ml-p-ig .ml-row-ic { background: linear-gradient(160deg, #feda75, #d62976 55%, #962fbf); box-shadow: 0 6px 12px -7px #d62976; }
-.ml-p-wa .ml-row-ic { background: linear-gradient(160deg, #4ee07a, #1faa4f); box-shadow: 0 6px 12px -7px #1faa4f; }
-.ml-p-card .ml-row-ic { background: linear-gradient(160deg, #ffc65a, #f07b12); box-shadow: 0 6px 12px -7px #f07b12; }
+.ml-p-wa .ml-row-ic { background: linear-gradient(160deg, #4cd387, #179a52); box-shadow: 0 6px 12px -7px #1faa4f; }
+.ml-p-card .ml-row-ic { background: linear-gradient(160deg, #ffd36b, #f0a01c); box-shadow: 0 6px 12px -7px #f07b12; }
 .ml-row-t b { font-size: 15px; font-weight: 600; color: #1c1c1e; }
 .ml-row-t span { color: #8e8e93; }
 .ml-row-t code { color: #1e8a4f; background: #f2f4f3; border-radius: 8px; padding: 3px 8px; }

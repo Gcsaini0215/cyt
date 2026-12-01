@@ -27,7 +27,7 @@ const GOLD = "#f2c94c";
 const PAGE = 30;
 
 const TYPES = {
-  booking:   { label: "Bookings", icon: EventAvailableRoundedIcon, fg: "#1d4ed8", bg: "#eff6ff" },
+  booking:   { label: "Bookings", icon: EventAvailableRoundedIcon, fg: "#0f766e", bg: "#e6f6f2" },
   payment:   { label: "Payments", icon: PaymentsRoundedIcon,      fg: "#14532d", bg: "#e7f6ec" },
   session:   { label: "Sessions", icon: TaskAltRoundedIcon,        fg: "#0f766e", bg: "#e6f6f4" },
   started:   { label: "Sessions", icon: PlayCircleRoundedIcon,     fg: "#0f766e", bg: "#e6f6f4" },
@@ -95,7 +95,7 @@ function buildFeed(bookings, reviews) {
 
 const styles = `
   .nt-hero{position:relative;overflow:hidden;border-radius:16px;color:#fff;padding:22px 24px;margin-bottom:16px;
-    background:radial-gradient(120% 140% at 100% 0%,rgba(74,222,128,.22) 0%,transparent 55%),linear-gradient(135deg,#0f3d24 0%,#134e2b 55%,#17663a 100%);box-shadow:0 18px 40px -22px rgba(15,61,36,.55);}
+    background:radial-gradient(120% 140% at 100% 0%,rgba(74,222,128,.22) 0%,transparent 55%),linear-gradient(135deg,#1f8a4c 0%,#1a7d45 55%,#166b3c 100%);box-shadow:0 18px 40px -22px rgba(15,61,36,.55);}
   .nt-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,${GOLD},transparent);opacity:.55;}
   .nt-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
   .nt-ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:${GOLD};flex-shrink:0;}
@@ -145,7 +145,7 @@ const styles = `
   .nt-new{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:6px;vertical-align:middle;}
   .nt-more{display:block;width:100%;border:0;border-top:1px solid #f0f3f1;background:#fafcfb;padding:12px;font-size:13px;font-weight:800;color:#14532d;cursor:pointer;font-family:inherit;}
   .nt-empty{padding:48px 20px;text-align:center;color:#5b6b62;}
-  .nt-empty h3{font-size:16px;font-weight:800;color:#0f172a;margin:10px 0 4px;}
+  .nt-empty h3{font-size:16px;font-weight:800;color:#0b1712;margin:10px 0 4px;}
   @media (max-width:600px){
     .nt-hero{padding:16px;} .nt-h1{font-size:20px;} .nt-hbtns{margin-left:0;width:100%;} .nt-hbtn{flex:1;justify-content:center;}
     .nt-stat{padding:8px 10px;} .nt-stat b{font-size:16px;} .nt-item{padding:12px;} .nt-ago{display:none;}
@@ -154,7 +154,7 @@ const styles = `
   /* ═══ Apple look (2026-11-18): white header with a large title, grouped list ═══ */
   .nt-hero{background:#fff;color:#1c1c1e;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28);}
   .nt-hero:after{display:none;}
-  .nt-ic{background:linear-gradient(160deg,#ff8aa6,#e0335e);color:#fff;border-radius:12px;box-shadow:0 6px 12px -7px #e0335e;}
+  .nt-ic{background:linear-gradient(160deg,#ffa77a,#e8622c);color:#fff;border-radius:12px;box-shadow:0 6px 12px -7px #e8622c;}
   .nt-h1{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.03em;color:#1c1c1e!important;}
   .nt-sub{color:#6e6e73;font-size:14px;}
   .nt-hbtn{background:#f2f4f3;border:0;color:#1c1c1e;border-radius:12px;font-weight:700;}

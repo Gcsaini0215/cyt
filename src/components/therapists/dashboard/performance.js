@@ -28,7 +28,7 @@ export default function DashboardSections({ pageData }) {
       label: "Upcoming",
       value: pageData?.upcoming_sessions_count || "0",
       icon: <CalendarMonthIcon />,
-      color: "#0ea5e9",
+      color: "#12857a",
       bg: "#f0f9ff",
     },
     {
@@ -42,8 +42,8 @@ export default function DashboardSections({ pageData }) {
       label: "Inquiries",
       value: pageData?.new_inquiries_count || "0",
       icon: <PersonAddIcon />,
-      color: "#8b5cf6",
-      bg: "#f5f3ff",
+      color: "#12857a",
+      bg: "#e6f6f2",
     },
   ];
 
@@ -106,7 +106,7 @@ export default function DashboardSections({ pageData }) {
               sx={{
                 p: { xs: "12px 14px", md: "18px 22px" },
                 borderRadius: { xs: "14px", md: "16px" },
-                border: "1.5px solid #f1f5f9",
+                border: "1.5px solid #f3f1ea",
                 background: "#fff",
                 display: "flex",
                 alignItems: "center",
@@ -138,7 +138,7 @@ export default function DashboardSections({ pageData }) {
               <Box sx={{ minWidth: 0, flex: 1 }}>
                 <Typography
                   sx={{
-                    color: "#94a3b8",
+                    color: "#8a978f",
                     fontSize: { xs: "9px", md: "11px" },
                     fontWeight: 700,
                     textTransform: "uppercase",
@@ -155,7 +155,7 @@ export default function DashboardSections({ pageData }) {
                 <Typography
                   sx={{
                     fontWeight: 800,
-                    color: "#1e293b",
+                    color: "#14231b",
                     fontSize: { xs: "15px", md: "24px" },
                     lineHeight: 1,
                     letterSpacing: "-0.5px",
