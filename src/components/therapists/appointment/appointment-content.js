@@ -464,9 +464,15 @@ const AppointmentsContent = ({ appointments: initialAppointments, onRefresh }) =
                     </div>
                     <div className="apx-main">
                       <div className="apx-who">
+                        {/* phones: an iPhone-Calendar-style date tile in place of the tall time column (2026-12-02) */}
+                        <span className={`apx-cal ${st.key}`} aria-hidden="true">
+                          <i>{d ? d.toLocaleDateString("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" }) : ""}</i>
+                          <b>{d ? d.toLocaleDateString("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" }) : "—"}</b>
+                        </span>
                         <div className="apx-av">{p.photo ? <img src={p.photo} alt="" /> : initials(p.name)}</div>
                         <div className="apx-who-txt">
                           <b>{p.name}</b>
+                          <span className="apx-when-line">{d ? `${fmtTime(d)} · ${dayLabel(d, now)}` : ""}{soon && <em>{soon}</em>}</span>
                           <span>
                             {[p.age ? `${p.age} yrs` : "", p.gender].filter(Boolean).join(" · ") || "Age not shared"}
                             {p.forOther && <> · <FamilyRestroomRoundedIcon /> {p.relation || "Family"}</>}
@@ -1012,4 +1018,36 @@ const APX_CSS = `
 .apx-card.due { border-color: #fbd9a8; }
 .apx-btn.done { background: #e3f4e9; color: #14532d; border: 1px solid #b9e2c8; }
 .apx-btn.done:hover { background: #d2ecdb; }
+
+/* ── phones (2026-12-02): cards lose the tall time column — an iPhone-Calendar date tile sits by the name and the
+   time goes on one line under it; Details opens as a sheet from the bottom that fits the screen ── */
+.apx-cal, .apx-when-line { display: none; }
+@media (max-width: 640px) {
+  .apx .apx-card .apx-time { display: none; }
+  .apx .apx-card { padding: 12px; }
+  .apx .apx-who { gap: 10px; align-items: center; }
+  .apx .apx-who .apx-av { display: none; }
+  .apx-cal { display: block; flex: none; width: 48px; overflow: hidden; border-radius: 12px; background: #fff; text-align: center;
+    box-shadow: 0 0 0 1px #e8e5dc, 0 4px 10px -6px rgba(0,0,0,.28); }
+  .apx-cal i { display: block; padding: 3px 0 2px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #ff3b30; }
+  .apx-cal.done i { background: #8e8e93; } .apx-cal.cancel i { background: #c7c7cc; } .apx-cal.live i { background: #ff9500; }
+  .apx-cal b { display: block; padding: 2px 0 4px; font-size: 20px; font-weight: 700; color: #1c1c1e; line-height: 1.15; }
+  .apx-when-line { display: flex !important; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px !important; font-weight: 600; color: #1c1c1e !important; }
+  .apx-when-line em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #fff4e5; color: #c2570c; }
+  .apx .apx-who-txt > span:not(.apx-when-line) { font-size: 12px; }
+  .apx .apx-acts { display: flex; flex-wrap: nowrap; gap: 8px; }
+  .apx .apx-acts > * { min-width: 0; }
+  .apx .apx-acts > :first-child { flex: 1 1 auto; }
+
+  /* Details: a bottom sheet, full width, rounded top, at most 92% of the screen */
+  .apx .apx-drawer { top: auto; left: 0; right: 0; width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 22px 22px 0 0;
+    box-shadow: 0 -18px 50px -20px rgba(4,30,16,.5); animation: apxUp .28s cubic-bezier(.2,.9,.3,1); }
+  .apx .apx-drawer::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: #d1d1d6; margin: 8px auto 0; flex: none; }
+  .apx .apx-dr-body { overflow-x: hidden; }
+  .apx .apx-dr-foot { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .apx .apx-dr-foot > :first-child { flex-grow: 1.45 !important; }
+  .apx .apx-dr-foot > * { flex: 1 1 0; min-width: 0; justify-content: center; padding-left: 8px !important; padding-right: 8px !important; font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@keyframes apxUp { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .apx .apx-drawer { animation: none !important; } }
 `;
