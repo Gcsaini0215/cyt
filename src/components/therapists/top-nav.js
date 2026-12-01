@@ -273,6 +273,7 @@ export default function DashboardTopNav() {
           {wide ? <MenuOpenRoundedIcon /> : <MenuRoundedIcon />}
         </button>
         {/* phones / iPad: the page's name, like an app (the profile chip moves to the right as an avatar) */}
+        <img src="/icons/cyt-icon-192.png" alt="Choose Your Therapist" className="tn-mark" width="34" height="34" />
         <span className="tn-app-title"><em className="tn-who">Therapist</em>{pageTitle}</span>
         <a href="https://www.chooseyourtherapist.in" target="_blank" rel="noopener noreferrer" className="tn-app-site">WWW.CHOOSEYOURTHERAPIST.IN</a>
 
@@ -695,35 +696,35 @@ const TN_CSS = `
   .tn-mob-line { display: none; }
   .tn-mob-nav { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); overflow: visible; }
   .tn-mob-item { gap: 4px; font-size: 11px; font-weight: 700; color: #475569; min-height: 66px; }
-  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #3fa66b, #14532d));
+  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #3a9d68, #14532d));
     box-shadow: 0 6px 12px -6px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-mob-ico svg { font-size: 22px; color: #fff; }
   .tn-mob-item.active { color: #0b1712; font-weight: 800; }
-  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #3fa66b, #14532d)); transform: translateY(-2px); }
+  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #3a9d68, #14532d)); transform: translateY(-2px); }
   .tn-mob-item.active::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
-  .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.65); }
-  .tn-mob-item[data-k="sessions"] { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.6); }
-  .tn-mob-item[data-k="schedule"] { --tile: linear-gradient(160deg, #4fd6d6, #0e8a9a); --tile-sh: rgba(14,138,154,.6); }
-  .tn-mob-item[data-k="settings"] { --tile: linear-gradient(160deg, #b98cff, #6a3fd6); --tile-sh: rgba(106,63,214,.6); }
-  .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #8e9aa6, #4b5662); --tile-sh: rgba(75,86,98,.6); }
+  .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #2f7a53, #0f3d24); --tile-sh: rgba(15,61,36,.5); }
+  .tn-mob-item[data-k="sessions"] { --tile: linear-gradient(160deg, #f3c76f, #c98a1c); --tile-sh: rgba(201,138,28,.5); }
+  .tn-mob-item[data-k="schedule"] { --tile: linear-gradient(160deg, #86bd9f, #3d7a59); --tile-sh: rgba(61,122,89,.5); }
+  .tn-mob-item[data-k="settings"] { --tile: linear-gradient(160deg, #5a6e63, #1d2b24); --tile-sh: rgba(29,43,36,.5); }
+  .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #5a6e63, #1d2b24); --tile-sh: rgba(29,43,36,.5); }
 
   /* menu tiles: colourful app icons */
-  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #4fd38b, #12804a));
+  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #3a9d68, #14532d));
     box-shadow: 0 10px 18px -10px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-drawer-group a svg, .tn-drawer-group > button svg { color: #fff !important; font-size: 26px; }
-  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #4fd38b, #12804a)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
+  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #3a9d68, #14532d)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
   .tn-drawer-group a:active .tn-dr-ic { background: var(--tile); transform: scale(.9); }
   .tn-dr-lbl { color: #1f2a24; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-  .tn-page > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.6); }
-  .tn-page > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.55); }
-  .tn-page > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #6a3fd6); --tile-sh: rgba(106,63,214,.55); }
-  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #4fd38b, #12804a); --tile-sh: rgba(18,128,74,.55); }
-  .tn-page > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8aa6, #e0335e); --tile-sh: rgba(224,51,94,.55); }
-  .tn-page > :nth-child(8n+6) { --tile: linear-gradient(160deg, #4fd6d6, #0e8a9a); --tile-sh: rgba(14,138,154,.55); }
-  .tn-page > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff9b6b, #e5532a); --tile-sh: rgba(229,83,42,.55); }
-  .tn-page > :nth-child(8n+8) { --tile: linear-gradient(160deg, #7f9cff, #3b4fd1); --tile-sh: rgba(59,79,209,.55); }
-  .tn-drawer-group a.up .tn-dr-ic { background: linear-gradient(160deg, #f6d27a, #c9962c); box-shadow: 0 10px 18px -10px rgba(201,150,44,.7), inset 0 1px 0 rgba(255,255,255,.4); }
-  .tn-drawer-group > button.out .tn-dr-ic { background: linear-gradient(160deg, #ff7a7a, #dc2626); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
+  .tn-page > :nth-child(8n+1) { --tile: linear-gradient(160deg, #2f7a53, #0f3d24); --tile-sh: rgba(15,61,36,.5); }
+  .tn-page > :nth-child(8n+2) { --tile: linear-gradient(160deg, #f3c76f, #c98a1c); --tile-sh: rgba(201,138,28,.5); }
+  .tn-page > :nth-child(8n+3) { --tile: linear-gradient(160deg, #5a6e63, #1d2b24); --tile-sh: rgba(29,43,36,.5); }
+  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #3a9d68, #14532d); --tile-sh: rgba(20,83,45,.5); }
+  .tn-page > :nth-child(8n+5) { --tile: linear-gradient(160deg, #e9a582, #b4613d); --tile-sh: rgba(180,97,61,.5); }
+  .tn-page > :nth-child(8n+6) { --tile: linear-gradient(160deg, #86bd9f, #3d7a59); --tile-sh: rgba(61,122,89,.5); }
+  .tn-page > :nth-child(8n+7) { --tile: linear-gradient(160deg, #e9a582, #b4613d); --tile-sh: rgba(180,97,61,.5); }
+  .tn-page > :nth-child(8n+8) { --tile: linear-gradient(160deg, #2f7a53, #0f3d24); --tile-sh: rgba(15,61,36,.5); }
+  .tn-drawer-group a.up .tn-dr-ic { background: linear-gradient(160deg, #f3c76f, #c98a1c); box-shadow: 0 10px 18px -10px rgba(201,150,44,.7), inset 0 1px 0 rgba(255,255,255,.4); }
+  .tn-drawer-group > button.out .tn-dr-ic { background: linear-gradient(160deg, #e9a582, #b4613d); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
 
   /* dashboard numbers: white cards, coloured title, crisp tinted outline (no gradients / stripes) */
   .ov-kpi, .ov-kpi.green, .ov-kpi.teal, .ov-kpi.gold, .ov-kpi.amber {
@@ -760,7 +761,7 @@ const TN_CSS = `
 @media (prefers-reduced-motion: reduce) { .ts-page.ts-zoom { animation: none; } }
 
 /* ═══ app bar like the CYT admin app (phones + touch tablets): page title left, round buttons right ═══ */
-.tn-app-title, .tn-app-site, .tn-clock, .tn-refresh { display: none !important; }
+.tn-app-title, .tn-app-site, .tn-clock, .tn-refresh, .tn-mark { display: none !important; }
 .dock-x { display: none !important; }
 @media (max-width: 767px), (min-width: 768px) and (max-width: 1400px) and (hover: none) and (pointer: coarse) {
   .tn-bar.tn-bar { height: 60px; gap: 8px; padding: 0 12px 0 16px; }
@@ -799,14 +800,14 @@ const TN_CSS = `
   /* the Dock fills the width: 3 extra favourites in portrait, 7 in landscape */
   .dock-x { display: flex !important; }
   .dock-x[data-i="3"], .dock-x[data-i="4"], .dock-x[data-i="5"], .dock-x[data-i="6"] { display: none !important; }
-  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #ff8aa6, #e0335e); --tile-sh: rgba(224,51,94,.55); }
-  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #7f9cff, #3b4fd1); --tile-sh: rgba(59,79,209,.55); }
-  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #ff9b6b, #e5532a); --tile-sh: rgba(229,83,42,.55); }
-  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #4fd38b, #12804a); --tile-sh: rgba(18,128,74,.55); }
-  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.55); }
-  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.55); }
-  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #4fd6d6, #0e8a9a); --tile-sh: rgba(14,138,154,.55); }
-  .dock-x.up { --tile: linear-gradient(160deg, #f6d27a, #c9962c); --tile-sh: rgba(201,150,44,.6); }
+  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #e9a582, #b4613d); --tile-sh: rgba(180,97,61,.5); }
+  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #2f7a53, #0f3d24); --tile-sh: rgba(15,61,36,.5); }
+  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #e9a582, #b4613d); --tile-sh: rgba(180,97,61,.5); }
+  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #3a9d68, #14532d); --tile-sh: rgba(20,83,45,.5); }
+  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #2f7a53, #0f3d24); --tile-sh: rgba(15,61,36,.5); }
+  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #f3c76f, #c98a1c); --tile-sh: rgba(201,138,28,.5); }
+  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #86bd9f, #3d7a59); --tile-sh: rgba(61,122,89,.5); }
+  .dock-x.up { --tile: linear-gradient(160deg, #f3c76f, #c98a1c); --tile-sh: rgba(201,138,28,.5); }
   .tn-mob-nav { gap: 10px; }
   .tn-mob-item { width: 80px; }
   .tn-mob-item { font-size: 11.5px; white-space: nowrap; }
@@ -819,7 +820,7 @@ const TN_CSS = `
 /* Cycle & Mood launches FREE — a small tag on its icon everywhere (menu, More, Dock) */
 a[href="/therapists/cycle"] { position: relative; }
 a[href="/therapists/cycle"]::before { content: "FREE"; position: absolute; top: 2px; right: 2px; left: auto; bottom: auto; margin: 0; width: auto; height: auto; padding: 1px 5px; border-radius: 6px;
-  background: linear-gradient(160deg, #f0668a, #c22d58); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
+  background: linear-gradient(160deg, #e9a582, #b4613d); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
 
 /* iPhone: no rubber-band bounce at the top — it pulled the fixed top bar down and showed the page above it.
    A strip of the bar's colour above it covers any gap that is left (the app's own pull-to-refresh still works) */
@@ -847,6 +848,10 @@ a[href="/therapists/cycle"]::before { content: "FREE"; position: absolute; top: 
   .tn-app-site { display: inline-flex !important; order: 2; margin-top: 4px; color: #1e8a4f !important; font-size: 11.5px; font-weight: 800; letter-spacing: .08em;
     text-decoration: none !important; white-space: nowrap; }
   .tn-app-site:hover { color: #14532d !important; }
+  /* brand mark beside the page name; the name never shrinks to "Ho…", the site link gives way first (2026-12-02) */
+  .tn-mark { display: block !important; order: 1; flex: none; width: 34px; height: 34px; border-radius: 10px; margin-left: 4px; box-shadow: 0 0 0 1px #e8e5dc; }
+  .tn-app-title { flex: none; margin-left: 0; }
+  .tn-app-site { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
   .tn-bar .tn-search { order: 3; margin-left: auto; flex: 0 1 340px; height: 40px; border-radius: 999px; background: #f0f3f1; border-color: transparent; box-shadow: none; color: #6b7280; }
   .tn-bar .tn-search:focus-within { background: #fff; border-color: #a7d7b8; box-shadow: 0 0 0 3px rgba(22,101,52,.1); }
@@ -860,6 +865,7 @@ a[href="/therapists/cycle"]::before { content: "FREE"; position: absolute; top: 
   .tn-clock i { font-style: normal; font-size: 19px; font-weight: 900; color: #e3a83a; margin: 0 1px; animation: tnBlinkD 1s steps(1) infinite; }
   .tn-clock small { font-size: 10.5px; font-weight: 800; color: #6e6e73; margin-left: 4px; letter-spacing: .04em; }
   @keyframes tnBlinkD { 50% { opacity: .25; } }
+  @media (max-width: 1280px) { .tn-app-site, .tn-clock { display: none !important; } }
   .tn-refresh { display: grid !important; }
   .tn-refresh.spin svg { animation: tnSpinD .7s linear infinite; }
   @keyframes tnSpinD { to { transform: rotate(360deg); } }

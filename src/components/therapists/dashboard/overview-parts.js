@@ -47,12 +47,12 @@ function greeting(now) {
 
 /* ── 1. slim today bar ── */
 export function TodayBar({ firstName, now, todaySessions, nextSession, loading, refreshing, lastRefreshed, onRefresh, since, savingSince, onChangeSince, listing }) {
-  // the greeting says hello, then folds away after a few seconds so the cards below move up (2026-11-18)
-  const [gone, setGone] = React.useState(false);
-  React.useEffect(() => { if (loading) return undefined; const t = setTimeout(() => setGone(true), 6000); return () => clearTimeout(t); }, [loading]);
+  // a compact branded header that stays: the date, the day's sessions and the listing status are always in view (2026-12-02)
+  const dateLine = new Date(now || Date.now()).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: IST });
   return (
-    <div className={`ov-today${gone ? " gone" : ""}`} aria-hidden={gone || undefined}>
+    <div className="ov-today">
       <div className="ov-today-main">
+        <div className="ov-today-date">{dateLine}</div>
         <div className="ov-hello-row">
           <div className="ov-hello">{greeting(now)}, <span className="ov-hello-name">{firstName}</span></div>
           <button type="button" className="ov-refresh-ic" onClick={onRefresh} disabled={refreshing} title={lastRefreshed ? `Updated ${fmtTime(lastRefreshed)} · tap to refresh` : "Refresh"} aria-label="Refresh">
@@ -332,7 +332,7 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
             ))}
             {notes && (
               <div className="ov-nd note" title={notes}>
-                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #7f9cff, #3b4fd1)", boxShadow: "0 6px 12px -7px #3b4fd1" }} aria-hidden="true"><NotesRoundedIcon /></i>
+                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #2f7a53, #0f3d24)", boxShadow: "0 6px 12px -7px #3b4fd1" }} aria-hidden="true"><NotesRoundedIcon /></i>
                 <span><small>Client&apos;s note</small><b>{notes}</b></span>
               </div>
             )}

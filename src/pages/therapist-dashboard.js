@@ -297,7 +297,7 @@ const DASH_CSS = `
 .ov .ov-next-cal span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ff3b30; line-height: 1; }
 .ov .ov-next-cal b { font-size: 28px; font-weight: 700; letter-spacing: -.03em; color: var(--ap-ink); line-height: 1.05; margin-top: 3px; }
 .ov .ov-next.hero .ov-next-av { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(15,23,42,.35); }
-.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #4fd38b, #12804a); }
+.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #3a9d68, #14532d); }
 .ov .ov-next.hero .ov-next-av.ini b { font-size: 16px; }
 .ov .ov-next.hero .ov-next-name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--ap-ink); }
 .ov .ov-next.hero .ov-next-sub { font-size: 13.5px; color: var(--ap-2); margin-top: 1px; }
@@ -346,7 +346,7 @@ const DASH_CSS = `
 .ov .ov-next-cal { box-shadow: 0 8px 18px -10px rgba(0,0,0,.55); }
 .ov .ov-next-cal span { color: #c2410c; }
 .ov .ov-next.hero .ov-next-av { box-shadow: 0 0 0 2px #f5c542; }
-.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #f6d27a, #c9962c); }
+.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #f3c76f, #c98a1c); }
 .ov .ov-next.hero .ov-next-av.ini b { color: #3d2a00; }
 .ov .ov-next.hero .ov-next-name { color: #fff; }
 .ov .ov-next.hero .ov-next-sub { color: rgba(255,255,255,.75); }
@@ -448,9 +448,9 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-pill:active { transform: scale(.96); }
 .ov .ov-next.hero .ov-pill i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; }
 .ov .ov-next.hero .ov-pill i svg { font-size: 14px; color: #fff; }
-.ov .ov-next.hero .ov-pill.call i { background: linear-gradient(160deg, #5ab0ff, #1d63d8); }
-.ov .ov-next.hero .ov-pill.wa i { background: linear-gradient(160deg, #4ee07a, #1faa4f); }
-.ov .ov-next.hero .ov-pill.inv i { background: linear-gradient(160deg, #ffc65a, #f07b12); }
+.ov .ov-next.hero .ov-pill.call i { background: linear-gradient(160deg, #2f7a53, #0f3d24); }
+.ov .ov-next.hero .ov-pill.wa i { background: linear-gradient(160deg, #3a9d68, #14532d); }
+.ov .ov-next.hero .ov-pill.inv i { background: linear-gradient(160deg, #f3c76f, #c98a1c); }
 @media (prefers-reduced-motion: reduce) { .ov .ov-next.hero .ov-pill { transition: none; } }
 /* Invoice: up in the header, and clearly a button */
 .ov .ov-next.hero .ov-next-k { flex-wrap: wrap; row-gap: 6px; }
@@ -705,6 +705,84 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-next-sub { color: #7a6a4f; }
 `
 
+/* ── CYT brand layer (2026-12-02): forest green + warm gold on cream, the same palette as the website and the emails.
+   Sits last, so it only re-colours and re-shapes; the layout rules above stay as they are. ── */
+const BRAND_CSS = `
+.ov { --ap-ink: #0b1712; --ap-2: #4b5a52; --ap-3: #7c8a83; --ap-line: #ece9e0; --ap-fill: #f4f1e9; --ap-green: #14532d;
+  --ov-green: #14532d; --ov-teal: #2f7a53; --ov-gold: #5f9b7b; --ov-amber: #c98a1c; --cyt-gold: #e3a83a; color: var(--ap-ink); }
+
+/* cards: white on cream, a warm hairline, one soft shadow */
+.ov .ov-dc, .ov .ov-card, .ov .ov-kpis .ov-kpi { border: 1px solid #e8e5dc; border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(11,23,18,.04), 0 14px 30px -24px rgba(15,61,36,.35); }
+.ov .ov-dc-ic, .ov .ov-kpi-ic { box-shadow: 0 6px 12px -7px var(--t2, var(--k2)), inset 0 1px 0 rgba(255,255,255,.3); }
+
+/* greeting: a compact dark-green band that stays in view */
+.ov .ov-today { position: relative; overflow: hidden; max-height: none; align-items: center; padding: 18px 22px; margin-bottom: 16px; border-radius: 22px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(227,168,58,.22) 0%, rgba(227,168,58,0) 45%), linear-gradient(135deg, #14532d 0%, #0f3d24 100%);
+  box-shadow: 0 18px 36px -26px rgba(15,61,36,.75); }
+.ov .ov-today::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.04); pointer-events: none; }
+.ov .ov-today-date { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyt-gold); margin-bottom: 4px; }
+.ov .ov-hello { color: #fff; font-size: clamp(22px, 2.4vw, 28px); }
+.ov .ov-hello-name { color: #f6d58f; }
+.ov .ov-today-line { color: rgba(255,255,255,.78); }
+.ov .ov-today-line b { color: #fff; }
+.ov .ov-today-side { position: relative; z-index: 1; }
+.ov .ov-refresh { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.ov .ov-refresh:hover { background: rgba(255,255,255,.18); color: #fff; }
+.ov .ov-refresh-ic { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #fff; }
+.ov .ov-since { color: rgba(255,255,255,.7); }
+.ov .ov-since button { color: #f6d58f; }
+.ov .ov-listing.ok { background: rgba(134,239,172,.16); color: #bbf7d0; }
+.ov .ov-listing.warn { background: rgba(227,168,58,.2); color: #fde3a7; }
+.ov .ov-listing.off { background: rgba(248,113,113,.2); color: #fecaca; }
+
+/* numbers: brand tiles — earnings green, sessions deep green, new clients sage, rating gold */
+.ov .ov-kpi.green { --k1: #3a9d68; --k2: #14532d; --kc: #14532d; --kc-b: #cfe3d6; }
+.ov .ov-kpi.teal { --ov-teal: #2f7a53; --k1: #2f7a53; --k2: #0f3d24; --kc: #0f3d24; --kc-b: #cfe3d6; }
+.ov .ov-kpi.gold { --ov-gold: #5f9b7b; --k1: #86bd9f; --k2: #3d7a59; --kc: #3d7a59; --kc-b: #d6e8dd; }
+.ov .ov-kpi.amber { --k1: #f3c76f; --k2: #c98a1c; --kc: #a8710f; --kc-b: #f1dfb6; }
+.ov .ov-kpis .ov-kpi { border-top: 1px solid #e8e5dc; background: #fff; }
+.ov .ov-kpi-hint, .ov .ov-pct, .ov .ov-card-h a, .ov-dc-h > a > div { color: #14532d !important; }
+
+/* to-do: gold for "soon", clay for "needs you", a green bar */
+.ov .ov-todo li.warn::before { background: var(--cyt-gold); }
+.ov .ov-todo li.bad::before { background: #c2410c; }
+.ov .ov-todo li a, .ov .ov-todo-acts button { background: #eef5ef; color: #14532d; }
+.ov .ov-todo li a:hover { background: #dcebdf; }
+.ov .ov-bar { background: #ece9e0; }
+.ov .ov-bar i { background: linear-gradient(90deg, #3a9d68, #14532d); }
+.ov .ov-seg { background: #ece9e0; }
+.ov .ov-seg button.on { color: #14532d; }
+
+/* section titles: a small gold rule in front */
+.ov .ov-sec-h { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 26px 2px 12px; }
+.ov .ov-sec-h::before { content: ""; width: 22px; height: 3px; border-radius: 3px; background: var(--cyt-gold); }
+
+/* supervision + reflection: one under the other, below the insights */
+.ov .ov-care { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.ov .ov-care > * { margin: 0 !important; min-width: 0; }
+
+/* phones: the band is shorter and keeps the date and the day's line */
+@media (max-width: 640px) {
+  .ov .ov-today { padding: 14px 16px; border-radius: 18px; margin-bottom: 12px; }
+  .ov .ov-today-date { font-size: 10.5px; }
+  .ov .ov-hello { font-size: 20px; }
+  .ov .ov-sec-h { font-size: 18px; margin-top: 20px; }
+}
+/* next session: the header strip in brand green (was WhatsApp green), countdown pill in gold */
+.ov .ov-next.hero .ov-next-top { background: linear-gradient(90deg, #1b6a3a, #14532d); }
+.ov .ov-next.hero .ov-next-k > span, .ov .ov-next.hero.live .ov-next-k > span { background: #f6d58f !important; color: #3d2a00 !important; }
+.ov .ov-next.hero .ov-next-top .ov-mode, .ov .ov-next.hero .ov-next-top .ov-mode svg { color: #14532d !important; }
+.ov .ov-next-cal span { background: linear-gradient(180deg, #1b6a3a, #14532d) !important; color: #f6d58f !important; }
+.ov .ov-next.hero .ov-btn.ghost:not(.ov-opens):not(.ov-assess-btn) { background: linear-gradient(180deg, #1b6a3a, #14532d) !important; border-color: #14532d !important; color: #fff !important; }
+
+/* reflection: warm gold instead of violet */
+.ov .rjc { background: #fff; border: 1px solid #e8e5dc; box-shadow: 0 1px 2px rgba(11,23,18,.04), 0 14px 30px -24px rgba(15,61,36,.35); }
+.ov .rjc:hover { border-color: #e3c47c; }
+.ov .rjc-ic { background: linear-gradient(160deg, #f3c76f, #c98a1c); box-shadow: 0 10px 18px -10px #c98a1c; }
+.ov .rjc em { color: #14532d; }
+`;
+
 const UI = {
   page: "#f8faf9",
   text: "#0f172a",
@@ -817,7 +895,7 @@ const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /** Card shell — every dashboard widget sits in one of these. Styled like an iPhone widget (DASH_CSS .ov-dc):
     a coloured app-icon tile (tone), a short title, an optional one-line sub, and the action on the right. */
-const TONES = { green: ["#4fd38b", "#12804a"], blue: ["#5ab0ff", "#1d63d8"], orange: ["#ffc65a", "#f07b12"], purple: ["#b98cff", "#6a3fd6"], pink: ["#ff8aa6", "#e0335e"], teal: ["#4fd6d6", "#0e8a9a"] };
+const TONES = { green: ["#3a9d68", "#14532d"], blue: ["#2f7a53", "#0f3d24"], orange: ["#f3c76f", "#c98a1c"], purple: ["#f3c76f", "#c98a1c"], pink: ["#e9a582", "#b4613d"], teal: ["#86bd9f", "#3d7a59"] };
 function DashCard({ icon: Icon, title, sub, action, disablePad = false, children, tone = "green" }) {
   const [a, b] = TONES[tone] || TONES.green;
   return (
@@ -1699,7 +1777,7 @@ export default function TherapistDashboard() {
   }, [therapistInfo, paymentStore, payoutLoaded, gStatus, gConnected]);
   const completionPct = Math.round((profileChecks.filter((c) => c.done).length / profileChecks.length) * 100);
 
-  const firstName = therapistInfo?.user?.name?.split(" ")[0] || "Therapist";
+  const firstName = (therapistInfo?.user?.name || "").split(/\s+/).find((w) => w && !/^(dr|mr|mrs|ms|miss|prof)\.?$/i.test(w)) || "Therapist";
   const avatarSrc = therapistInfo?.user?.profile ? `${imagePath}/${therapistInfo.user.profile}` : defaultProfile;
 
   // rating, listing status and the to-do list for the new overview
@@ -1755,7 +1833,7 @@ export default function TherapistDashboard() {
       {showWelcome && <WelcomeOverlay name={firstName} leaving={welcLeaving} onDismiss={dismissWelcome} />}
 
       <Box sx={{ pb: 6 }}>
-        <style dangerouslySetInnerHTML={{ __html: OV_CSS + DASH_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: OV_CSS + DASH_CSS + BRAND_CSS }} />
         <div className="ov">
           {/* 1 — slim today bar */}
           <TodayBar
@@ -1850,9 +1928,7 @@ export default function TherapistDashboard() {
             </div>
           </div>
 
-          <SupervisionCard />
           <div className="ov-msgs"><MessagesWidget role="therapist" /></div>
-          <ReflectionCard />
 
           {/* ── insights: how the profile and the practice are doing ── */}
           <h2 className="ov-sec-h">Insights</h2>
@@ -1869,6 +1945,13 @@ export default function TherapistDashboard() {
               )}
             </DashCard>
             <GrowthDemand />
+          </div>
+
+          {/* ── supervision and reflection: lower down, so they no longer push the day's work off the first screen ── */}
+          <h2 className="ov-sec-h">Your practice</h2>
+          <div className="ov-care">
+            <SupervisionCard />
+            <ReflectionCard />
           </div>
         </div>
       </Box>

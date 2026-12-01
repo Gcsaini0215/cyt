@@ -42,7 +42,7 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
   const data        = period === 0 ? weeklyData : monthlyData;
   const totalRev    = data.reduce((s, d) => s + (d.revenue  || 0), 0);
   const totalSes    = data.reduce((s, d) => s + (d.sessions || 0), 0);
-  const strokeColor = metric === "revenue" ? "#14532d" : "#0ea5e9";
+  const strokeColor = metric === "revenue" ? "#14532d" : "#c98a1c";
   const gradId      = metric === "revenue" ? "gRev" : "gSes";
 
   return (
@@ -70,7 +70,7 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
             <Typography sx={{ fontSize: "9px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", mb: 0.3 }}>
               {period === 0 ? "Week Sessions" : "6-Mo Sessions"}
             </Typography>
-            <Typography sx={{ fontSize: { xs: "18px", md: "22px" }, fontWeight: 900, color: "#0ea5e9", lineHeight: 1, letterSpacing: "-0.5px" }}>
+            <Typography sx={{ fontSize: { xs: "18px", md: "22px" }, fontWeight: 900, color: "#c98a1c", lineHeight: 1, letterSpacing: "-0.5px" }}>
               {totalSes}
             </Typography>
           </Box>
@@ -102,7 +102,7 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
           <Box sx={{ display: "flex", gap: 0.6 }}>
             {[
               { key: "revenue",  label: "Earnings",  color: "#14532d", bg: "#f0fdf4" },
-              { key: "sessions", label: "Sessions", color: "#0ea5e9", bg: "#f0f9ff" },
+              { key: "sessions", label: "Sessions", color: "#c98a1c", bg: "#fdf6e7" },
             ].map(m => (
               <Chip key={m.key} label={m.label} size="small" onClick={() => setMetric(m.key)}
                 sx={{
@@ -129,8 +129,8 @@ export default function PerformanceChart({ weeklyData = [], monthlyData = [] }) 
                   <stop offset="95%" stopColor="#14532d" stopOpacity={0}    />
                 </linearGradient>
                 <linearGradient id="gSes" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor="#0ea5e9" stopOpacity={0.22} />
-                  <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0}    />
+                  <stop offset="5%"  stopColor="#c98a1c" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#c98a1c" stopOpacity={0}    />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
