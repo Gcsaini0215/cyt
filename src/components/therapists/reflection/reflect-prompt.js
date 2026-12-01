@@ -109,7 +109,7 @@ const RP_CSS = `
 .rp { position: relative; touch-action: manipulation; max-height: calc(100dvh - 32px); overflow-y: auto; width: 100%; max-width: 400px; box-sizing: border-box; padding: 26px 24px 18px; border-radius: 26px; text-align: center; color: #10241a;
   background: radial-gradient(100% 70% at 50% 0%, rgba(143,156,255,.25), transparent 70%), #fff; box-shadow: 0 30px 60px -24px rgba(15,23,42,.5); animation: rpUp .28s cubic-bezier(.2,.8,.2,1); }
 .rp-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f3f1ea; color: #4b5a52; font-size: 20px; line-height: 1; cursor: pointer; }
-.rp-ic { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #4fd1b0, #0f8f6e); box-shadow: 0 14px 24px -12px #0f766e; }
+.rp-ic { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #5ab0ff, #0a6cff); box-shadow: 0 14px 24px -12px #0f766e; }
 .rp-ic svg { font-size: 34px !important; width: 34px; height: 34px; }
 .rp-k { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #0f766e; }
 .rp h2 { margin: 6px 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; }

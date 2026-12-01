@@ -220,7 +220,7 @@ const RJC_CSS = `
 .rjc { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 16px 18px; border-radius: 20px; text-decoration: none; color: #10241a;
   background: linear-gradient(135deg, #f2f4ff, #f5f1ff); border: 1px solid #e6f6f2; box-shadow: 0 10px 24px -20px rgba(15,23,42,.35); }
 .rjc:hover { border-color: #b8e3d8; }
-.rjc-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #4fd1b0, #0f8f6e); box-shadow: 0 10px 18px -10px #0f766e; }
+.rjc-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #5ab0ff, #0a6cff); box-shadow: 0 10px 18px -10px #0f766e; }
 .rjc-ic svg { font-size: 26px !important; width: 26px; height: 26px; }
 .rjc-t { min-width: 0; }
 .rjc-t b { display: block; font-size: 16.5px; font-weight: 800; }
@@ -232,7 +232,7 @@ const RJC_CSS = `
 const RJ_CSS = `
 .rj { max-width: 860px; margin: 0 auto; padding: 4px 0 40px; color: #10241a; }
 .rj-hero { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: 22px; background: radial-gradient(90% 120% at 100% 0%, rgba(143,156,255,.22), transparent 60%), linear-gradient(135deg, #f6f7ff, #f3f8f4); border: 1px solid #e6f6f2; }
-.rj-ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #4fd1b0, #0f8f6e); box-shadow: 0 10px 18px -10px #0f766e; }
+.rj-ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #5ab0ff, #0a6cff); box-shadow: 0 10px 18px -10px #0f766e; }
 .rj-ic svg { font-size: 28px !important; width: 28px; height: 28px; }
 .rj-hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
 .rj-hero p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: #4b5a52; }

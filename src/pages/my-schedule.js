@@ -230,13 +230,13 @@ export default function MySchedule() {
         .ms-sum { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 0; border-radius: 18px; padding: 12px 14px; cursor: pointer; font-family: inherit; min-width: 0;
           box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); transition: transform .15s ease; }
         .ms-sum:hover { transform: translateY(-1px); }
-        .ms-sum > i { width: 36px; height: 36px; border-radius: 11px; color: #fff; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; background: linear-gradient(160deg, #4fd1b0, #0f8f6e); box-shadow: 0 6px 12px -7px #0f766e; }
-        .ms-sum + .ms-sum > i { background: linear-gradient(160deg, #2fbf63, #0f8a3e); box-shadow: 0 6px 12px -7px #12804a; }
+        .ms-sum > i { width: 36px; height: 36px; border-radius: 11px; color: #fff; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; background: linear-gradient(160deg, #5ab0ff, #0a6cff); box-shadow: 0 6px 12px -7px #0f766e; }
+        .ms-sum + .ms-sum > i { background: linear-gradient(160deg, #6be585, #22b14c); box-shadow: 0 6px 12px -7px #12804a; }
         .ms-sum > span { flex: 1; min-width: 0; }
         .ms-sum small { display: block; font-size: 12.5px; font-weight: 600; color: #8e8e93; }
         .ms-sum b { display: block; font-size: 15px; font-weight: 600; color: #1c1c1e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .ms-sum em { font-style: normal; font-size: 12.5px; font-weight: 700; color: #14532d; background: #e3f4e9; border-radius: 999px; padding: 4px 11px; flex-shrink: 0; }
-        .ms-sum.todo > i { background: linear-gradient(160deg, #ffd36b, #f0a01c); box-shadow: 0 6px 12px -7px #f07b12; }
+        .ms-sum.todo > i { background: linear-gradient(160deg, #ffcc4d, #ff9500); box-shadow: 0 6px 12px -7px #f07b12; }
         .ms-sum.todo em { color: #b45309; background: #fff1e0; }
         /* tabs: iOS segmented control */
         .ms-tabs { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -255,8 +255,8 @@ export default function MySchedule() {
         .ms-card-s { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ic lab" "num num" "sub sub"; align-items: center; column-gap: 10px; row-gap: 2px;
           background: #fff; border: 0; border-radius: 18px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); min-width: 0; }
         .ms-card-s > i { grid-area: ic; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 15px; }
-        .ms-card-s.c1 > i { background: linear-gradient(160deg, #4fd1b0, #0f8f6e); } .ms-card-s.c2 > i { background: linear-gradient(160deg, #ffd36b, #f0a01c); }
-        .ms-card-s.c3 > i { background: linear-gradient(160deg, #2fbf63, #0f8a3e); } .ms-card-s.c4 > i { background: linear-gradient(160deg, #62d0c4, #12857a); }
+        .ms-card-s.c1 > i { background: linear-gradient(160deg, #5ab0ff, #0a6cff); } .ms-card-s.c2 > i { background: linear-gradient(160deg, #ffcc4d, #ff9500); }
+        .ms-card-s.c3 > i { background: linear-gradient(160deg, #6be585, #22b14c); } .ms-card-s.c4 > i { background: linear-gradient(160deg, #b98cff, #7d4ed8); }
         .ms-card-s small { grid-area: lab; font-size: 13.5px; font-weight: 600; color: #1c1c1e; }
         .ms-card-s b { grid-area: num; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -.03em; color: #1c1c1e; margin-top: 6px; }
         .ms-card-s span { grid-area: sub; font-size: 12.5px; color: #8e8e93; }

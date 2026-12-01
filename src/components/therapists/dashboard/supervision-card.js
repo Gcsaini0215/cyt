@@ -112,7 +112,7 @@ const SV_CSS = `
 .sv { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: center; margin: 14px 0; padding: 20px; border-radius: 22px;
   background: radial-gradient(90% 120% at 100% 0%, rgba(236,199,125,.28), transparent 55%), linear-gradient(135deg, #fffaf0 0%, #f3f8f4 100%); border: 1px solid #e8dfc8; box-shadow: 0 10px 26px -20px rgba(15,23,42,.35); }
 .sv-l { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
-.sv-ic { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #8be3a9, #2aa55f); box-shadow: 0 10px 18px -10px #14532d; }
+.sv-ic { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #5ee0e6, #0a9fb5); box-shadow: 0 10px 18px -10px #14532d; }
 .sv-eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #a16207; margin-bottom: 4px; }
 .sv h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: #10241a; }
 .sv-l p { margin: 0; font-size: 14px; line-height: 1.55; color: #4b5a52; }

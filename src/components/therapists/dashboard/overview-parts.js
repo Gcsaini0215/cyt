@@ -257,7 +257,7 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
   // each detail as an iPad-style tile: [label, value, icon, tile colours]
   const details = [
     ["Age", about || "Not shared", PersonRoundedIcon, "#5fc9b5", "#12857a"],
-    forOther ? ["Session for", forOther, FamilyRestroomRoundedIcon, "#ffa77a", "#e8622c"] : null,
+    forOther ? ["Session for", forOther, FamilyRestroomRoundedIcon, "#ff8a9a", "#ff2d55"] : null,
     ["Service", clean(b.service) || "Session", // the mode (in person / video) is the chip above, so not repeated here
       SpaRoundedIcon, "#ffc65a", "#f07b12"],
     // payment sits in this tile label (no extra tiles, so the card stays short); when it was booked shows in the header
@@ -329,7 +329,7 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
             ))}
             {notes && (
               <div className="ov-nd note" title={notes}>
-                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #4fd1b0, #0f8f6e)", boxShadow: "0 6px 12px -7px #0f766e" }} aria-hidden="true"><NotesRoundedIcon /></i>
+                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #5ab0ff, #0a6cff)", boxShadow: "0 6px 12px -7px #0f766e" }} aria-hidden="true"><NotesRoundedIcon /></i>
                 <span><small>Client&apos;s note</small><b>{notes}</b></span>
               </div>
             )}

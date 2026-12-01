@@ -130,30 +130,30 @@ export const drawerGroupsFor = (owned) => withShortcuts(groupsFor(owned));
    (Home blue, Appointments orange, Schedule teal, Settings purple). Upgrade items are gold. */
 const G = (a, b, sh) => ({ "--tile": `linear-gradient(160deg, ${a}, ${b})`, "--tile-sh": sh });
 export const TILES = {
-  "/therapist-dashboard": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
-  "/appointments": G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)"),
-  "/my-schedule": G("#8be3a9", "#2aa55f", "rgba(42,165,95,.5)"),
-  "/therapists/toolkit": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/brain-explorer": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/messages": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
-  "/therapists/notifications": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/reviews": G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)"),
-  "/therapists/my-link": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
-  "/therapists/social-posts": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
-  "/therapists/questions": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
-  "/therapists/google-listing": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
-  "/therapists/achievements": G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)"),
-  "/therapists/payouts": G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"),
-  "/my-plans": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
-  "/therapist-questionnaires": G("#8be3a9", "#2aa55f", "rgba(42,165,95,.5)"),
-  "/coupons": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/cycle": G("#ffa77a", "#e8622c", "rgba(232,98,44,.5)"),
-  "/therapists/reflection": G("#4fd1b0", "#0f8f6e", "rgba(15,143,110,.5)"),
-  "/settings": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
-  "/therapists/help": G("#62d0c4", "#12857a", "rgba(18,133,122,.5)"),
+  "/therapist-dashboard": G("#5ab0ff", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/appointments": G("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  "/my-schedule": G("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
+  "/therapists/toolkit": G("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapists/brain-explorer": G("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapists/messages": G("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/therapists/notifications": G("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapists/reviews": G("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  "/therapists/my-link": G("#5ab0ff", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/therapists/social-posts": G("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  "/therapists/questions": G("#5ab0ff", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/therapists/google-listing": G("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/therapists/achievements": G("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  "/therapists/payouts": G("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/my-plans": G("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  "/therapist-questionnaires": G("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
+  "/coupons": G("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapists/cycle": G("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapists/reflection": G("#5ab0ff", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/settings": G("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  "/therapists/help": G("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
 };
-const GOLD = G("#ffd36b", "#f0a01c", "rgba(240,160,28,.5)");
-export const tileOf = (item, up = false) => (up ? GOLD : TILES[item.to] || G("#2fbf63", "#0f8a3e", "rgba(15,138,62,.5)"));
+const GOLD = G("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)");
+export const tileOf = (item, up = false) => (up ? GOLD : TILES[item.to] || G("#6be585", "#22b14c", "rgba(34,177,76,.5)"));
 
 export const isActive = (item, pathname) => (item.match || [item.to]).some((m) => pathname === m || pathname.startsWith(m.endsWith("/") ? m : `${m}/`));
 
@@ -227,7 +227,7 @@ html.tsn-anim .tsn-rail { transition: width .22s cubic-bezier(.2,.8,.2,1); }
   transition: background .15s ease, color .15s ease;
 }
 .tsn-ic { position: relative; flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
-  background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e)); box-shadow: 0 6px 12px -7px var(--tile-sh, rgba(18,128,74,.55)), inset 0 1px 0 rgba(255,255,255,.35);
+  background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); box-shadow: 0 6px 12px -7px var(--tile-sh, rgba(18,128,74,.55)), inset 0 1px 0 rgba(255,255,255,.35);
   transition: transform .15s ease, box-shadow .15s ease; }
 .tsn-ic svg { font-size: 20px; color: #fff; }
 .tsn-item:hover { background: #f3f6f4; color: #0b1712; }
@@ -261,7 +261,7 @@ html[data-tsn-wide] .tsn-item { justify-content: flex-start; padding: 0 8px; }
 html[data-tsn-wide] .tsn-label { display: inline-flex; }
 html[data-tsn-wide] .tsn-gtitle, html[data-tsn-wide] .tsn-group.up .tsn-gtitle { display: block; }
 html[data-tsn-wide] .tsn-sep { display: none; }
-html[data-tsn-wide] .tsn-group.up { margin: 8px 0 2px; padding: 4px 6px 6px; border-radius: 16px; background: linear-gradient(160deg, #ffd36b, #f0a01c); border: 1px solid #f0e2b8; }
+html[data-tsn-wide] .tsn-group.up { margin: 8px 0 2px; padding: 4px 6px 6px; border-radius: 16px; background: linear-gradient(160deg, #ffcc4d, #ff9500); border: 1px solid #f0e2b8; }
 html[data-tsn-wide] .tsn-group.up .tsn-gtitle { padding-left: 6px; }
 html[data-tsn-wide] .tsn-group.up .tsn-item.active::before { left: -18px; }
 html[data-tsn-wide] .tsn-item .tsn-badge.nx-badge, html[data-tsn-wide] .tsn-item .tsn-badge.nx-dot { position: static; margin-left: auto; border-color: transparent; }

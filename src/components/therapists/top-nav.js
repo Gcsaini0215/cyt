@@ -696,11 +696,11 @@ const TN_CSS = `
   .tn-mob-line { display: none; }
   .tn-mob-nav { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); overflow: visible; }
   .tn-mob-item { gap: 4px; font-size: 11px; font-weight: 700; color: #4b5a52; min-height: 66px; }
-  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e));
+  .tn-mob-ico { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
     box-shadow: 0 6px 12px -6px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-mob-ico svg { font-size: 22px; color: #fff; }
   .tn-mob-item.active { color: #0b1712; font-weight: 800; }
-  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e)); transform: translateY(-2px); }
+  .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); transform: translateY(-2px); }
   .tn-mob-item.active::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
   /* bottom bar: iPhone-style app colours (owner pick 2026-12-02) — blue, orange, red calendar, grey Settings, purple More */
   .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.6); }
@@ -710,22 +710,22 @@ const TN_CSS = `
   .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.6); }
 
   /* menu tiles: colourful app icons */
-  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e));
+  .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
     box-shadow: 0 10px 18px -10px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .tn-drawer-group a svg, .tn-drawer-group > button svg { color: #fff !important; font-size: 26px; }
-  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
+  .tn-drawer-group a.on .tn-dr-ic { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
   .tn-drawer-group a:active .tn-dr-ic { background: var(--tile); transform: scale(.9); }
   .tn-dr-lbl { color: #1f2a24; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-  .tn-page > :nth-child(8n+1) { --tile: linear-gradient(160deg, #4fd1b0, #0f8f6e); --tile-sh: rgba(15,143,110,.5); }
-  .tn-page > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffd36b, #f0a01c); --tile-sh: rgba(240,160,28,.5); }
-  .tn-page > :nth-child(8n+3) { --tile: linear-gradient(160deg, #62d0c4, #12857a); --tile-sh: rgba(18,133,122,.5); }
-  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #2fbf63, #0f8a3e); --tile-sh: rgba(15,138,62,.5); }
-  .tn-page > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ffa77a, #e8622c); --tile-sh: rgba(232,98,44,.5); }
-  .tn-page > :nth-child(8n+6) { --tile: linear-gradient(160deg, #8be3a9, #2aa55f); --tile-sh: rgba(42,165,95,.5); }
-  .tn-page > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ffa77a, #e8622c); --tile-sh: rgba(232,98,44,.5); }
-  .tn-page > :nth-child(8n+8) { --tile: linear-gradient(160deg, #4fd1b0, #0f8f6e); --tile-sh: rgba(15,143,110,.5); }
-  .tn-drawer-group a.up .tn-dr-ic { background: linear-gradient(160deg, #ffd36b, #f0a01c); box-shadow: 0 10px 18px -10px rgba(201,150,44,.7), inset 0 1px 0 rgba(255,255,255,.4); }
-  .tn-drawer-group > button.out .tn-dr-ic { background: linear-gradient(160deg, #ffa77a, #e8622c); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
+  .tn-page > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .tn-page > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
+  .tn-page > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
+  .tn-page > :nth-child(8n+4) { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .tn-page > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .tn-page > :nth-child(8n+6) { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
+  .tn-page > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .tn-page > :nth-child(8n+8) { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .tn-drawer-group a.up .tn-dr-ic { background: linear-gradient(160deg, #ffcc4d, #ff9500); box-shadow: 0 10px 18px -10px rgba(201,150,44,.7), inset 0 1px 0 rgba(255,255,255,.4); }
+  .tn-drawer-group > button.out .tn-dr-ic { background: linear-gradient(160deg, #ff8a9a, #ff2d55); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
 
   /* dashboard numbers: white cards, coloured title, crisp tinted outline (no gradients / stripes) */
   .ov-kpi, .ov-kpi.green, .ov-kpi.teal, .ov-kpi.gold, .ov-kpi.amber {
@@ -801,14 +801,14 @@ const TN_CSS = `
   /* the Dock fills the width: 3 extra favourites in portrait, 7 in landscape */
   .dock-x { display: flex !important; }
   .dock-x[data-i="3"], .dock-x[data-i="4"], .dock-x[data-i="5"], .dock-x[data-i="6"] { display: none !important; }
-  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #ffa77a, #e8622c); --tile-sh: rgba(232,98,44,.5); }
-  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #4fd1b0, #0f8f6e); --tile-sh: rgba(15,143,110,.5); }
-  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #ffa77a, #e8622c); --tile-sh: rgba(232,98,44,.5); }
-  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #2fbf63, #0f8a3e); --tile-sh: rgba(15,138,62,.5); }
-  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #4fd1b0, #0f8f6e); --tile-sh: rgba(15,143,110,.5); }
-  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffd36b, #f0a01c); --tile-sh: rgba(240,160,28,.5); }
-  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #8be3a9, #2aa55f); --tile-sh: rgba(42,165,95,.5); }
-  .dock-x.up { --tile: linear-gradient(160deg, #ffd36b, #f0a01c); --tile-sh: rgba(240,160,28,.5); }
+  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
+  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
+  .dock-x.up { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
   .tn-mob-nav { gap: 10px; }
   .tn-mob-item { width: 80px; }
   .tn-mob-item { font-size: 11.5px; white-space: nowrap; }
@@ -821,7 +821,7 @@ const TN_CSS = `
 /* Cycle & Mood launches FREE — a small tag on its icon everywhere (menu, More, Dock) */
 a[href="/therapists/cycle"] { position: relative; }
 a[href="/therapists/cycle"]::before { content: "FREE"; position: absolute; top: 2px; right: 2px; left: auto; bottom: auto; margin: 0; width: auto; height: auto; padding: 1px 5px; border-radius: 6px;
-  background: linear-gradient(160deg, #ffa77a, #e8622c); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
+  background: linear-gradient(160deg, #ff8a9a, #ff2d55); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
 
 /* iPhone: no rubber-band bounce at the top — it pulled the fixed top bar down and showed the page above it.
    A strip of the bar's colour above it covers any gap that is left (the app's own pull-to-refresh still works) */

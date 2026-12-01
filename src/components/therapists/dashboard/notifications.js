@@ -154,7 +154,7 @@ const styles = `
   /* ═══ Apple look (2026-11-18): white header with a large title, grouped list ═══ */
   .nt-hero{background:#fff;color:#1c1c1e;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28);}
   .nt-hero:after{display:none;}
-  .nt-ic{background:linear-gradient(160deg,#ffa77a,#e8622c);color:#fff;border-radius:12px;box-shadow:0 6px 12px -7px #e8622c;}
+  .nt-ic{background:linear-gradient(160deg,#ff8a9a,#ff2d55);color:#fff;border-radius:12px;box-shadow:0 6px 12px -7px #e8622c;}
   .nt-h1{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.03em;color:#1c1c1e!important;}
   .nt-sub{color:#6e6e73;font-size:14px;}
   .nt-hbtn{background:#f2f4f3;border:0;color:#1c1c1e;border-radius:12px;font-weight:700;}

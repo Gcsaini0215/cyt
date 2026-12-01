@@ -152,7 +152,7 @@ const AC_CSS = `
 .ac-stats b { display: block; font-size: 22px; font-weight: 800; color: var(--g-dk); } .ac-stats b i { font-style: normal; font-size: 14px; color: var(--faint); }
 .ac-stats span { font-size: 12px; color: var(--mut); }
 .ac-level { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-.ac-level-now { background: linear-gradient(160deg, #2fbf63, #0f8a3e); color: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+.ac-level-now { background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
 .ac-level-now span { font-size: 12px; opacity: .85; } .ac-level-now b { font-size: 40px; font-weight: 900; line-height: 1.1; } .ac-level-now small { font-size: 12.5px; opacity: .9; }
 .ac-level-body p { margin: 0 0 10px; font-size: 14px; color: var(--ink); } .ac-level-body p.warn { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 10px; }
 .ac-ladder { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }

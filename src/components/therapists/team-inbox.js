@@ -171,6 +171,6 @@ const TI_CSS = `
 /* Apple look (2026-11-18) */
 .tis { border: 0; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); }
 .tib { border-radius: 20px; }
-.tib-ic { background: linear-gradient(160deg, #2fbf63, #0f8a3e); border-radius: 12px; box-shadow: 0 6px 12px -7px #12804a; }
+.tib-ic { background: linear-gradient(160deg, #6be585, #22b14c); border-radius: 12px; box-shadow: 0 6px 12px -7px #12804a; }
 .tib-btn { border-radius: 12px; }
 `;
