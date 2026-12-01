@@ -781,6 +781,96 @@ const BRAND_CSS = `
 .ov .rjc:hover { border-color: #e3c47c; }
 .ov .rjc-ic { background: linear-gradient(160deg, #f3c76f, #c98a1c); box-shadow: 0 10px 18px -10px #c98a1c; }
 .ov .rjc em { color: #14532d; }
+/* ── boxes (2026-12-02): one card language for every section ── */
+.ov .ov-dc-h { padding: 16px 18px 14px; gap: 12px; border-bottom: 1px solid #f0ede5; }
+.ov .ov-dc-ic { width: 38px; height: 38px; border-radius: 12px; }
+.ov .ov-dc-t h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; color: #0b1712; margin: 0; }
+.ov .ov-dc-t small { display: block; margin-top: 1px; font-size: 12.5px; color: #7c8a83; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov .ov-dc-t { flex: 1; min-width: 0; }
+.ov .ov-dc-b { padding: 14px 18px 18px; }
+.ov .ov-dc-b.flush { padding: 4px 0 8px; }
+.ov .ov-cardlink { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 999px; background: #eef5ef;
+  color: #14532d; font-size: 12.5px; font-weight: 700; text-decoration: none; transition: background .15s; }
+.ov .ov-cardlink:hover { background: #dcebdf; }
+.ov .ov-cardlink svg { font-size: 15px; }
+
+/* upcoming sessions: date tile · photo · name + time + mode · countdown */
+.ov .ov-srow { display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 12px 0; transition: background .15s; }
+.ov .ov-srow + .ov-srow { border-top: 1px solid #f0ede5; }
+.ov .ov-sdate { flex: none; width: 46px; overflow: hidden; border-radius: 12px; background: #fff; text-align: center; box-shadow: 0 0 0 1px #e8e5dc, 0 4px 10px -8px rgba(15,61,36,.5); }
+.ov .ov-sdate i { display: block; padding: 3px 0 2px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #f6d58f; background: #14532d; }
+.ov .ov-sdate b { display: block; padding: 3px 0 4px; font-size: 18px; font-weight: 800; color: #0b1712; line-height: 1.1; }
+.ov .ov-sav { width: 40px !important; height: 40px !important; flex: none; background: #efe6e5 !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e8e5dc; }
+.ov .ov-sav img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ov .ov-smain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ov .ov-smain b { font-size: 14.5px; font-weight: 700; color: #0b1712; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov .ov-smain small { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #4b5a52; font-weight: 500; }
+.ov .ov-smain em { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #eef5ef; color: #14532d; }
+.ov .ov-smain em.off { background: #f6efe0; color: #8a5a0c; }
+.ov .ov-suntil { flex: none; font-size: 12px; font-weight: 700; color: #7c8a83; padding: 5px 10px; border-radius: 999px; background: #f4f1e9; white-space: nowrap; }
+.ov .ov-srow.soon .ov-suntil { background: #f6d58f; color: #3d2a00; }
+
+/* reviews: a gold summary, then each review as a quote */
+.ov .ov-rv-sum { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, #fbf1d9, #fdf8ec); box-shadow: inset 0 0 0 1px #f0dfb4; margin-bottom: 6px; }
+.ov .ov-rv-sum > b { font-size: 36px; font-weight: 800; letter-spacing: -.03em; color: #0b1712; line-height: 1; }
+.ov .ov-rv-sum small { display: block; margin-top: 3px; font-size: 12.5px; color: #7a6a4f; }
+.ov .ov-rv-stars { display: inline-flex; }
+.ov .ov-rv-stars svg { font-size: 15px; color: #e8e2d2; }
+.ov .ov-rv-stars.big svg { font-size: 20px; }
+.ov .ov-rv-stars svg.on { color: #e3a83a; }
+.ov .ov-rv-item { display: flex; gap: 12px; margin: 0; padding: 14px 2px 2px; }
+.ov .ov-rv-item + .ov-rv-item { margin-top: 12px; border-top: 1px solid #f0ede5; }
+.ov .ov-rv-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #eef5ef; color: #14532d; font-weight: 800; font-size: 14px; }
+.ov .ov-rv-item > div:last-child { min-width: 0; flex: 1; }
+.ov .ov-rv-who { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ov .ov-rv-who b { font-size: 14px; color: #0b1712; }
+.ov .ov-rv-txt { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: #4b5a52; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ov .ov-rv-pg { margin: 12px -18px -18px; }
+
+/* invoices: initial · client + invoice no. · your share */
+.ov .ov-irow { display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 12px 0; }
+.ov .ov-irow + .ov-irow { border-top: 1px solid #f0ede5; }
+.ov .ov-iav { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #14532d; background: linear-gradient(160deg, #eef5ef, #dcebdf); }
+.ov .ov-imain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ov .ov-imain b { font-size: 14px; font-weight: 700; color: #0b1712; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov .ov-imain small { font-size: 12px; color: #7c8a83; }
+.ov .ov-iamt { flex: none; text-align: right; display: flex; flex-direction: column; gap: 2px; }
+.ov .ov-iamt b { font-size: 15px; font-weight: 800; color: #14532d; }
+.ov .ov-iamt small { font-size: 11.5px; color: #7c8a83; }
+
+/* empty lists */
+.ov .ov-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 16px; text-align: center; }
+.ov .ov-empty span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #f4f1e9; color: #9fb3a7; }
+.ov .ov-empty span svg { font-size: 28px; }
+.ov .ov-empty p { margin: 0; font-size: 13.5px; font-weight: 600; color: #7c8a83; }
+
+/* numbers: a faint wash of each card's colour at the foot */
+.ov .ov-kpis .ov-kpi { background: linear-gradient(180deg, #fff 58%, color-mix(in srgb, var(--kc-b, #e8e5dc) 45%, #fff) 100%); }
+
+/* messages: same card language */
+.ov .chw { background: #fff; border: 1px solid #e8e5dc; border-radius: 20px; box-shadow: 0 1px 2px rgba(11,23,18,.04), 0 14px 30px -24px rgba(15,61,36,.35); padding: 0; overflow: hidden; }
+.ov .chw-h { margin: 0; padding: 16px 18px 14px; border-bottom: 1px solid #f0ede5; gap: 12px; }
+.ov .chw-h b { font-size: 16.5px; font-weight: 800; color: #0b1712; }
+.ov .chw-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 0 !important; background: linear-gradient(160deg, #3a9d68, #14532d) !important; box-shadow: 0 6px 12px -7px #14532d; }
+.ov .chw-ic::before { content: ""; width: 20px; height: 20px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.ov .chw-all { margin-left: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: #eef5ef; color: #14532d !important; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.ov .chw-muted { margin: 0; padding: 16px 18px 18px; font-size: 13.5px; color: #7c8a83; }
+.ov .chw ul { padding: 6px 10px 10px; }
+
+/* performance: the chart sits inside the card without a second frame */
+.ov .ov-insight-grid .ov-dc-b.flush > div { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.ov .ov-compare { padding: 10px 18px 0; font-size: 13px; color: #4b5a52; }
+
+@media (max-width: 640px) {
+  .ov .ov-dc-h { padding: 14px 14px 12px; }
+  .ov .ov-dc-b { padding: 12px 14px 14px; }
+  .ov .ov-srow, .ov .ov-irow { margin: 0 14px; padding: 11px 0; gap: 10px; }
+  .ov .ov-sdate { width: 42px; }
+  .ov .ov-sav { width: 36px !important; height: 36px !important; }
+  .ov .ov-rv-pg { margin: 12px -14px -14px; }
+}
 `;
 
 const UI = {
@@ -912,24 +1002,11 @@ function DashCard({ icon: Icon, title, sub, action, disablePad = false, children
   );
 }
 
-/** "View all →" link used in card headers. */
+/** "View all →" link used in card headers: a small brand pill. */
 function CardLink({ href, label = "View all" }) {
   return (
-    <Link href={href} style={{ textDecoration: "none", flexShrink: 0 }}>
-      <Box
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 0.4,
-          fontSize: "11px",
-          fontWeight: 800,
-          color: UI.green.main,
-          "&:hover": { color: UI.green.d800 },
-        }}
-      >
-        {label}
-        <ArrowForwardRoundedIcon sx={{ fontSize: 13 }} />
-      </Box>
+    <Link href={href} className="ov-cardlink">
+      {label}<ArrowForwardRoundedIcon />
     </Link>
   );
 }
@@ -1028,99 +1105,33 @@ function genderKey(g) {
 function SessionRow({ s, last }) {
   const gk = genderKey(s.raw?.client?.gender || s.raw?.gender);
   const until = timeUntil(s.date);
-  const soon = until && until !== "Now" && /^\d+m$/.test(until);
+  const soon = until === "Now" || (until && /^\d+m$/.test(until));
+  const dt = safeDate(s.date);
+  const wd = dt ? dt.toLocaleDateString("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" }) : "";
+  const day = dt ? dt.toLocaleDateString("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" }) : "—";
+  const offline = /offline|in.?person/i.test(s.badge || "");
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: { xs: 1.25, md: 1.75 },
-        px: { xs: 1.75, md: 2.25 },
-        py: 1.5,
-        borderBottom: last ? "none" : `1px solid ${UI.line}`,
-        transition: "background .15s",
-        "&:hover": { background: "#fafcfb" },
-      }}
-    >
-      <Box
-        sx={{
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
-          flexShrink: 0,
-          background: until === "Now" || soon ? UI.green.bright : "#cbd5e1",
-          boxShadow: until === "Now" || soon ? `0 0 0 3px ${UI.green.bg}` : "none",
-        }}
-      />
-      <Avatar
-        src={s.imgSrc || undefined}
-        alt={s.name}
-        sx={{ width: { xs: 36, md: 40 }, height: { xs: 36, md: 40 }, borderRadius: "50%", flexShrink: 0, background: "#efe6e5", overflow: "hidden",
-          boxShadow: "0 0 0 1px rgba(60,60,67,.08), 0 2px 6px -3px rgba(15,23,42,.35)" }}
-      >
-        <img src={AV_ART[gk]} alt="" width="40" height="40" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+    <div className={`ov-srow${last ? " last" : ""}${soon ? " soon" : ""}`}>
+      <span className="ov-sdate"><i>{wd}</i><b>{day}</b></span>
+      <Avatar src={s.imgSrc || undefined} alt={s.name} className="ov-sav">
+        <img src={AV_ART[gk]} alt="" width="40" height="40" loading="lazy" />
       </Avatar>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography
-          sx={{
-            fontWeight: 700,
-            fontSize: { xs: "12.5px", md: "13px" },
-            color: UI.text,
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-          }}
-        >
-          {s.name}
-        </Typography>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.2 }}>
-          <ScheduleRoundedIcon sx={{ fontSize: 11, color: UI.faint }} />
-          <Typography sx={{ fontSize: "11px", color: UI.muted, fontWeight: 600 }}>
-            {fmtShortDate(s.date)} · {fmtTime(s.date)}
-          </Typography>
-        </Box>
-      </Box>
-      <Box
-        sx={{
-          display: { xs: "none", sm: "flex" },
-          alignItems: "center",
-          fontSize: "9.5px",
-          fontWeight: 800,
-          borderRadius: "5px",
-          px: 0.8,
-          py: 0.35,
-          flexShrink: 0,
-          background: s.badge === "Offline" ? "#f1f5f9" : UI.green.bg,
-          color: s.badge === "Offline" ? "#64748b" : UI.green.main,
-        }}
-      >
-        {s.badge || "Online"}
-      </Box>
-      {until && (
-        <Box
-          sx={{
-            fontSize: "10px",
-            fontWeight: 800,
-            color: soon || until === "Now" ? UI.green.main : UI.faint,
-            minWidth: 34,
-            textAlign: "right",
-            flexShrink: 0,
-          }}
-        >
-          {until}
-        </Box>
-      )}
-    </Box>
+      <span className="ov-smain">
+        <b>{s.name}</b>
+        <small>{fmtTime(s.date)}<em className={offline ? "off" : ""}>{s.badge || "Online"}</em></small>
+      </span>
+      {until && <span className="ov-suntil">{until === "Now" ? "Now" : `in ${until}`}</span>}
+    </div>
   );
 }
 
 /** Empty-state block for lists. */
 function EmptyState({ icon: Icon, text }) {
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1, py: 5 }}>
-      <Icon sx={{ fontSize: 34, color: "#d7e3dc" }} />
-      <Typography sx={{ color: UI.faint, fontSize: "12px", fontWeight: 600 }}>{text}</Typography>
-    </Box>
+    <div className="ov-empty">
+      <span><Icon /></span>
+      <p>{text}</p>
+    </div>
   );
 }
 
@@ -1176,55 +1187,25 @@ function ProfileStrength({ pct, checks }) {
 function ReviewsBlock({ reviews }) {
   const pg = usePager(reviews, 2);
   if (!reviews.length) return <EmptyState icon={RateReviewRoundedIcon} text="No reviews yet" />;
-  const avg = reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length;
+  const avg = reviews.reduce((x, r) => x + (r.rating || 0), 0) / reviews.length;
+  const stars = (n, cls) => <span className={cls}>{[1, 2, 3, 4, 5].map((i) => <StarRateRoundedIcon key={i} className={i <= Math.round(n) ? "on" : ""} />)}</span>;
   return (
-    <Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 }}>
-        <Typography sx={{ fontSize: "30px", fontWeight: 800, color: UI.green.d800, lineHeight: 1 }}>
-          {avg.toFixed(1)}
-        </Typography>
-        <Box>
-          <Box sx={{ display: "flex", gap: 0.1 }}>
-            {[1, 2, 3, 4, 5].map((i) => (
-              <StarRateRoundedIcon
-                key={i}
-                sx={{ fontSize: 15, color: i <= Math.round(avg) ? UI.gold : "#e2e8f0" }}
-              />
-            ))}
-          </Box>
-          <Typography sx={{ fontSize: "11px", color: UI.faint, fontWeight: 600, mt: 0.2 }}>
-            {reviews.length} review{reviews.length > 1 ? "s" : ""}
-          </Typography>
-        </Box>
-      </Box>
+    <div className="ov-rv">
+      <div className="ov-rv-sum">
+        <b>{avg.toFixed(1)}</b>
+        <div>{stars(avg, "ov-rv-stars big")}<small>{reviews.length} review{reviews.length > 1 ? "s" : ""} from your clients</small></div>
+      </div>
       {pg.items.map((r, i) => (
-        <Box key={r._id || i} sx={{ pt: 1.25, borderTop: `1px solid ${UI.line}` }}>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <Typography sx={{ fontSize: "12px", fontWeight: 700, color: UI.text }}>{r.name || "Client"}</Typography>
-            <Box sx={{ display: "flex", gap: 0.1 }}>
-              {[1, 2, 3, 4, 5].map((s) => (
-                <StarRateRoundedIcon key={s} sx={{ fontSize: 12, color: s <= r.rating ? UI.gold : "#e2e8f0" }} />
-              ))}
-            </Box>
-          </Box>
-          <Typography
-            sx={{
-              fontSize: "11.5px",
-              color: UI.muted,
-              lineHeight: 1.5,
-              mt: 0.4,
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-            }}
-          >
-            {r.description}
-          </Typography>
-        </Box>
+        <div key={r._id || i} className="ov-rv-item">
+          <span className="ov-rv-av">{(r.name || "C").charAt(0).toUpperCase()}</span>
+          <div>
+            <div className="ov-rv-who"><b>{r.name || "Client"}</b>{stars(r.rating, "ov-rv-stars")}</div>
+            <p className="ov-rv-txt">{r.description}</p>
+          </div>
+        </div>
       ))}
-      {pg.pages > 1 && <Box sx={{ mx: -2, mb: -2, mt: 1.25 }}><Pager pg={pg} compact /></Box>}
-    </Box>
+      {pg.pages > 1 && <div className="ov-rv-pg"><Pager pg={pg} compact /></div>}
+    </div>
   );
 }
 
@@ -1902,22 +1883,18 @@ export default function TherapistDashboard() {
                 {loading ? (
                   <Box sx={{ p: 2 }}>{[1, 2, 3].map((i) => <Skeleton key={i} height={38} sx={{ mb: 1 }} />)}</Box>
                 ) : invoices.length ? (
-                  <>{invPg.items.map((inv, i, arr) => (
-                    <Box key={inv.id} sx={{ display: "flex", alignItems: "center", gap: 1.5, px: { xs: 1.75, md: 2.25 }, py: 1.35, borderBottom: i === arr.length - 1 ? "none" : `1px solid ${UI.line}` }}>
-                      <Avatar sx={{ width: 34, height: 34, borderRadius: "9px", background: UI.green.bg, color: UI.green.main, fontSize: "13px", fontWeight: 800, flexShrink: 0 }}>
-                        {inv.client_name?.charAt(0)?.toUpperCase()}
-                      </Avatar>
-                      <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography sx={{ fontSize: "12.5px", fontWeight: 700, color: UI.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                          {inv.client_name}{inv.status && inv.status !== "Success" && <span className="ov-tag-pending">Pending</span>}
-                        </Typography>
-                        <Typography sx={{ fontSize: "10px", color: UI.faint, fontWeight: 600 }}>#{inv.invoice_id} · {inv.booking_date}</Typography>
-                      </Box>
-                      <Box sx={{ textAlign: "right", flexShrink: 0 }}>
-                        <Typography sx={{ fontSize: "13px", fontWeight: 800, color: UI.green.main }}>{inr(inv.earn)}</Typography>
-                        <Typography sx={{ fontSize: "10px", color: UI.faint, fontWeight: 600 }}>of {inr(inv.amount)}</Typography>
-                      </Box>
-                    </Box>
+                  <>{invPg.items.map((inv) => (
+                    <div key={inv.id} className="ov-irow">
+                      <span className="ov-iav">{inv.client_name?.charAt(0)?.toUpperCase()}</span>
+                      <span className="ov-imain">
+                        <b>{inv.client_name}{inv.status && inv.status !== "Success" && <span className="ov-tag-pending">Pending</span>}</b>
+                        <small>#{inv.invoice_id} · {inv.booking_date}</small>
+                      </span>
+                      <span className="ov-iamt">
+                        <b>{inr(inv.earn)}</b>
+                        <small>{getNum(inv.amount) > 0 ? `of ${inr(inv.amount)}` : "your share"}</small>
+                      </span>
+                    </div>
                   ))}
                   <Pager pg={invPg} compact />
                   </>
