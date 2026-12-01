@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 
-/* Pull down at the top of a page to refresh — only in the installed app (home-screen), where there is no
-   browser reload; a normal browser tab keeps its own pull-to-refresh. Used by the therapist and client portals.
+/* Pull down at the top of a page to refresh — in the installed app and in a normal phone browser tab too. The portals
+   switch the browser's own pull-down off (overscroll-behavior: none, so the bars don't bounce), which also took away
+   its refresh; this brings it back on every touch screen (2026-12-02). Used by the therapist and client portals.
    Render the returned ref on an element with class "ptr" (styles: PTR_CSS). */
 export const PTR_CSS = `
 .ptr { position: fixed; left: 50%; top: calc(var(--ptr-top, 64px) - 20px); z-index: 1250; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%;
@@ -12,18 +13,16 @@ export const PTR_CSS = `
 @keyframes ptrSpin { to { transform: rotate(360deg); } }
 `;
 
-const installed = () =>
-  typeof window !== "undefined" &&
-  ((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+const touchScreen = () => typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
 
 export default function usePullToRefresh() {
   const ref = useRef(null);
   useEffect(() => {
-    if (!installed()) return undefined;
+    if (!touchScreen()) return undefined;
     let startY = null; let pull = 0; let busy = false;
     const blocked = (t) => t?.closest?.("[role=dialog], .MuiDialog-root, .MuiModal-root, textarea, input, select, .tn-drawer-wrap, .cls-sheet-wrap");
     const onStart = (e) => {
-      if (busy || window.scrollY > 0 || e.touches.length !== 1 || blocked(e.target)) { startY = null; return; }
+      if (busy || window.scrollY > 2 || document.documentElement.scrollTop > 2 || e.touches.length !== 1 || blocked(e.target)) { startY = null; return; }
       startY = e.touches[0].clientY; pull = 0;
     };
     const onMove = (e) => {
