@@ -34,9 +34,9 @@ const CSS = `
 .wsc:hover { border-color: #15803d; }
 .wsc-ic { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 44px; height: 44px; }
 .wsc-ic i { display: grid; place-items: center; border-radius: 6px; font-style: normal; font-size: 11px; font-weight: 900; color: #fff; }
-.wsc-ic i:nth-child(1) { background: #2563eb; } .wsc-ic i:nth-child(2) { background: #7c3aed; } .wsc-ic i:nth-child(3) { background: #ea580c; } .wsc-ic i:nth-child(4) { background: #16a34a; }
+.wsc-ic i:nth-child(1) { background: #0f766e; } .wsc-ic i:nth-child(2) { background: #12857a; } .wsc-ic i:nth-child(3) { background: #ea580c; } .wsc-ic i:nth-child(4) { background: #16a34a; }
 .wsc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .wsc-t b { font-size: 15px; }
-.wsc-t small { font-size: 12.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wsc-t small { font-size: 12.5px; color: #5d6d64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wsc-go { flex: none; font-size: 13.5px; font-weight: 800; color: #15803d; }
 `;

@@ -83,11 +83,11 @@ const CSS = `
 .iab-t b { display: block; font-size: 14.5px; color: #0b1712; }
 .iab-t span { display: block; font-size: 12.5px; color: #5b6b63; line-height: 1.4; }
 .iab-go { flex: none; height: 38px; padding: 0 16px; border: 0; border-radius: 10px; font-weight: 800; font-size: 13.5px; color: #fff; background: linear-gradient(180deg, #1f7a4a, #14532d); cursor: pointer; font-family: inherit; }
-.iab-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #64748b; font-size: 14px; cursor: pointer; }
+.iab-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #5d6d64; font-size: 14px; cursor: pointer; }
 .iab-ov { position: fixed; inset: 0; z-index: 3000; background: rgba(11,23,18,.45); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
 .iab-sheet { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 -10px 40px rgba(0,0,0,.2); }
 .iab-sheet > b { display: block; font-size: 17px; margin-bottom: 10px; color: #0b1712; }
-.iab-sheet ol { margin: 0 0 16px; padding-left: 20px; font-size: 14.5px; line-height: 1.9; color: #334155; }
+.iab-sheet ol { margin: 0 0 16px; padding-left: 20px; font-size: 14.5px; line-height: 1.9; color: #2e3d35; }
 .iab-share { display: inline-flex; vertical-align: middle; color: #1d6fe0; }
 .iab-sheet .iab-go { width: 100%; height: 44px; }
 @media (max-width: 575px) { .iab-t span { display: none; } }

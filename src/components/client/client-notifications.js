@@ -133,9 +133,9 @@ const CN_CSS = `
 .cn-badge { position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #f43f5e; color: #fff; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; border: 2px solid #14532d; }
 .cn-panel { position: absolute; right: -6px; top: calc(100% + 8px); width: 360px; max-height: min(520px, 75vh); display: flex; flex-direction: column; background: #fff; border: 1px solid #e4ece7; border-radius: 16px; box-shadow: 0 22px 50px rgba(15,23,42,.22); z-index: 1300; overflow: hidden; }
 .cn-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #eef2f0; }
-.cn-head b { font-size: 15px; color: #0f172a; }
+.cn-head b { font-size: 15px; color: #0b1712; }
 .cn-head button { border: 0; background: none; color: #14532d; font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit; }
-.cn-allow { margin: 10px 12px 0; border: 1px dashed #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left; font-family: inherit; }
+.cn-allow { margin: 10px 12px 0; border: 1px dashed #b8e3d8; background: #e6f6f2; color: #0f766e; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left; font-family: inherit; }
 .cn-list { overflow-y: auto; padding: 6px; }
 .cn-row { display: flex; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 10px; border-radius: 12px; cursor: pointer; font-family: inherit; }
 /* the app bar styles its icon buttons as 38px circles — never the rows in this panel */
@@ -145,19 +145,19 @@ const CN_CSS = `
 .cn-row.unread { background: #f0fdf4; }
 .cn-ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
 .cn-ic svg { font-size: 20px; }
-.cn-ic.mint { background: #dcfce7; color: #15803d; } .cn-ic.sky { background: #e0f2fe; color: #0369a1; } .cn-ic.butter { background: #fef3c7; color: #b45309; }
-.cn-ic.lilac { background: #ede9fe; color: #6d28d9; } .cn-ic.blush { background: #ffe4e6; color: #be123c; }
+.cn-ic.mint { background: #dcfce7; color: #15803d; } .cn-ic.sky { background: #e6f6f2; color: #0f766e; } .cn-ic.butter { background: #fef3c7; color: #b45309; }
+.cn-ic.lilac { background: #e6f6f2; color: #0f766e; } .cn-ic.blush { background: #ffe4e6; color: #be123c; }
 .cn-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.cn-txt b { font-size: 13.5px; color: #0f172a; line-height: 1.3; }
-.cn-txt span { font-size: 12.5px; color: #475569; line-height: 1.4; }
-.cn-txt em { font-style: normal; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.cn-txt b { font-size: 13.5px; color: #0b1712; line-height: 1.3; }
+.cn-txt span { font-size: 12.5px; color: #4b5a52; line-height: 1.4; }
+.cn-txt em { font-style: normal; font-size: 11px; color: #8a978f; margin-top: 2px; }
 .cn-pager { display: flex; justify-content: center; padding: 6px; border-top: 1px solid #eef2f0; }
-.cn-empty { margin: 0; padding: 28px 18px; text-align: center; font-size: 13px; color: #64748b; }
+.cn-empty { margin: 0; padding: 28px 18px; text-align: center; font-size: 13px; color: #5d6d64; }
 .cn-toasts { position: fixed; top: calc(var(--cls-h, 60px) + 10px); right: 14px; z-index: 1450; display: flex; flex-direction: column; gap: 8px; width: min(360px, calc(100vw - 24px)); }
 .cn-toast { display: flex; align-items: flex-start; background: #fff; border: 1px solid #e4ece7; border-left: 4px solid #22c55e; border-radius: 14px; box-shadow: 0 16px 36px -12px rgba(15,23,42,.35); animation: cnIn .25s ease; }
 @keyframes cnIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .cn-toast-body { flex: 1; display: flex; gap: 10px; border: 0; background: none; padding: 12px; text-align: left; cursor: pointer; font-family: inherit; min-width: 0; }
-.cn-x { border: 0; background: none; color: #94a3b8; padding: 10px 10px 0 0; cursor: pointer; line-height: 0; }
+.cn-x { border: 0; background: none; color: #8a978f; padding: 10px 10px 0 0; cursor: pointer; line-height: 0; }
 .cn-x svg { font-size: 18px; }
 @media (max-width: 767px) {
   .cn-panel { position: fixed; left: 10px; right: 10px; top: calc(var(--cls-h, 60px) + 6px); width: auto; }

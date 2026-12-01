@@ -206,18 +206,18 @@ const CSS = `
 .fs-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .fs-main { min-width: 0; }
 .fs-track { padding: 18px; border-radius: 16px; background: #fff; border: 1px solid #e4ece7; }
-.fs-track h2 { margin: 0 0 14px; font-size: 17px; font-weight: 800; color: #0f172a; font-family: inherit; }
+.fs-track h2 { margin: 0 0 14px; font-size: 17px; font-weight: 800; color: #0b1712; font-family: inherit; }
 .fs-track ol { margin: 0 0 12px; padding: 0; list-style: none; }
 .fs-track li { position: relative; display: flex; gap: 12px; padding-bottom: 18px; }
 .fs-track li:last-child { padding-bottom: 0; }
-.fs-track li:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: #e2e8f0; }
+.fs-track li:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: #e8e5dc; }
 .fs-track li.done:not(:last-child)::before { background: #14532d; }
-.fs-track i { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1f5f9; color: #64748b; font-style: normal; font-size: 14px; font-weight: 800; }
+.fs-track i { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #f3f1ea; color: #5d6d64; font-style: normal; font-size: 14px; font-weight: 800; }
 .fs-track .done i, .fs-track .now i { background: #14532d; color: #fff; }
 .fs-track .now i { box-shadow: 0 0 0 4px #dcfce7; }
-.fs-track b { display: block; font-size: 14.5px; line-height: 1.35; color: #0f172a; }
-.fs-track .next b { color: #475569; }
-.fs-track span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: #64748b; }
+.fs-track b { display: block; font-size: 14.5px; line-height: 1.35; color: #0b1712; }
+.fs-track .next b { color: #4b5a52; }
+.fs-track span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: #5d6d64; }
 .fs-track-in > a { font-size: 14px; font-weight: 700; color: #14532d; text-decoration: underline; }
 .fs-track em, .fs-track-now { display: none; }
 /* desktop: both columns run the full width and end level with each other */
@@ -239,29 +239,29 @@ const CSS = `
   .fs-track ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
   .fs-track li { flex-direction: column; align-items: center; gap: 6px; padding: 0; text-align: center; }
   .fs-track li:not(:last-child)::before { left: calc(50% + 19px); right: calc(-50% + 19px); top: 14px; bottom: auto; width: auto; height: 2px; }
-  .fs-track em { display: block; font-style: normal; font-size: 13px; font-weight: 700; color: #64748b; }
+  .fs-track em { display: block; font-style: normal; font-size: 13px; font-weight: 700; color: #5d6d64; }
   .fs-track .now em, .fs-track .done em { color: #14532d; }
-  .fs-track-now { display: block; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #eef2f0; font-size: 14px; line-height: 1.45; text-align: center; color: #475569; }
+  .fs-track-now { display: block; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #eef2f0; font-size: 14px; line-height: 1.45; text-align: center; color: #4b5a52; }
 }
 .fs-solo { max-width: 520px; margin: 48px auto; padding: 0 16px; }
-.fs h1 { margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; font-family: inherit; }
+.fs h1 { margin: 0; font-size: 24px; font-weight: 800; color: #0b1712; font-family: inherit; }
 .fs-wait { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; font-size: 14.5px; line-height: 1.55; color: #78350f; }
-.fs-sub { margin: 4px 0 16px; font-size: 14px; color: #64748b; }
+.fs-sub { margin: 4px 0 16px; font-size: 14px; color: #5d6d64; }
 .fs-card { background: #fff; border: 1px solid #e4ece7; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
 .ch-card { background: #fff; border: 1px solid #e4ece7; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
-.ch-card h3 { font-size: 16px; font-weight: 800; margin: 0 0 6px; color: #0f172a; font-family: inherit; }
-.ch-req b { display: block; font-size: 14px; color: #14532d; } .ch-req span { font-size: 14px; color: #475569; }
-.fs-card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #0f172a; font-family: inherit; }
-.fs-note { margin: 0 0 12px; font-size: 14px; color: #64748b; }
+.ch-card h3 { font-size: 16px; font-weight: 800; margin: 0 0 6px; color: #0b1712; font-family: inherit; }
+.ch-req b { display: block; font-size: 14px; color: #14532d; } .ch-req span { font-size: 14px; color: #4b5a52; }
+.fs-card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #0b1712; font-family: inherit; }
+.fs-note { margin: 0 0 12px; font-size: 14px; color: #5d6d64; }
 .fs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-.fs-card label { display: block; margin: 10px 0 6px; font-size: 14px; font-weight: 700; color: #334155; }
+.fs-card label { display: block; margin: 10px 0 6px; font-size: 14px; font-weight: 700; color: #2e3d35; }
 .fs-card input:not([type=checkbox]), .fs-card textarea { width: 100%; box-sizing: border-box; min-height: 44px; border: 1.5px solid #dbe5df; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 15px; outline: none; resize: vertical; background: #fff; }
 .fs-card input:focus, .fs-card textarea:focus { border-color: #15803d; }
-.fs-card input[readonly] { background: #f1f5f9; color: #475569; }
-.fs-card small { display: block; margin-top: 4px; font-size: 13px; color: #64748b; }
+.fs-card input[readonly] { background: #f3f1ea; color: #4b5a52; }
+.fs-card small { display: block; margin-top: 4px; font-size: 13px; color: #5d6d64; }
 .fs-terms { margin: 16px 0 12px; padding: 14px 16px; border-radius: 12px; background: #f6faf7; border: 1px solid #e0ece4; }
 .fs-terms h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: #14532d; font-family: inherit; }
-.fs-terms ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; color: #475569; line-height: 1.6; }
+.fs-terms ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; color: #4b5a52; line-height: 1.6; }
 .fs-terms a { font-size: 14px; font-weight: 800; color: #14532d; text-decoration: underline; }
 .fs-card label.fs-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; line-height: 1.5; cursor: pointer; }
 .fs-check input { position: static !important; opacity: 1 !important; display: block !important; appearance: auto !important; width: 18px !important; height: 18px !important; margin: 2px 0 0 !important; flex: none; accent-color: #14532d; }
@@ -269,8 +269,8 @@ const CSS = `
 .fs-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .fs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid #14532d; border-radius: 10px; background: #14532d; color: #fff !important; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; text-decoration: none !important; }
 .fs-btn.ghost { background: #fff; color: #14532d !important; border-color: #cfe3d6; }
-.fs-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b !important; cursor: not-allowed; }
+.fs-btn:disabled { background: #d6d3c9; border-color: #d6d3c9; color: #5d6d64 !important; cursor: not-allowed; }
 .fs-err { color: #b91c1c; font-size: 14px; font-weight: 700; }
-.fs dl { margin: 8px 0 14px; } .fs dt { font-size: 12.5px; font-weight: 700; color: #64748b; margin-top: 8px; } .fs dd { margin: 1px 0 0; font-size: 14.5px; color: #0f172a; overflow-wrap: anywhere; white-space: pre-wrap; }
+.fs dl { margin: 8px 0 14px; } .fs dt { font-size: 12.5px; font-weight: 700; color: #5d6d64; margin-top: 8px; } .fs dd { margin: 1px 0 0; font-size: 14.5px; color: #0b1712; overflow-wrap: anywhere; white-space: pre-wrap; }
 @media (max-width: 480px) { .fs-grid { grid-template-columns: 1fr; } }
 `;

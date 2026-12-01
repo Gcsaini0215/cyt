@@ -188,19 +188,19 @@ export default function WorksheetPage() {
 const CSS = `
 .ws { max-width: 860px; margin: 0 auto; }
 .ws-back { display: inline-block; margin-bottom: 10px; font-size: 13.5px; font-weight: 800; color: #15803d !important; text-decoration: none !important; }
-.ws-box { background: #fff; border: 1px solid #e3e9e5; border-radius: 16px; padding: 30px; text-align: center; color: #64748b; }
+.ws-box { background: #fff; border: 1px solid #e3e9e5; border-radius: 16px; padding: 30px; text-align: center; color: #5d6d64; }
 .ws-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .ws-h h1 { margin: 0; font-size: 24px; font-weight: 800; color: #0f1f17; }
-.ws-h p { margin: 4px 0 0; font-size: 14px; color: #475569; }
-.ws-saved { font-style: normal; margin-left: 8px; font-size: 12px; font-weight: 700; color: #94a3b8; }
+.ws-h p { margin: 4px 0 0; font-size: 14px; color: #4b5a52; }
+.ws-saved { font-style: normal; margin-left: 8px; font-size: 12px; font-weight: 700; color: #8a978f; }
 .ws-h-acts { display: flex; align-items: center; gap: 8px; flex: none; }
-.ws-reset { height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #e3e9e5; background: #fff; color: #475569; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.ws-reset { height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #e3e9e5; background: #fff; color: #4b5a52; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 .ws-reset:hover { border-color: #fca5a5; color: #b91c1c; }
 .ws-scrim { position: fixed; inset: 0; z-index: 3000; background: rgba(11,23,18,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .ws-dlg { width: 100%; max-width: 400px; background: #fff; border-radius: 20px; padding: 22px; text-align: center; box-shadow: 0 30px 70px -30px rgba(0,0,0,.5); }
 .ws-dlg-ic { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: #fff1f2; color: #b91c1c; font-size: 26px; font-weight: 900; }
 .ws-dlg h3 { margin: 12px 0 6px; font-size: 19px; font-weight: 800; color: #0f1f17; }
-.ws-dlg p { margin: 0; font-size: 14.5px; color: #475569; line-height: 1.5; }
+.ws-dlg p { margin: 0; font-size: 14.5px; color: #4b5a52; line-height: 1.5; }
 .ws-dlg-b { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
 .ws-dlg-no { height: 46px; border-radius: 12px; border: 0; background: #14532d; color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .ws-dlg-yes { height: 44px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fff; color: #b91c1c; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
@@ -221,9 +221,9 @@ const CSS = `
 .ws-nextbtn { align-self: flex-start; min-height: 46px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #14532d; background: #fff; color: #14532d; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .ws-nextbtn:hover:not(:disabled) { background: #f0f8f3; }
 .ws-nextbtn:disabled { opacity: .6; cursor: default; }
-.ws-next small { font-size: 12.5px; color: #64748b; }
+.ws-next small { font-size: 12.5px; color: #5d6d64; }
 @media (max-width: 560px) { .ws-nextbtn { align-self: stretch; } }
-.ws-priv { margin: 0; font-size: 12.5px; color: #64748b; }
+.ws-priv { margin: 0; font-size: 12.5px; color: #5d6d64; }
 .ws-lockbtn { display: inline-flex; align-items: center; text-decoration: none !important; color: #fff !important; background: #14532d !important; }
 .ws-talk { font-size: 14px; font-weight: 800; color: #15803d !important; text-decoration: none !important; }
 @media (max-width: 560px) { .ws-h { flex-wrap: wrap; } .ws-reset { height: 36px; padding: 0 10px; font-size: 12.5px; } .ws-h h1 { font-size: 20px; } .ws-book { height: 36px; padding: 0 12px; font-size: 13px; } }

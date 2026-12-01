@@ -123,25 +123,25 @@ export default function MySessions() {
 
 const MS_CSS = `
 .ms-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.ms-head h1 { font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; margin: 0; letter-spacing: -.3px; font-family: inherit; color: #0f172a; }
-.ms-head p { margin: 4px 0 0; font-size: 13.5px; color: #64748b; }
+.ms-head h1 { font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; margin: 0; letter-spacing: -.3px; font-family: inherit; color: #0b1712; }
+.ms-head p { margin: 4px 0 0; font-size: 13.5px; color: #5d6d64; }
 .ms-tabs { position: sticky; top: var(--cls-h, 60px); z-index: 20; display: flex; gap: 6px; padding: 8px 0; margin-bottom: 8px; background: #f1f6f2; overflow-x: auto; scrollbar-width: none; }
 .ms-tabs::-webkit-scrollbar { display: none; }
-.ms-tabs button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid #e4ece7; background: #fff; color: #64748b; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.ms-tabs button i { font-style: normal; font-size: 11px; font-weight: 800; background: #eef2f0; color: #64748b; border-radius: 999px; padding: 0 7px; line-height: 18px; }
+.ms-tabs button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid #e4ece7; background: #fff; color: #5d6d64; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.ms-tabs button i { font-style: normal; font-size: 11px; font-weight: 800; background: #eef2f0; color: #5d6d64; border-radius: 999px; padding: 0 7px; line-height: 18px; }
 .ms-tabs button.on { background: #0f3d24; border-color: #0f3d24; color: #fff; }
 .ms-tabs button.on i { background: rgba(255,255,255,.2); color: #fff; }
 .ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; }
 .ms-skel { height: 260px; border-radius: 16px; background: linear-gradient(90deg,#eef2f0 0%,#f7f9f8 40%,#eef2f0 80%); background-size: 600px 100%; animation: mssk 1.3s infinite linear; }
 @keyframes mssk { from { background-position: -300px 0; } to { background-position: 300px 0; } }
-.ms-empty { background: #fff; border: 1px dashed #cfe3d6; border-radius: 16px; padding: 32px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #64748b; }
-.ms-empty b { color: #0f172a; font-size: 16px; } .ms-empty p { margin: 0 0 8px; font-size: 13.5px; }
+.ms-empty { background: #fff; border: 1px dashed #cfe3d6; border-radius: 16px; padding: 32px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #5d6d64; }
+.ms-empty b { color: #0b1712; font-size: 16px; } .ms-empty p { margin: 0 0 8px; font-size: 13.5px; }
 .ms-pend { margin-bottom: 16px; }
 .ms-pend h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #b45309; font-family: inherit; }
 .ms-overlay { position: fixed; inset: 0; z-index: 1400; background: rgba(15,23,42,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .ms-modal { position: relative; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
 .ms-modal .dc-review { border: 0; border-radius: 18px; padding: 20px 18px 18px; }
-.ms-x { position: absolute; top: 10px; right: 10px; z-index: 1; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #f1f5f4; color: #334155; display: grid; place-items: center; cursor: pointer; }
+.ms-x { position: absolute; top: 10px; right: 10px; z-index: 1; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #f1f5f4; color: #2e3d35; display: grid; place-items: center; cursor: pointer; }
 .ms-modal .dc-review-h { padding-right: 36px; }
 @media (max-width: 767px) { .ms-head .csc-btn { width: 100%; } .ms-tabs { margin: 0 -16px 8px; padding: 8px 16px; } }
 `;

@@ -52,12 +52,12 @@ export default function MoodMonth() {
 const MM_CSS = `
 .mm { background: #fff; border: 1px solid #e4ece7; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
 .mm-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.mm-h h2 { margin: 0; font-size: 17px; font-weight: 800; color: #0f172a; font-family: inherit; }
-.mm-h span { font-size: 12.5px; color: #64748b; }
+.mm-h h2 { margin: 0; font-size: 17px; font-weight: 800; color: #0b1712; font-family: inherit; }
+.mm-h span { font-size: 12.5px; color: #5d6d64; }
 .mm-bars { display: flex; align-items: flex-end; gap: 3px; height: 72px; }
 .mm-bars span { flex: 1; height: 100%; display: flex; align-items: flex-end; background: #f6f8f7; border-radius: 4px; }
 .mm-bars i { display: block; width: 100%; border-radius: 4px; }
 .mm-bars i.m1 { background: #f87171; } .mm-bars i.m2 { background: #fb923c; } .mm-bars i.m3 { background: #facc15; } .mm-bars i.m4 { background: #4ade80; } .mm-bars i.m5 { background: #16a34a; }
-.mm-axis { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-top: 4px; }
+.mm-axis { display: flex; justify-content: space-between; font-size: 11px; color: #8a978f; margin-top: 4px; }
 .mm-note { margin: 8px 0 0; font-size: 12.5px; color: #7c2d12; }
 `;

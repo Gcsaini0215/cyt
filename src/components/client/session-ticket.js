@@ -279,7 +279,7 @@ const TK_CSS = `
 const TK_UI_CSS = `
 .tk-overlay { position: fixed; inset: 0; z-index: 1500; background: rgba(15,23,42,.55); display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; }
 .tk-modal { position: relative; margin: auto; width: 100%; max-width: 680px; background: #eceef0; border-radius: 22px; padding: 48px 18px 18px; }
-.tk-x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #fff; color: #334155; display: grid; place-items: center; cursor: pointer; z-index: 2; }
+.tk-x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 10px; border: 0; background: #fff; color: #2e3d35; display: grid; place-items: center; cursor: pointer; z-index: 2; }
 .tk-acts { display: flex; gap: 8px; margin-top: 16px; }
 .tk-btn { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 8px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; color: #111827; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .tk-btn svg { font-size: 19px; flex-shrink: 0; }

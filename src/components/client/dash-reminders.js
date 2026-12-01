@@ -115,18 +115,18 @@ const DR_CSS = `
 @keyframes drFade { from { opacity: 0; } }
 .dr { position: relative; width: min(420px, 100%); background: #fff; border-radius: 26px; padding: 26px 22px 20px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); animation: drUp .28s cubic-bezier(.2,.9,.3,1.2); }
 @keyframes drUp { from { opacity: 0; transform: translateY(16px) scale(.97); } }
-.dr-x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f1f5f3; color: #475569; font-size: 20px; line-height: 1; cursor: pointer; }
+.dr-x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f1f5f3; color: #4b5a52; font-size: 20px; line-height: 1; cursor: pointer; }
 .dr-ic { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; font-size: 32px; margin-bottom: 10px; }
-.dr-ic.ws { background: linear-gradient(160deg, #ffe9c7, #ffd08a); } .dr-ic.cy { background: linear-gradient(160deg, #ffe3ef, #ffc2da); }
+.dr-ic.ws { background: linear-gradient(160deg, #ffcc4d, #ff9500); } .dr-ic.cy { background: linear-gradient(160deg, #ff8a9a, #ff2d55); }
 .dr h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #1c1c1e; }
-.dr p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #334155; }
+.dr p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #2e3d35; }
 .dr p i { color: #6b7280; }
 .dr .dr-soft { color: #6b7280; font-size: 14px; }
 .dr-acts { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .dr-btn { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px; background: #14532d; color: #fff !important; font-weight: 800; font-size: 15.5px; text-decoration: none !important; }
-.dr-btn.pink { background: linear-gradient(160deg, #f0668a, #c22d58); }
+.dr-btn.pink { background: linear-gradient(160deg, #ff8a9a, #ff2d55); }
 .dr a[href="/client/cycle"]::before { content: none !important; display: none !important; } /* the menu adds a FREE badge to cycle links */
-.dr-later { height: 40px; border: 0; background: none; color: #64748b; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.dr-later { height: 40px; border: 0; background: none; color: #5d6d64; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 .dr-list { list-style: none; margin: 6px 0 0; padding: 0; text-align: left; }
 .dr-list a { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-top: 1px solid #eef2f0; text-decoration: none !important; color: #1c1c1e !important; }
 .dr-list li:first-child a { border-top: 0; }

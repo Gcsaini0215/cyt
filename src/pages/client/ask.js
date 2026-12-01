@@ -168,16 +168,16 @@ const CSS = `
 .aq-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .aq-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px -26px rgba(15,23,42,.4); }
 .aq-card h2, .aq-mine h2 { font-size: 17px; font-weight: 800; margin: 0 0 12px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-.aq-l { display: block; font-size: 13px; font-weight: 700; color: #334155; margin: 12px 0 6px; }
+.aq-l { display: block; font-size: 13px; font-weight: 700; color: #2e3d35; margin: 12px 0 6px; }
 .aq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.aq-chips button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; font-family: inherit; }
+.aq-chips button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: #2e3d35; cursor: pointer; font-family: inherit; }
 .aq-chips button.on { border-color: var(--g2); background: #ecfdf3; color: var(--g); box-shadow: inset 0 0 0 1px var(--g2); }
 .aq textarea, .aq select { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; font-size: 15px; line-height: 1.55; font-family: inherit; color: var(--ink); background: #fff; height: auto; }
 .aq select { height: 44px; padding: 0 10px; margin-top: 6px; font-size: 14px; }
 .aq textarea:focus, .aq select:focus { outline: none; border-color: var(--g2); box-shadow: 0 0 0 3px rgba(30,122,76,.12); }
-.aq-count { text-align: right; font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.aq-count { text-align: right; font-size: 12px; color: #8a978f; margin-top: 4px; }
 .aq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.aq-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: #f6faf7; border: 1px solid var(--line); font-size: 13px; line-height: 1.55; color: #334155; cursor: pointer; }
+.aq-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: #f6faf7; border: 1px solid var(--line); font-size: 13px; line-height: 1.55; color: #2e3d35; cursor: pointer; }
 .aq .aq-consent input[type="checkbox"] { opacity: 1; position: static; appearance: auto; -webkit-appearance: checkbox; width: 18px; height: 18px; min-width: 18px; margin: 2px 0 0; accent-color: var(--g2); }
 .aq-safe { font-size: 12.5px; color: var(--mut); margin: 12px 0 0; }
 .aq-safe a { color: #b42318 !important; font-weight: 700; }
@@ -191,10 +191,10 @@ const CSS = `
 .aq-done { padding: 6px 2px; }
 .aq-done b { display: block; font-size: 17px; margin-bottom: 6px; color: var(--g); }
 .aq-done.urgent b { color: #b42318; }
-.aq-done p { color: #334155; font-size: 14.5px; line-height: 1.6; margin: 0 0 12px; }
+.aq-done p { color: #2e3d35; font-size: 14.5px; line-height: 1.6; margin: 0 0 12px; }
 .aq-done ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; line-height: 1.8; }
 .aq-done ul a { font-weight: 800; color: #b42318 !important; }
-.aq-how ol { margin: 0; padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.6; display: grid; gap: 8px; }
+.aq-how ol { margin: 0; padding-left: 18px; color: #2e3d35; font-size: 14px; line-height: 1.6; display: grid; gap: 8px; }
 .aq-mine { margin-top: 26px; }
 .aq-pill { font-size: 12px; font-weight: 800; color: #8a5a06; background: #fdf3dc; padding: 3px 9px; border-radius: 999px; }
 .aq-empty { color: var(--mut); }
@@ -206,7 +206,7 @@ const CSS = `
 .aq-status { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
 .aq-status.ok { color: #14532d; background: #dcfce7; }
 .aq-status.wait { color: #8a5a06; background: #fdf3dc; }
-.aq-date { margin-left: auto; font-size: 12px; color: #94a3b8; }
+.aq-date { margin-left: auto; font-size: 12px; color: #8a978f; }
 .aq-q-body { margin: 0; font-size: 15px; line-height: 1.6; color: #1f2937; white-space: pre-line; }
 .aq-ans { margin-top: 12px; padding: 14px; border-radius: 14px; background: #f3f8f4; border-left: 3px solid var(--g2); }
 .aq-ans-who { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }

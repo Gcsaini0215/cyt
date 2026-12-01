@@ -73,29 +73,29 @@ export const CHECK_NAV = [
 /* desktop rail: each page its own colourful app tile (2026-11-18), like the therapist portal */
 const TG = (a, b, sh) => ({ "--tile": `linear-gradient(160deg, ${a}, ${b})`, "--tile-sh": sh });
 const CLS_TILES = {
-  "/my-dashboard": TG("#5ab0ff", "#1d63d8", "rgba(29,99,216,.55)"),
-  "/client/free-session": TG("#ff8aa6", "#e0335e", "rgba(224,51,94,.5)"),
-  "/client/cycle": TG("#ff9ec7", "#d63f86", "rgba(214,63,134,.5)"),
-  "/client/worksheets": TG("#ff9b6b", "#e5532a", "rgba(229,83,42,.5)"),
-  "/client/my-bookings": TG("#ffc65a", "#f07b12", "rgba(240,123,18,.5)"),
-  "/client/wallet": TG("#5fd39a", "#14804a", "rgba(20,128,74,.5)"),
-  "/client/find": TG("#4fd6d6", "#0e8a9a", "rgba(14,138,154,.5)"),
-  "/client/favrioute-therapits": TG("#ff7a8a", "#d92d4b", "rgba(217,45,75,.5)"),
-  "/client/ask": TG("#5ad1ff", "#0b84c6", "rgba(11,132,198,.5)"),
-  "/client/messages": TG("#5ad08a", "#1f8a52", "rgba(31,138,82,.5)"),
-  "/my-settings": TG("#b98cff", "#6a3fd6", "rgba(106,63,214,.5)"),
-  "/client/check-ins": TG("#7f9cff", "#3b4fd1", "rgba(59,79,209,.5)"),
-  "/self-assessment": TG("#4fc3d6", "#0e7490", "rgba(14,116,144,.5)"),
-  "/therapy-for/relationships": TG("#ff8ac2", "#d6338a", "rgba(214,51,138,.5)"),
-  "/therapy-for/parenting": TG("#ffd66b", "#e09a12", "rgba(224,154,18,.5)"),
-  "/noida-appointment": TG("#4fd38b", "#12804a", "rgba(18,128,74,.5)"),
-  "/blogs": TG("#ffb36b", "#d9661c", "rgba(217,102,28,.5)"),
-  checks: TG("#c58cff", "#8a3fd6", "rgba(138,63,214,.5)"),
-  links: TG("#8e9aa6", "#4b5662", "rgba(75,86,98,.5)"),
-  talk: TG("#4fd38b", "#16924f", "rgba(22,146,79,.5)"),
-  out: TG("#ff7a7a", "#dc2626", "rgba(220,38,38,.5)"),
+  "/my-dashboard": TG("#5fc9b5", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/client/free-session": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/client/cycle": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/client/worksheets": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/client/my-bookings": TG("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  "/client/wallet": TG("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
+  "/client/find": TG("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
+  "/client/favrioute-therapits": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/client/ask": TG("#5fc9b5", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/client/messages": TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/my-settings": TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  "/client/check-ins": TG("#5fc9b5", "#0a6cff", "rgba(10,108,255,.5)"),
+  "/self-assessment": TG("#5ee0e6", "#0a9fb5", "rgba(10,159,181,.5)"),
+  "/therapy-for/relationships": TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
+  "/therapy-for/parenting": TG("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  "/noida-appointment": TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  "/blogs": TG("#ffcc4d", "#ff9500", "rgba(255,149,0,.5)"),
+  checks: TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  links: TG("#b98cff", "#7d4ed8", "rgba(125,78,216,.5)"),
+  talk: TG("#6be585", "#22b14c", "rgba(34,177,76,.5)"),
+  out: TG("#ff8a9a", "#ff2d55", "rgba(255,45,85,.5)"),
 };
-const tileOf = (k) => CLS_TILES[k] || TG("#4fd38b", "#12804a", "rgba(18,128,74,.5)");
+const tileOf = (k) => CLS_TILES[k] || TG("#6be585", "#22b14c", "rgba(34,177,76,.5)");
 
 const CYCLE_ITEM = { to: "/client/cycle", label: "Cycle & Mood", Icon: SpaRoundedIcon };
 // worksheets from my therapist (pages/client/worksheets)
@@ -414,9 +414,9 @@ export default function ClientShell({ title, children }) {
 
 const CLS_CSS = `
 :root { --cls-h: 60px; }
-.cls { --g: #14532d; --g-dk: #0f3d24; --g-bg: #e7f6ec; --line: #e4ece7; --ink: #0f172a; --mut: #64748b; --faint: #94a3b8;
+.cls { --g: #14532d; --g-dk: #0f3d24; --g-bg: #e7f6ec; --line: #e4ece7; --ink: #0b1712; --mut: #5d6d64; --faint: #8a978f;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); min-height: 100vh;
-  background: #f1f3f5; } /* plain grey page, white cards */
+  background: #f6f3ec; } /* cream page, white cards — same as the therapist portal (2026-12-02) */
 .cls *, .cls *::before, .cls *::after { box-sizing: border-box; }
 .cls svg { font-size: 20px; }
 .cls-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1200; height: var(--cls-h); display: flex; align-items: center; gap: 12px; padding: 0 16px;
@@ -440,7 +440,7 @@ const CLS_CSS = `
   box-shadow: 0 18px 44px rgba(15,23,42,.18); z-index: 1300; }
 .cls-dd-head { padding: 10px; border-bottom: 1px solid #eef2f0; margin-bottom: 6px; }
 .cls-dd-head b { display: block; font-size: 14px; } .cls-dd-head span { font-size: 12px; color: var(--mut); word-break: break-all; }
-.cls-dd a, .cls-dd button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; background: none; border-radius: 9px; color: #334155 !important;
+.cls-dd a, .cls-dd button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; background: none; border-radius: 9px; color: #2e3d35 !important;
   font-size: 14px; font-weight: 600; text-decoration: none !important; cursor: pointer; font-family: inherit; text-align: left; }
 .cls-dd a:hover, .cls-dd button:hover { background: #f0fdf4; color: var(--g) !important; }
 .cls-dd .out { color: #dc2626 !important; }
@@ -448,16 +448,16 @@ const CLS_CSS = `
   display: flex; flex-direction: column; gap: 3px; z-index: 1100; overflow-y: auto; }
 body:has(.cls) { padding-bottom: 0 !important; } /* the shell keeps its own room for the phone bar */
 .cls-rail > *, .cls-rail .cls-item { flex-shrink: 0; } /* the menu scrolls when the drop-down opens — items never squeeze */
-.cls-item { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #475569 !important; font-size: 14.5px; font-weight: 700;
+.cls-item { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #4b5a52 !important; font-size: 14.5px; font-weight: 700;
   text-decoration: none !important; border: 0; background: none; cursor: pointer; font-family: inherit; width: 100%; text-align: left; }
-.cls-item svg { color: #64748b; }
+.cls-item svg { color: #5d6d64; }
 .cls-item:hover { background: #e7f6ec; color: var(--g) !important; } .cls-item:hover svg { color: var(--g); }
 .cls-item.on { position: relative; background: none; color: var(--g) !important; font-weight: 800; }
 .cls-item.on svg { color: var(--g); }
 .cls-item.on > span { padding-bottom: 3px; border-bottom: 2.5px solid #e3a83a; }
 .cls-item.out { color: #dc2626 !important; } .cls-item.out svg { color: #dc2626; }
 .cls-dd-group { display: flex; flex-direction: column; gap: 2px; }
-.cls-chev { margin-left: auto; font-size: 19px !important; color: #94a3b8 !important; transition: transform .18s ease; }
+.cls-chev { margin-left: auto; font-size: 19px !important; color: #8a978f !important; transition: transform .18s ease; }
 .cls-dd-group.open .cls-chev { transform: rotate(180deg); }
 .cls-dd-kids { display: flex; flex-direction: column; gap: 2px; margin-left: 14px; padding-left: 6px; border-left: 2px solid #e4ece7; }
 .cls-item.kid { height: 38px; font-size: 13.5px; font-weight: 600; padding: 0 10px; gap: 10px; white-space: nowrap; }
@@ -466,7 +466,7 @@ body:has(.cls) { padding-bottom: 0 !important; } /* the shell keeps its own room
 .cls-rail-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef2f0; display: flex; flex-direction: column; gap: 2px; }
 .cls-item.sub { height: 40px; font-size: 13.5px; font-weight: 600; }
 .cls-item.sub svg { font-size: 19px; }
-.cls-item .cls-ext { margin-left: auto; font-size: 15px !important; color: #cbd5e1 !important; }
+.cls-item .cls-ext { margin-left: auto; font-size: 15px !important; color: #d6d3c9 !important; }
 .cls-item.sub:hover .cls-ext { color: var(--g) !important; }
 .cls-rail-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid #eef2f0; display: flex; flex-direction: column; gap: 3px; }
 .cls-main { padding: calc(var(--cls-h) + 24px) 32px 40px 264px; max-width: 1480px; }
@@ -511,7 +511,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   body:has(.cls-sheet) #cyt-cookie-consent-bar { display: none !important; }
   .cls-mob-line { position: absolute; top: 0; left: 4px; width: calc((100% - 8px) / var(--n)); height: 3px; transform: translateX(calc(100% * var(--i))); transition: transform .24s cubic-bezier(.22,.8,.3,1); pointer-events: none; }
   .cls-mob-line::after { content: ""; display: block; width: 34px; height: 100%; margin: 0 auto; border-radius: 0 0 4px 4px; background: #e3a83a; }
-  .cls-mob-item { flex: 1; min-width: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 0 6px; color: #64748b !important; font-size: 11.5px; font-weight: 600; text-decoration: none !important; -webkit-tap-highlight-color: transparent; transition: color .18s ease; }
+  .cls-mob-item { flex: 1; min-width: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 0 6px; color: #5d6d64 !important; font-size: 11.5px; font-weight: 600; text-decoration: none !important; -webkit-tap-highlight-color: transparent; transition: color .18s ease; }
   .cls-mob-item:active .cls-mob-ic { transform: scale(.88); }
   .cls-mob-ic { display: grid; place-items: center; width: 48px; height: 28px; border-radius: 999px; transition: transform .18s ease, background .18s ease; }
   .cls-mob-ic svg { font-size: 24px; color: inherit; }
@@ -526,7 +526,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-sheet-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px 12px; border-bottom: 1px solid #eef2f0; }
   .cls-sheet-head > div { flex: 1; min-width: 0; }
   .cls-sheet-head b { display: block; font-size: 15px; } .cls-sheet-head > div > span { display: block; font-size: 12px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cls-sheet-head button { width: 36px; height: 36px; border-radius: 10px; border: 0; background: #f1f5f4; color: #334155; display: grid; place-items: center; cursor: pointer; }
+  .cls-sheet-head button { width: 36px; height: 36px; border-radius: 10px; border: 0; background: #f1f5f4; color: #2e3d35; display: grid; place-items: center; cursor: pointer; }
   .cls-sheet-head > div > .cls-room { color: #b7791f; font-weight: 800; font-size: 12.5px; }
   .cls-av.big { width: 46px; height: 46px; border-radius: 14px; background: var(--g-bg); font-size: 16px; }
   /* eight to a page, four across: the rest are one swipe away */
@@ -536,7 +536,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-dots { display: flex; justify-content: center; gap: 6px; padding: 2px 0 calc(10px + env(safe-area-inset-bottom, 0px)); }
   .cls-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 7px; background: #d6dfda; cursor: pointer; transition: width .2s ease, background .2s ease; }
   .cls-dots button.on { width: 20px; background: #e3a83a; }
-  .cls-tiles > * { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px; border: 0; background: none; color: #334155 !important; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none !important; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cls-tiles > * { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px; border: 0; background: none; color: #2e3d35 !important; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none !important; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .cls-tile-ic { flex: none; width: 50px; height: 50px; border-radius: 16px; background: #f1f6f3; display: grid; place-items: center; }
   .cls-tile-ic svg { font-size: 24px; color: var(--g); }
   .cls-tile-tx { position: relative; padding-bottom: 4px; }
@@ -578,36 +578,36 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   /* bottom bar: app icons */
   .cls-mob-line { display: none; }
   .cls-mob { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); overflow: visible; }
-  .cls-mob-item { position: relative; gap: 4px; font-size: 11px; font-weight: 700; color: #475569 !important; min-height: 66px; }
-  .cls-mob-ic { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #3fa66b, #14532d));
+  .cls-mob-item { position: relative; gap: 4px; font-size: 11px; font-weight: 700; color: #4b5a52 !important; min-height: 66px; }
+  .cls-mob-ic { width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
     box-shadow: 0 6px 12px -6px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .cls-mob-ic svg { font-size: 22px; color: #fff; }
   .cls-mob-item.on { color: #0b1712 !important; font-weight: 800; }
-  .cls-mob-item.on .cls-mob-ic { background: var(--tile, linear-gradient(160deg, #3fa66b, #14532d)); transform: translateY(-2px); }
+  .cls-mob-item.on .cls-mob-ic { background: var(--tile, linear-gradient(160deg, #6be585, #22b14c)); transform: translateY(-2px); }
   .cls-mob-item.on::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
-  .cls-mob-item[data-k="home"]      { --tile: linear-gradient(160deg, #4fd38b, #12804a); --tile-sh: rgba(18,128,74,.6); }
-  .cls-mob-item[data-k="sessions"]  { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.65); }
-  .cls-mob-item[data-k="explore"]   { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.6); }
-  .cls-mob-item[data-k="shortlist"] { --tile: linear-gradient(160deg, #ff8aa6, #e0335e); --tile-sh: rgba(224,51,94,.6); }
-  .cls-mob-item[data-k="more"]      { --tile: linear-gradient(160deg, #8e9aa6, #4b5662); --tile-sh: rgba(75,86,98,.6); }
+  .cls-mob-item[data-k="home"]      { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .cls-mob-item[data-k="sessions"]  { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .cls-mob-item[data-k="explore"]   { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
+  .cls-mob-item[data-k="shortlist"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .cls-mob-item[data-k="more"]      { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
 
   /* More sheet: colourful app icons */
-  .cls-tile-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #4fd38b, #12804a));
+  .cls-tile-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #6be585, #22b14c));
     box-shadow: 0 10px 18px -10px var(--tile-sh, rgba(11,63,38,.6)), inset 0 1px 0 rgba(255,255,255,.35); }
   .cls-tile-ic svg { color: #fff !important; font-size: 26px; }
   .cls-tiles > .on .cls-tile-ic { background: var(--tile); box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(20,83,45,.45); }
   .cls-tiles > :active .cls-tile-ic { transform: scale(.9); }
   .cls-tiles > * { color: #1f2a24 !important; }
   .cls-tile-tx { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-  .cls-tiles > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.6); }
-  .cls-tiles > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.55); }
-  .cls-tiles > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #6a3fd6); --tile-sh: rgba(106,63,214,.55); }
-  .cls-tiles > :nth-child(8n+4) { --tile: linear-gradient(160deg, #4fd38b, #12804a); --tile-sh: rgba(18,128,74,.55); }
-  .cls-tiles > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8aa6, #e0335e); --tile-sh: rgba(224,51,94,.55); }
-  .cls-tiles > :nth-child(8n+6) { --tile: linear-gradient(160deg, #4fd6d6, #0e8a9a); --tile-sh: rgba(14,138,154,.55); }
-  .cls-tiles > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff9b6b, #e5532a); --tile-sh: rgba(229,83,42,.55); }
-  .cls-tiles > :nth-child(8n+8) { --tile: linear-gradient(160deg, #7f9cff, #3b4fd1); --tile-sh: rgba(59,79,209,.55); }
-  .cls-tiles > .out .cls-tile-ic { background: linear-gradient(160deg, #ff7a7a, #dc2626); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
+  .cls-tiles > :nth-child(8n+1) { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .cls-tiles > :nth-child(8n+2) { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
+  .cls-tiles > :nth-child(8n+3) { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
+  .cls-tiles > :nth-child(8n+4) { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
+  .cls-tiles > :nth-child(8n+5) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .cls-tiles > :nth-child(8n+6) { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
+  .cls-tiles > :nth-child(8n+7) { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .cls-tiles > :nth-child(8n+8) { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .cls-tiles > .out .cls-tile-ic { background: linear-gradient(160deg, #ff8a9a, #ff2d55); box-shadow: 0 10px 18px -10px rgba(220,38,38,.6); }
   .cls-tiles > .out { color: #dc2626 !important; }
 
   /* My Space numbers: 2 x 2 white cards, coloured icon + title, tinted outline */
@@ -619,7 +619,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .dw-stat b { font-size: 22px !important; color: #1c1c1e; }
   .dw-stat > div > span { font-size: 12px !important; font-weight: 700; color: var(--kc, #16a34a) !important; }
   .dw-stat:has(.dw-stat-ic.g) { --kc: #16a34a; --kc-b: #c6ead3; }
-  .dw-stat:has(.dw-stat-ic.b) { --kc: #0a84ff; --kc-b: #c4dcfb; }
+  .dw-stat:has(.dw-stat-ic.b) { --kc: #12857a; --kc-b: #e6f6f2; }
   .dw-stat:has(.dw-stat-ic.r) { --kc: #e5397a; --kc-b: #f6c9da; }
   .dw-stat:has(.dw-stat-ic.y) { --kc: #e08a00; --kc-b: #f3dcae; }
 
@@ -682,13 +682,13 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   /* the Dock fills the width: 3 extra favourites in portrait, 7 in landscape */
   .dock-x { display: flex !important; }
   .dock-x[data-i="3"], .dock-x[data-i="4"], .dock-x[data-i="5"], .dock-x[data-i="6"] { display: none !important; }
-  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #b98cff, #6a3fd6); --tile-sh: rgba(106,63,214,.55); }
-  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #4fd6d6, #0e8a9a); --tile-sh: rgba(14,138,154,.55); }
-  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #7f9cff, #3b4fd1); --tile-sh: rgba(59,79,209,.55); }
-  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #ff9b6b, #e5532a); --tile-sh: rgba(229,83,42,.55); }
-  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5ab0ff, #1d63d8); --tile-sh: rgba(29,99,216,.55); }
-  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffc65a, #f07b12); --tile-sh: rgba(240,123,18,.55); }
-  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #4fd38b, #12804a); --tile-sh: rgba(18,128,74,.55); }
+  .dock-x[data-i="0"] { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.5); }
+  .dock-x[data-i="1"] { --tile: linear-gradient(160deg, #5ee0e6, #0a9fb5); --tile-sh: rgba(10,159,181,.5); }
+  .dock-x[data-i="2"] { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .dock-x[data-i="3"] { --tile: linear-gradient(160deg, #ff8a9a, #ff2d55); --tile-sh: rgba(255,45,85,.5); }
+  .dock-x[data-i="4"] { --tile: linear-gradient(160deg, #5fc9b5, #0a6cff); --tile-sh: rgba(10,108,255,.5); }
+  .dock-x[data-i="5"] { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.5); }
+  .dock-x[data-i="6"] { --tile: linear-gradient(160deg, #6be585, #22b14c); --tile-sh: rgba(34,177,76,.5); }
   .cls-mob { gap: 10px; }
   .cls-mob-item { width: 80px; font-size: 11.5px; white-space: nowrap; }
   .cls-dock-l { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -700,7 +700,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
 /* Cycle & Mood launches FREE — a small tag on its icon everywhere (menu, More, Dock) */
 .cls a[href="/client/cycle"] { position: relative; }
 .cls a[href="/client/cycle"]::before { content: "FREE"; position: absolute; top: 2px; right: 2px; left: auto; bottom: auto; margin: 0; width: auto; height: auto; padding: 1px 5px; border-radius: 6px;
-  background: linear-gradient(160deg, #f0668a, #c22d58); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
+  background: linear-gradient(160deg, #ff8a9a, #ff2d55); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.45; z-index: 3; pointer-events: none; box-shadow: 0 3px 8px -3px rgba(194,45,88,.8); display: block; transform: none; opacity: 1; }
 
 /* iPhone: no rubber-band bounce at the top — it pulled the fixed top bar down and showed the page above it.
    A strip of the bar's colour above it covers any gap that is left (the app's own pull-to-refresh still works) */
@@ -742,7 +742,7 @@ html.cls-anim .cls-rail, html.cls-anim .cls-main { transition: width .2s ease, p
   .cls-me-btn { color: #1c1c1e; border-radius: 999px; padding: 0 10px 0 4px; }
   .cls-me-btn:hover { background: #f4f6f5; }
   .cls-me-btn svg { color: #8e8e93; }
-  .cls-av { border-radius: 50%; background: linear-gradient(160deg, #4fd38b, #12804a); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5fd08f; }
+  .cls-av { border-radius: 50%; background: linear-gradient(160deg, #6be585, #22b14c); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5fd08f; }
 
   /* rail: white, each page a colourful app tile */
   .cls-rail { border-right: 1px solid rgba(15,23,42,.07); gap: 4px; }

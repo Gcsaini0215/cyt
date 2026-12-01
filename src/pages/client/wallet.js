@@ -125,7 +125,7 @@ const CSS = `
 .wl-card p { margin: 0; font-size: 14px; color: rgba(255,255,255,.8); }
 .wl-card-glow { position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(236,199,125,.45), transparent 70%); pointer-events: none; }
 .wl .pvc { display: flex; flex-direction: column; align-items: center; }
-.wl-under { margin: 10px 0 0; font-size: 14px; color: #475569; text-align: center; }
+.wl-under { margin: 10px 0 0; font-size: 14px; color: #4b5a52; text-align: center; }
 .wl-h { margin: 6px 4px 10px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b7c73; }
 .wl-h.in { margin: 0 0 12px; }
 .wl-box { background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -18px rgba(15,23,42,.28); }
@@ -139,7 +139,7 @@ const CSS = `
 .wl-pack-h small { font-size: 12.5px; color: #6b7280; }
 .wl-av { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #e3f4e9; color: #14532d; font-weight: 800; }
 .wl-av img { width: 100%; height: 100%; object-fit: cover; }
-.wl-av.clinic { border-radius: 13px; background: linear-gradient(160deg, #ffc65a, #f07b12); color: #fff; }
+.wl-av.clinic { border-radius: 13px; background: linear-gradient(160deg, #ffcc4d, #ff9500); color: #fff; }
 .wl-pack-bal { flex: none; text-align: right; display: flex; flex-direction: column; }
 .wl-pack-bal b { font-size: 19px; color: #14532d; } .wl-pack-bal small { font-size: 12px; color: #6b7280; }
 .wl-seg { display: flex; gap: 5px; margin: 14px 0 10px; }
@@ -153,12 +153,12 @@ const CSS = `
 .wl-hist { list-style: none; margin: 0; padding: 0; }
 .wl-hist li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid #eef2f0; }
 .wl-hist li:first-child { border-top: 0; }
-.wl-hist-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #f1f5f3; color: #475569; }
+.wl-hist-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #f1f5f3; color: #4b5a52; }
 .wl-hist li.credit .wl-hist-ic { background: #e3f4e9; color: #15803d; } .wl-hist li.debit .wl-hist-ic { background: #fff1e0; color: #c2410c; }
 .wl-hist-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .wl-hist-t b { font-size: 14.5px; font-weight: 700; color: #1c1c1e; } .wl-hist-t small { font-size: 12.5px; color: #6b7280; }
 .wl-hist-a { flex: none; font-weight: 800; font-size: 15px; color: #1c1c1e; }
-.wl-hist li.credit .wl-hist-a { color: #15803d; } .wl-hist li.expired .wl-hist-a { color: #94a3b8; text-decoration: line-through; }
+.wl-hist li.credit .wl-hist-a { color: #15803d; } .wl-hist li.expired .wl-hist-a { color: #8a978f; text-decoration: line-through; }
 .wl-how ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
 .wl-how li { font-size: 14px; line-height: 1.55; color: #374151; }
 .wl-how a { color: #15803d; font-weight: 700; }
