@@ -162,21 +162,21 @@ export default function MyLink() {
             </div>
 
             <section className="pt-card ml-card ml-qr" style={{ marginBottom: 14 }}>
-              <h2><PrintRoundedIcon /> Desk card (table tent)</h2>
-              <p className="ml-sub">A stand-up card for your clinic desk or reception: your name on the front, the QR on the back.</p>
+              <h2><PrintRoundedIcon /> Desk stand</h2>
+              <p className="ml-sub">A fold-up stand for your clinic desk or reception — your name and booking QR on both sides, so clients on either side can scan.</p>
               <div className="ml-qr-body">
                 <a href={`/api/my-tent/${h}.png`} target="_blank" rel="noopener noreferrer" className="ml-poster" title="Open the desk card">
                   <img src={`/api/my-tent/${h}.png`} alt="Your desk card to print, cut and fold" width="248" height="351" loading="lazy" />
                 </a>
                 <div className="ml-qr-side" style={{ maxWidth: 420 }}>
                   <ol className="ml-steps">
-                    <li>Print on A4 — thick paper or card (200–300 gsm) stands best.</li>
+                    <li>Print on A4 — thick card (250–300 gsm) stands best. Print at 100%, no scaling.</li>
                     <li>Cut along the solid outline.</li>
-                    <li>Fold on both dashed lines.</li>
-                    <li>Glue the grey tab inside the bottom of the front.</li>
+                    <li>Fold on the three dashed lines.</li>
+                    <li>Tuck the base under and glue the tab to it — it stands on its own.</li>
                   </ol>
-                  <a className="ml-b line sm" href={`/api/my-tent/${h}.png?dl=1`} download><FileDownloadRoundedIcon /> Download desk card</a>
-                  <button type="button" className="ml-b gold sm" onClick={() => printA4(`/api/my-tent/${h}.png`, "Desk card")}><PrintRoundedIcon /> Print desk card</button>
+                  <a className="ml-b line sm" href={`/api/my-tent/${h}.png?dl=1`} download><FileDownloadRoundedIcon /> Download desk stand</a>
+                  <button type="button" className="ml-b gold sm" onClick={() => printA4(`/api/my-tent/${h}.png`, "Desk card")}><PrintRoundedIcon /> Print desk stand</button>
                 </div>
               </div>
             </section>

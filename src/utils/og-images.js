@@ -918,3 +918,80 @@ export async function worksheetCard(t, tool = "abcd") {
   layers.push({ input: foot.data, left: X, top: H - 52 - foot.info.height });
   return toJpeg(await canvas("#f7fbf8"), layers);
 }
+
+/* ─── Fold-up desk stand (owner pick "Leaf pattern", 2026-12-02) ───
+   One A4 sheet: glue tab · back face (printed upside down) · front face · base. Cut, fold on the three dashed lines,
+   tuck the base under and glue the tab — it stands on its own with the same face on both sides.
+   Each face: mint background with a faint "#CYT" pattern, the #CYT mark, the psychologist cut-out from the home banner
+   (stops at the white card), then a white card with the therapist's name, role, the QR, "Scan to book" and the link. */
+const STAND_CUT = path.join(process.cwd(), "public/images/desk-stand-cutout.webp");
+
+async function standFace(t, link, qr, W) {
+  const u = W / 100, H = Math.round(W * 1.5), r = (n) => Math.round(n * u);
+  const L = [];
+  // faint #CYT pattern (rendered once, repeated)
+  const pat = await text("<b>#CYT</b>", { size: r(9), color: "#14532d", width: r(40) });
+  const patFaint = await sharp(pat.data).ensureAlpha().linear([1, 1, 1, 0.045], [0, 0, 0, 0]).png().toBuffer();
+  for (let i = 0; i < 24; i++) {
+    const left = r((i % 4) * 27 - 6 + (Math.floor(i / 4) % 2) * 13), top = r(Math.floor(i / 4) * 26);
+    if (left + pat.info.width <= 0 || left >= W || top >= H) continue;
+    L.push({ input: await sharp(patFaint).extract({ left: Math.max(0, -left), top: 0, width: Math.min(pat.info.width - Math.max(0, -left), W - Math.max(0, left)), height: Math.min(pat.info.height, H - top) }).png().toBuffer(), left: Math.max(0, left), top });
+  }
+  // the #CYT mark
+  const hash = await text("<b>#</b>", { size: r(7), color: "#6f9a80", width: r(10) });
+  const cyt = await text("<b>CYT</b>", { size: r(7), color: "#14532d", width: r(30) });
+  L.push({ input: hash.data, left: r(8), top: r(6) }, { input: cyt.data, left: r(8) + hash.info.width, top: r(6) });
+  // cut-out, cropped where the white card starts
+  if (fs.existsSync(STAND_CUT)) {
+    const cw = r(78), top = r(16), clip = r(84) - top;
+    const img = await sharp(fs.readFileSync(STAND_CUT)).resize({ width: cw }).png().toBuffer({ resolveWithObject: true });
+    const ch = Math.min(img.info.height, clip);
+    L.push({ input: await sharp(img.data).extract({ left: 0, top: 0, width: cw, height: ch }).png().toBuffer(), left: r(10), top });
+  }
+  // white name card with a soft shadow
+  const cx = r(5), cy = r(84), cwid = W - r(10), chei = H - cy - r(5);
+  const shadow = await sharp(rect(cwid, chei, "#0f3d24", r(5), 0.12)).blur(r(1.6)).png().toBuffer();
+  L.push({ input: shadow, left: cx, top: cy + r(0.8) }, { input: rect(cwid, chei, "#ffffff", r(5)), left: cx, top: cy });
+  const nm = await text(`<b>${esc(cleanName(t) || "Your therapist")}</b>`, { size: r(9), color: "#14532d", width: r(84), lines: 1 });
+  const rl = await text(esc(t?.profile_type || "Psychologist"), { size: r(4.4), color: "#4b5a52", width: r(84), lines: 1 });
+  L.push({ input: nm.data, left: r(8), top: r(89) }, { input: rl.data, left: r(8), top: r(89) + nm.info.height + r(1) });
+  const qy = r(105), qs = r(30);
+  if (qr) L.push({ input: await sharp(qr).resize(qs, qs, { kernel: "nearest" }).png().toBuffer(), left: r(8), top: qy });
+  const scan = await text("<b>Scan\nto book</b>", { size: r(6), color: "#27ad4f", width: r(44) });
+  const how = await text("Point your phone camera at the code", { size: r(3.4), color: "#4b5a52", width: r(42), lines: 2 });
+  L.push({ input: scan.data, left: r(48), top: qy + r(5) }, { input: how.data, left: r(48), top: qy + r(5) + scan.info.height + r(2) });
+  const lk = await text(`<b>${esc(String(link || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\?.*$/, ""))}</b>`, { size: r(3.3), color: "#14532d", width: r(86), align: "centre", lines: 1 });
+  L.push({ input: lk.data, left: Math.round((W - lk.info.width) / 2), top: H - r(7.6) - lk.info.height });
+  return sharp({ create: { width: W, height: H, channels: 4, background: "#eaf5ee" } }).composite(L).png().toBuffer();
+}
+
+export async function standPng(t, { qr, link }) {
+  const DPI = 200, mm = (n) => Math.round((n * DPI) / 25.4);
+  const SW = mm(210), SH = mm(297);
+  const W = mm(76), F = Math.round(W * 1.5), B = mm(44), TAB = mm(10), X = Math.round((SW - W) / 2), TOP = mm(7.5);
+  const yTab = TOP, yBack = TOP + TAB, yFront = yBack + F, yBase = yFront + F, yEnd = yBase + B;
+  const face = await standFace(t, link, qr, W);
+  const L = [];
+  // glue tab (tapered so it tucks in) and the base, both plain with a small label
+  L.push({ input: Buffer.from(`<svg width="${W}" height="${TAB}"><path d="M${mm(3)} 0 H${W - mm(3)} L${W} ${TAB} H0 Z" fill="#eef1ef"/></svg>`), left: X, top: yTab });
+  const gl = await text("<b>GLUE TAB</b>", { size: mm(2.6), color: "#94a3b8", width: W, align: "centre" });
+  L.push({ input: await sharp(gl.data).rotate(180, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(), left: Math.round(SW / 2 - gl.info.width / 2), top: yTab + Math.round((TAB - gl.info.height) / 2) });
+  L.push({ input: await sharp(face).rotate(180).png().toBuffer(), left: X, top: yBack });
+  L.push({ input: face, left: X, top: yFront });
+  L.push({ input: rect(W, B, "#f4f1e9"), left: X, top: yBase });
+  const bl = await text("<b>BASE</b> · glue the tab here", { size: mm(2.8), color: "#a39a86", width: W, align: "centre" });
+  L.push({ input: bl.data, left: Math.round(SW / 2 - bl.info.width / 2), top: yBase + Math.round((B - bl.info.height) / 2) });
+  // cut outline + three fold lines
+  L.push({ input: Buffer.from(`<svg width="${SW}" height="${SH}" xmlns="http://www.w3.org/2000/svg">
+    <path d="M${X + mm(3)} ${yTab} H${X + W - mm(3)} L${X + W} ${yBack} V${yEnd} H${X} V${yBack} Z" fill="none" stroke="#334155" stroke-width="3"/>
+    ${[yBack, yFront, yBase].map((y) => `<line x1="${X - mm(6)}" y1="${y}" x2="${X + W + mm(6)}" y2="${y}" stroke="#64748b" stroke-width="3" stroke-dasharray="16 11"/>`).join("")}
+  </svg>`), left: 0, top: 0 });
+  const fold = await text("<b>FOLD</b>", { size: mm(2.4), color: "#64748b", width: mm(20) });
+  for (const y of [yBack, yFront, yBase]) {
+    L.push({ input: fold.data, left: X + W + mm(8), top: y - Math.round(fold.info.height / 2) });
+    L.push({ input: fold.data, left: X - mm(8) - fold.info.width, top: y - Math.round(fold.info.height / 2) });
+  }
+  const how = await text("<b>Cut</b> the solid outline · <b>fold</b> the dashed lines · tuck the base under and <b>glue</b> the tab", { size: mm(2.5), color: "#64748b", width: SW - mm(20), align: "centre" });
+  L.push({ input: how.data, left: Math.round(SW / 2 - how.info.width / 2), top: yEnd + Math.round((SH - yEnd - how.info.height) / 2) });
+  return sharp({ create: { width: SW, height: SH, channels: 3, background: "#ffffff" } }).png().composite(L).png({ compressionLevel: 9 }).toBuffer();
+}
