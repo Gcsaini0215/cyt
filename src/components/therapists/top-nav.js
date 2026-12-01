@@ -702,11 +702,12 @@ const TN_CSS = `
   .tn-mob-item.active { color: #0b1712; font-weight: 800; }
   .tn-mob-item.active .tn-mob-ico { background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e)); transform: translateY(-2px); }
   .tn-mob-item.active::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0b1712; opacity: .5; }
-  .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #4fd1b0, #0f8f6e); --tile-sh: rgba(15,143,110,.5); }
-  .tn-mob-item[data-k="sessions"] { --tile: linear-gradient(160deg, #ffd36b, #f0a01c); --tile-sh: rgba(240,160,28,.5); }
-  .tn-mob-item[data-k="schedule"] { --tile: linear-gradient(160deg, #8be3a9, #2aa55f); --tile-sh: rgba(42,165,95,.5); }
-  .tn-mob-item[data-k="settings"] { --tile: linear-gradient(160deg, #62d0c4, #12857a); --tile-sh: rgba(18,133,122,.5); }
-  .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #62d0c4, #12857a); --tile-sh: rgba(18,133,122,.5); }
+  /* bottom bar: iPhone-style app colours (owner pick 2026-12-02) — blue, orange, red calendar, grey Settings, purple More */
+  .tn-mob-item[data-k="home"]     { --tile: linear-gradient(160deg, #5ab0ff, #0a6cff); --tile-sh: rgba(10,108,255,.6); }
+  .tn-mob-item[data-k="sessions"] { --tile: linear-gradient(160deg, #ffcc4d, #ff9500); --tile-sh: rgba(255,149,0,.6); }
+  .tn-mob-item[data-k="schedule"] { --tile: linear-gradient(160deg, #ff7a70, #ff3b30); --tile-sh: rgba(255,59,48,.55); }
+  .tn-mob-item[data-k="settings"] { --tile: linear-gradient(160deg, #b4bac2, #6e7781); --tile-sh: rgba(110,119,129,.6); }
+  .tn-mob-item[data-k="more"]     { --tile: linear-gradient(160deg, #b98cff, #7d4ed8); --tile-sh: rgba(125,78,216,.6); }
 
   /* menu tiles: colourful app icons */
   .tn-dr-ic { width: 56px; height: 56px; border-radius: 17px; background: var(--tile, linear-gradient(160deg, #2fbf63, #0f8a3e));
