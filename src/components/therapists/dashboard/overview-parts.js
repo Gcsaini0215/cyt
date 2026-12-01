@@ -332,7 +332,7 @@ export function NextSessionCard({ s, loading, onJoin, onReschedule, therapist, o
             ))}
             {notes && (
               <div className="ov-nd note" title={notes}>
-                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #2f7a53, #0f3d24)", boxShadow: "0 6px 12px -7px #3b4fd1" }} aria-hidden="true"><NotesRoundedIcon /></i>
+                <i className="ov-nd-ic" style={{ background: "linear-gradient(160deg, #4fd1b0, #0f8f6e)", boxShadow: "0 6px 12px -7px #3b4fd1" }} aria-hidden="true"><NotesRoundedIcon /></i>
                 <span><small>Client&apos;s note</small><b>{notes}</b></span>
               </div>
             )}

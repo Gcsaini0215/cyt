@@ -297,7 +297,7 @@ const DASH_CSS = `
 .ov .ov-next-cal span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ff3b30; line-height: 1; }
 .ov .ov-next-cal b { font-size: 28px; font-weight: 700; letter-spacing: -.03em; color: var(--ap-ink); line-height: 1.05; margin-top: 3px; }
 .ov .ov-next.hero .ov-next-av { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(15,23,42,.35); }
-.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #3a9d68, #14532d); }
+.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #4cd387, #179a52); }
 .ov .ov-next.hero .ov-next-av.ini b { font-size: 16px; }
 .ov .ov-next.hero .ov-next-name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--ap-ink); }
 .ov .ov-next.hero .ov-next-sub { font-size: 13.5px; color: var(--ap-2); margin-top: 1px; }
@@ -346,7 +346,7 @@ const DASH_CSS = `
 .ov .ov-next-cal { box-shadow: 0 8px 18px -10px rgba(0,0,0,.55); }
 .ov .ov-next-cal span { color: #c2410c; }
 .ov .ov-next.hero .ov-next-av { box-shadow: 0 0 0 2px #f5c542; }
-.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #f3c76f, #c98a1c); }
+.ov .ov-next.hero .ov-next-av.ini { background: linear-gradient(160deg, #ffd36b, #f0a01c); }
 .ov .ov-next.hero .ov-next-av.ini b { color: #3d2a00; }
 .ov .ov-next.hero .ov-next-name { color: #fff; }
 .ov .ov-next.hero .ov-next-sub { color: rgba(255,255,255,.75); }
@@ -448,9 +448,9 @@ const DASH_CSS = `
 .ov .ov-next.hero .ov-pill:active { transform: scale(.96); }
 .ov .ov-next.hero .ov-pill i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; }
 .ov .ov-next.hero .ov-pill i svg { font-size: 14px; color: #fff; }
-.ov .ov-next.hero .ov-pill.call i { background: linear-gradient(160deg, #2f7a53, #0f3d24); }
-.ov .ov-next.hero .ov-pill.wa i { background: linear-gradient(160deg, #3a9d68, #14532d); }
-.ov .ov-next.hero .ov-pill.inv i { background: linear-gradient(160deg, #f3c76f, #c98a1c); }
+.ov .ov-next.hero .ov-pill.call i { background: linear-gradient(160deg, #4fd1b0, #0f8f6e); }
+.ov .ov-next.hero .ov-pill.wa i { background: linear-gradient(160deg, #4cd387, #179a52); }
+.ov .ov-next.hero .ov-pill.inv i { background: linear-gradient(160deg, #ffd36b, #f0a01c); }
 @media (prefers-reduced-motion: reduce) { .ov .ov-next.hero .ov-pill { transition: none; } }
 /* Invoice: up in the header, and clearly a button */
 .ov .ov-next.hero .ov-next-k { flex-wrap: wrap; row-gap: 6px; }
@@ -718,7 +718,7 @@ const BRAND_CSS = `
 
 /* greeting: a compact dark-green band that stays in view */
 .ov .ov-today { position: relative; overflow: hidden; max-height: none; align-items: center; padding: 18px 22px; margin-bottom: 16px; border-radius: 22px; color: #fff;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(227,168,58,.22) 0%, rgba(227,168,58,0) 45%), linear-gradient(135deg, #14532d 0%, #0f3d24 100%);
+  background: radial-gradient(120% 140% at 100% 0%, rgba(227,168,58,.22) 0%, rgba(227,168,58,0) 45%), linear-gradient(135deg, #1f8a4c 0%, #166b3c 100%);
   box-shadow: 0 18px 36px -26px rgba(15,61,36,.75); }
 .ov .ov-today::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.04); pointer-events: none; }
 .ov .ov-today-date { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyt-gold); margin-bottom: 4px; }
@@ -737,10 +737,10 @@ const BRAND_CSS = `
 .ov .ov-listing.off { background: rgba(248,113,113,.2); color: #fecaca; }
 
 /* numbers: brand tiles — earnings green, sessions deep green, new clients sage, rating gold */
-.ov .ov-kpi.green { --k1: #3a9d68; --k2: #14532d; --kc: #14532d; --kc-b: #cfe3d6; }
-.ov .ov-kpi.teal { --ov-teal: #2f7a53; --k1: #2f7a53; --k2: #0f3d24; --kc: #0f3d24; --kc-b: #cfe3d6; }
-.ov .ov-kpi.gold { --ov-gold: #5f9b7b; --k1: #86bd9f; --k2: #3d7a59; --kc: #3d7a59; --kc-b: #d6e8dd; }
-.ov .ov-kpi.amber { --k1: #f3c76f; --k2: #c98a1c; --kc: #a8710f; --kc-b: #f1dfb6; }
+.ov .ov-kpi.green { --k1: #4cd387; --k2: #179a52; --kc: #14532d; --kc-b: #cfe3d6; }
+.ov .ov-kpi.teal { --ov-teal: #2f7a53; --k1: #4fd1b0; --k2: #0f8f6e; --kc: #0f3d24; --kc-b: #cfe3d6; }
+.ov .ov-kpi.gold { --ov-gold: #5f9b7b; --k1: #8be3a9; --k2: #2aa55f; --kc: #3d7a59; --kc-b: #d6e8dd; }
+.ov .ov-kpi.amber { --k1: #ffd36b; --k2: #f0a01c; --kc: #a8710f; --kc-b: #f1dfb6; }
 .ov .ov-kpis .ov-kpi { border-top: 1px solid #e8e5dc; background: #fff; }
 .ov .ov-kpi-hint, .ov .ov-pct, .ov .ov-card-h a, .ov-dc-h > a > div { color: #14532d !important; }
 
@@ -750,7 +750,7 @@ const BRAND_CSS = `
 .ov .ov-todo li a, .ov .ov-todo-acts button { background: #eef5ef; color: #14532d; }
 .ov .ov-todo li a:hover { background: #dcebdf; }
 .ov .ov-bar { background: #ece9e0; }
-.ov .ov-bar i { background: linear-gradient(90deg, #3a9d68, #14532d); }
+.ov .ov-bar i { background: linear-gradient(90deg, #4cd387, #179a52); }
 .ov .ov-seg { background: #ece9e0; }
 .ov .ov-seg button.on { color: #14532d; }
 
@@ -770,16 +770,16 @@ const BRAND_CSS = `
   .ov .ov-sec-h { font-size: 18px; margin-top: 20px; }
 }
 /* next session: the header strip in brand green (was WhatsApp green), countdown pill in gold */
-.ov .ov-next.hero .ov-next-top { background: linear-gradient(90deg, #1b6a3a, #14532d); }
+.ov .ov-next.hero .ov-next-top { background: linear-gradient(90deg, #22a058, #1a8248); }
 .ov .ov-next.hero .ov-next-k > span, .ov .ov-next.hero.live .ov-next-k > span { background: #f6d58f !important; color: #3d2a00 !important; }
 .ov .ov-next.hero .ov-next-top .ov-mode, .ov .ov-next.hero .ov-next-top .ov-mode svg { color: #14532d !important; }
-.ov .ov-next-cal span { background: linear-gradient(180deg, #1b6a3a, #14532d) !important; color: #f6d58f !important; }
-.ov .ov-next.hero .ov-btn.ghost:not(.ov-opens):not(.ov-assess-btn) { background: linear-gradient(180deg, #1b6a3a, #14532d) !important; border-color: #14532d !important; color: #fff !important; }
+.ov .ov-next-cal span { background: linear-gradient(180deg, #22a058, #1a8248) !important; color: #f6d58f !important; }
+.ov .ov-next.hero .ov-btn.ghost:not(.ov-opens):not(.ov-assess-btn) { background: linear-gradient(180deg, #22a058, #1a8248) !important; border-color: #1a8248 !important; color: #fff !important; }
 
 /* reflection: warm gold instead of violet */
 .ov .rjc { background: #fff; border: 1px solid #e8e5dc; box-shadow: 0 1px 2px rgba(11,23,18,.04), 0 14px 30px -24px rgba(15,61,36,.35); }
 .ov .rjc:hover { border-color: #e3c47c; }
-.ov .rjc-ic { background: linear-gradient(160deg, #f3c76f, #c98a1c); box-shadow: 0 10px 18px -10px #c98a1c; }
+.ov .rjc-ic { background: linear-gradient(160deg, #ffd36b, #f0a01c); box-shadow: 0 10px 18px -10px #c98a1c; }
 .ov .rjc em { color: #14532d; }
 /* ── boxes (2026-12-02): one card language for every section ── */
 .ov .ov-dc-h { padding: 16px 18px 14px; gap: 12px; border-bottom: 1px solid #f0ede5; }
@@ -797,8 +797,8 @@ const BRAND_CSS = `
 /* upcoming sessions: date tile · photo · name + time + mode · countdown */
 .ov .ov-srow { display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 12px 0; transition: background .15s; }
 .ov .ov-srow + .ov-srow { border-top: 1px solid #f0ede5; }
-.ov .ov-sdate { flex: none; width: 46px; overflow: hidden; border-radius: 12px; background: #fff; text-align: center; box-shadow: 0 0 0 1px #e8e5dc, 0 4px 10px -8px rgba(15,61,36,.5); }
-.ov .ov-sdate i { display: block; padding: 3px 0 2px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #f6d58f; background: #14532d; }
+.ov .ov-sdate { flex: none; width: 46px; overflow: hidden; border-radius: 12px; background: #fff; text-align: center; box-shadow: 0 0 0 1px #e8e5dc, 0 4px 10px -8px rgba(15,143,110,.5); }
+.ov .ov-sdate i { display: block; padding: 3px 0 2px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #1f9152; }
 .ov .ov-sdate b { display: block; padding: 3px 0 4px; font-size: 18px; font-weight: 800; color: #0b1712; line-height: 1.1; }
 .ov .ov-sav { width: 40px !important; height: 40px !important; flex: none; background: #efe6e5 !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e8e5dc; }
 .ov .ov-sav img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -851,7 +851,7 @@ const BRAND_CSS = `
 .ov .chw { background: #fff; border: 1px solid #e8e5dc; border-radius: 20px; box-shadow: 0 1px 2px rgba(11,23,18,.04), 0 14px 30px -24px rgba(15,61,36,.35); padding: 0; overflow: hidden; }
 .ov .chw-h { margin: 0; padding: 16px 18px 14px; border-bottom: 1px solid #f0ede5; gap: 12px; }
 .ov .chw-h b { font-size: 16.5px; font-weight: 800; color: #0b1712; }
-.ov .chw-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 0 !important; background: linear-gradient(160deg, #3a9d68, #14532d) !important; box-shadow: 0 6px 12px -7px #14532d; }
+.ov .chw-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 0 !important; background: linear-gradient(160deg, #4cd387, #179a52) !important; box-shadow: 0 6px 12px -7px #14532d; }
 .ov .chw-ic::before { content: ""; width: 20px; height: 20px; background: #fff;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm8 5H6v-2h8zm4-6H6V6h12z'/%3E%3C/svg%3E") center/contain no-repeat; }
@@ -985,7 +985,7 @@ const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /** Card shell — every dashboard widget sits in one of these. Styled like an iPhone widget (DASH_CSS .ov-dc):
     a coloured app-icon tile (tone), a short title, an optional one-line sub, and the action on the right. */
-const TONES = { green: ["#3a9d68", "#14532d"], blue: ["#2f7a53", "#0f3d24"], orange: ["#f3c76f", "#c98a1c"], purple: ["#f3c76f", "#c98a1c"], pink: ["#e9a582", "#b4613d"], teal: ["#86bd9f", "#3d7a59"] };
+const TONES = { green: ["#4cd387", "#179a52"], blue: ["#4fd1b0", "#0f8f6e"], orange: ["#ffd36b", "#f0a01c"], purple: ["#ffd36b", "#f0a01c"], pink: ["#ffa77a", "#e8622c"], teal: ["#8be3a9", "#2aa55f"] };
 function DashCard({ icon: Icon, title, sub, action, disablePad = false, children, tone = "green" }) {
   const [a, b] = TONES[tone] || TONES.green;
   return (
