@@ -93,11 +93,11 @@ export default function LeadCard({
       <section className="lca" aria-labelledby={`${nameId}-h`}>
         <style dangerouslySetInnerHTML={{ __html: AIRY_CSS }} />
         <div className="container lca-in">
-          {/* Photo: Akshar Dave on Unsplash (unsplash.com/photos/NEye0hR6tZs), free under the Unsplash License */}
+          {/* Photo: AI-generated for this section (ElevenLabs, gpt-image-2.5), then upscaled 4x */}
           <figure className="lca-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/img/talk-to-us.webp" srcSet="/assets/img/talk-to-us-800.webp 800w, /assets/img/talk-to-us.webp 1600w"
-              sizes="(max-width: 575px) 100vw, (max-width: 1023px) 40vw, 36vw" alt="A smiling woman on a phone call at home" loading="lazy" width="1600" height="1067" />
+            <img src="/assets/img/talk-to-us.webp" srcSet="/assets/img/talk-to-us-800.webp 1000w, /assets/img/talk-to-us.webp 2400w"
+              sizes="(max-width: 575px) 100vw, (max-width: 1023px) 40vw, 36vw" alt="A young man relaxing on a sofa at home, smiling with his eyes closed" loading="lazy" width="2400" height="1350" />
             <figcaption className="lca-badge"><i className="feather-phone-call" aria-hidden="true" /><span><b>Free call</b> within 30 minutes</span></figcaption>
           </figure>
           <div className="lca-copy">
@@ -364,7 +364,7 @@ const AIRY_CSS = `
 .lca-side { grid-area: form; }
 .lca-photo { grid-area: photo; position: relative; margin: 0; align-self: stretch; min-height: 420px; border-radius: 28px; overflow: hidden; background: #e7efe9;
   box-shadow: 0 30px 60px -36px rgba(20,60,40,.55); }
-.lca-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; display: block; }
+.lca-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%; display: block; }
 .lca-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, rgba(11,23,18,0) 0%, rgba(11,23,18,.45) 100%); pointer-events: none; }
 .lca-badge { position: absolute; left: 18px; bottom: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; background: #fff;
   color: #3f5249; font-size: 14px; line-height: 1.2; box-shadow: 0 12px 28px -14px rgba(0,0,0,.45); }
@@ -443,7 +443,7 @@ const AIRY_CSS = `
   /* photo across the top, then the heading, then the form */
   .lca-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "copy" "form"; gap: 0; }
   .lca-photo { min-height: 0; aspect-ratio: 4 / 3; margin-bottom: 24px; border-radius: 22px; }
-  .lca-photo img { object-position: 72% 30%; }
+  .lca-photo img { object-position: 42% 38%; }
   .lca-badge { left: 12px; bottom: 12px; padding: 8px 14px 8px 8px; font-size: 13px; }
   .lca-badge i { width: 30px; height: 30px; font-size: 13px; }
   .lca-copy { margin-bottom: 24px; }
