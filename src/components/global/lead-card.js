@@ -93,6 +93,13 @@ export default function LeadCard({
       <section className="lca" aria-labelledby={`${nameId}-h`}>
         <style dangerouslySetInnerHTML={{ __html: AIRY_CSS }} />
         <div className="container lca-in">
+          {/* Photo: Akshar Dave on Unsplash (unsplash.com/photos/NEye0hR6tZs), free under the Unsplash License */}
+          <figure className="lca-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/img/talk-to-us.webp" srcSet="/assets/img/talk-to-us-800.webp 800w, /assets/img/talk-to-us.webp 1600w"
+              sizes="(max-width: 575px) 100vw, (max-width: 1023px) 40vw, 36vw" alt="A smiling woman on a phone call at home" loading="lazy" width="1600" height="1067" />
+            <figcaption className="lca-badge"><i className="feather-phone-call" aria-hidden="true" /><span><b>Free call</b> within 30 minutes</span></figcaption>
+          </figure>
           <div className="lca-copy">
             <p className="lca-eb">Free help · no charge</p>
             <h2 id={`${nameId}-h`}><span className="lca-t1">{t1}</span>{t2 ? <><br className="lca-br" /> <span className="lca-t2">{t2.replace(/\.?$/, ".")}</span></> : null}</h2>
@@ -351,12 +358,23 @@ const CSS = `
 
 const AIRY_CSS = `
 .lca { position: relative; padding: 84px 0 80px; background: linear-gradient(180deg, #f1f7f3 0%, #fbf7ef 100%); border-top: 1px solid #e3ece5; }
-.lca-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 64px; align-items: center; }
+/* desktop: the photo on the left; heading, then the form, on the right */
+.lca-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "photo copy" "photo form"; gap: 0 64px; align-items: start; }
+.lca-copy { grid-area: copy; margin-bottom: 30px; }
+.lca-side { grid-area: form; }
+.lca-photo { grid-area: photo; position: relative; margin: 0; align-self: stretch; min-height: 420px; border-radius: 28px; overflow: hidden; background: #e7efe9;
+  box-shadow: 0 30px 60px -36px rgba(20,60,40,.55); }
+.lca-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; display: block; }
+.lca-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, rgba(11,23,18,0) 0%, rgba(11,23,18,.45) 100%); pointer-events: none; }
+.lca-badge { position: absolute; left: 18px; bottom: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; background: #fff;
+  color: #3f5249; font-size: 14px; line-height: 1.2; box-shadow: 0 12px 28px -14px rgba(0,0,0,.45); }
+.lca-badge i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #e7f6ec; color: #1e7a4c; font-size: 15px; }
+.lca-badge b { color: #14532d; }
 .lca-eb { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8a5a0b; }
 .lca-eb::before { content: ""; width: 26px; height: 2px; background: #e3a83a; }
-.lca h2 { margin: 0 0 18px; font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; color: #0b1712; }
+.lca h2 { margin: 0 0 16px; font-size: clamp(34px, 3.4vw, 50px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; color: #0b1712; }
 .lca h2 .lca-t1 { color: #0b1712; }
-.lca-sub { margin: 0 0 22px; padding: 0; max-width: 46ch; font-size: 17px; line-height: 1.6; color: #3f5249; }
+.lca-sub { margin: 0 0 18px; padding: 0; max-width: 48ch; font-size: 17px; line-height: 1.6; color: #3f5249; }
 .lca-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .lca-trust li { margin: 0; padding: 0; font-size: 13.5px; font-weight: 700; color: #3f5249; }
 .lca-trust li::before { content: "✓"; margin-right: 6px; color: #1e7a4c; font-weight: 900; }
@@ -405,20 +423,30 @@ const AIRY_CSS = `
 /* iPad portrait: heading on one line across the top, form below (iPad landscape = desktop left / right) */
 @media (min-width: 576px) and (max-width: 1023px) {
   .lca { padding: 60px 0 56px; }
-  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .lca-br { display: none; }
-  .lca h2 { white-space: nowrap; font-size: min(56px, calc((100vw - 96px) / 18.6)); margin-bottom: 14px; }
-  .lca-sub { max-width: 60ch; }
-  .lca-side { max-width: 640px; }
+  /* photo beside the heading, the form across the full width below */
+  .lca-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "photo copy" "form form"; gap: 30px 32px; align-items: center; }
+  .lca-copy { margin-bottom: 0; }
+  .lca-photo { align-self: stretch; min-height: 300px; border-radius: 24px; }
+  .lca-badge { left: 12px; bottom: 12px; padding: 8px 14px 8px 8px; font-size: 13px; white-space: nowrap; }
+  .lca-badge i { width: 30px; height: 30px; font-size: 13px; }
+  .lca h2 { font-size: clamp(32px, 4.6vw, 44px); margin-bottom: 12px; }
+  .lca-sub { font-size: 16px; }
+  .lca-trust { gap: 6px 16px; }
 }
 /* iPad landscape / small laptops: desktop left-right, a little tighter */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .lca-in { gap: 40px; }
-  .lca h2 { font-size: clamp(36px, 4.4vw, 50px); }
+  .lca-in { gap: 0 40px; }
+  .lca h2 { font-size: clamp(34px, 3.8vw, 44px); }
 }
 @media (max-width: 575px) {
   .lca { padding: 44px 0 40px; }
-  .lca-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  /* photo across the top, then the heading, then the form */
+  .lca-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "copy" "form"; gap: 0; }
+  .lca-photo { min-height: 0; aspect-ratio: 4 / 3; margin-bottom: 24px; border-radius: 22px; }
+  .lca-photo img { object-position: 72% 30%; }
+  .lca-badge { left: 12px; bottom: 12px; padding: 8px 14px 8px 8px; font-size: 13px; }
+  .lca-badge i { width: 30px; height: 30px; font-size: 13px; }
+  .lca-copy { margin-bottom: 24px; }
   /* phone: "Not sure where to start?" on line one, "Talk to us." on line two */
   .lca h2 { font-size: min(34px, calc((100vw - 34px) / 12.4)); }
   .lca h2 .lca-t1 { white-space: nowrap; }
