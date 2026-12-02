@@ -641,7 +641,7 @@ export default function App() {
           transition: transform .12s ease, box-shadow .18s ease, filter .18s ease;
           -webkit-tap-highlight-color: transparent;
         }
-        .nav-mob-book i { font-size: 14px; color: #f3c96b; }
+        .nav-mob-book i { font-size: 14px; color: #ecc77d; }
         /* menu (3-line) button: same height + corner as Book, so the two read as one pair */
         .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn {
           width: 38px; height: 38px; min-width: 38px; padding: 0; border-radius: 10px;

@@ -64,10 +64,12 @@ const PHX_CSS = `
   .phx { padding: 22px 0 76px; }
   .phx .phx-title { font-size: 25px; margin: 10px 0 6px; }
   .phx-lead { font-size: 14.5px; margin-bottom: 12px; }
-  .phx-stats { gap: 6px; }
-  .phx-stats div { padding: 5px 10px; }
-  .phx-stats b { font-size: 13.5px; }
-  .phx-stats span { font-size: 11px; }
+  /* phones: the 3 pills stay on ONE row — equal widths, number on top, label under it
+     (side by side they wrapped to 2 rows, e.g. "No password · a one-time code" on its own line) */
+  .phx-stats { flex-wrap: nowrap; gap: 6px; }
+  .phx-stats div { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1px; padding: 7px 6px; border-radius: 14px; }
+  .phx-stats b { font-size: 13.5px; white-space: nowrap; }
+  .phx-stats span { font-size: 10.5px; line-height: 1.25; }
   .phx-overlap { margin-top: -56px; }
   .phx-blob.a { width: 260px; height: 260px; right: -90px; top: -90px; }
 }

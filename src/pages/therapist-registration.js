@@ -11,6 +11,7 @@ import PhotoHero from "../components/global/photo-hero";
 import Footer from "../components/footer";
 import { RegistrationsRow } from "../components/about/registrations";
 import FaqBlock from "../components/seo/faq-block";
+import OtpInput from "../components/global/otp-input";
 import { siteCardUrl } from "../utils/og-urls";
 
 // how much of each session fee the therapist keeps — shared with /therapist-how-it-works
@@ -83,13 +84,34 @@ const ID_CARD_TYPES = ["Aadhar Card", "PAN Card", "Voter ID", "Passport", "Drivi
 const MAX_FILE_MB = 5;
 const DRAFT_KEY = "cyt_therapist_reg_draft";
 
-// The form is split into three short steps; each validates only its own fields.
+// Four short steps; each validates only its own fields. The package (the money question) comes LAST —
+// it used to be the first thing a visitor saw, before they had put in anything (2026-12-02).
 const FORM_STEPS = [
-  { label: "Package", icon: "feather-package" },
-  { label: "Your details", icon: "feather-user" },
-  { label: "Your practice", icon: "feather-briefcase" },
-  { label: "Documents", icon: "feather-upload-cloud" },
+  { key: "details", label: "Your details", icon: "feather-user" },
+  { key: "practice", label: "Your practice", icon: "feather-briefcase" },
+  { key: "documents", label: "Documents", icon: "feather-upload-cloud" },
+  { key: "package", label: "Package", icon: "feather-package" },
 ];
+const STEP_COUNT = FORM_STEPS.length;
+const stepKey = (n) => FORM_STEPS[n - 1]?.key;
+
+// The 10-digit Indian mobile number out of whatever was typed or pasted
+// ("+91 98765 43210" and "098765 43210" both → 9876543210).
+const cleanPhone = (raw) => {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.length > 10 && d.startsWith("91")) d = d.slice(2);
+  else if (d.length > 10 && d.startsWith("0")) d = d.replace(/^0+/, "");
+  return d.slice(0, 10);
+};
+const RESEND_COOLDOWN = 30;
+
+// Earnings example: starting share, and the cheapest listing per month (12-month plan)
+const START_SHARE = 0.7;
+const TOP_SHARE = 0.93;
+const WEEKS_PER_MONTH = 4.33;
+const inrN = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+// a package's price per month, the way the package cards show it (₹7,300 / 12 = ₹608, ₹4,999 / 6 = ₹833)
+const pkPerMonth = (pk) => pk.amount / Math.max(1, Math.round(pk.days / 30));
 
 
 
@@ -162,14 +184,15 @@ const EMPTY = {
 };
 
 function validateStep(step, f) {
-  if (step === 2) {
+  const k = stepKey(step);
+  if (k === "details") {
     const name = f.name.trim();
     if (!name || name.length < 3)                            return "Enter your full name (min 3 characters)";
     if (name.length > 30)                                    return "Name can be at most 30 characters";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))        return "Enter a valid email address";
-    if (!/^\d{10}$/.test(f.phone))                           return "Enter a valid 10-digit phone number";
+    if (!/^[6-9]\d{9}$/.test(f.phone))                       return "Enter a valid 10-digit mobile number";
   }
-  if (step === 3) {
+  if (k === "practice") {
     if (!f.profileType)                                      return "Select your profile type";
     if (!f.mode)                                             return "Select your preferred service mode";
     const words = wordCount(f.about);
@@ -182,22 +205,249 @@ function validateStep(step, f) {
       if (f.officeLat == null || f.officeLng == null)        return "Place your clinic's pin on the map";
     }
   }
-  if (step === 4) {
+  if (k === "documents") {
     if (!f.resumeFile)                                       return "Upload your resume";
     if (!f.qualificationCertFile)                            return "Upload your highest qualification certificate";
     if (!f.idCardType)                                       return "Select your ID card type";
     if (!f.idCardFile)                                       return "Upload your ID card";
-    if (!f.agreeTerms)                                       return "Please agree to the terms and conditions";
   }
-  if (step === 1) {
+  if (k === "package") {
     if (!f.preferredPlan)                                    return "Choose a package for your profile";
     if (!f.planTerms)                                        return "Please confirm you have read the listing charge and the 70:30 split";
+    if (!f.agreeTerms)                                       return "Please agree to the terms and conditions";
   }
   return null;
 }
 
-function validate(f) {
-  return validateStep(1, f) || validateStep(2, f) || validateStep(3, f) || validateStep(4, f);
+// the first step that still has a problem (and what it is) — so a final check can open that step
+function firstProblem(f) {
+  for (let n = 1; n <= STEP_COUNT; n += 1) {
+    const err = validateStep(n, f);
+    if (err) return { step: n, err };
+  }
+  return null;
+}
+
+/* ── Count-up numbers. The server HTML has the final value (no-JS / SEO see the real number); once on screen
+   it counts up from 0, and later changes (the calculator's sliders) tween from the old value. ── */
+const prefersReduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+function CountUp({ value, decimals = 0, prefix = "", suffix = "", duration = 1400 }) {
+  const ref = React.useRef(null);
+  const [shown, setShown] = useState(value);
+  const cur = React.useRef(value);
+  const started = React.useRef(false);
+  const raf = React.useRef(0);
+  // the latest target — the public stats arrive after mount, and the observer callback below would
+  // otherwise count up to the first (fallback) number it saw
+  const target = React.useRef(value);
+  target.current = value;
+  const animate = React.useCallback((from, to, ms) => {
+    cancelAnimationFrame(raf.current);
+    if (prefersReduced() || from === to) { cur.current = to; setShown(to); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / ms);
+      const v = from + (to - from) * (1 - Math.pow(1 - p, 3)); // ease-out
+      cur.current = v; setShown(v);
+      if (p < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReduced() || typeof IntersectionObserver === "undefined") { started.current = true; return undefined; }
+    cur.current = 0; setShown(0);
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !started.current) { started.current = true; animate(0, target.current, duration); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf.current); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (started.current) animate(cur.current, value, Math.min(duration, 600));
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  const txt = Number(shown).toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return <span ref={ref} className="tj-num">{prefix}{txt}{suffix}</span>;
+}
+
+/* ── counters band: the public numbers (same source as the banner) + the two facts every applicant asks ── */
+function CounterBand({ ps }) {
+  const sessions = Number(ps?.sessions?.total || 0);
+  const rating = Number(ps?.google?.rating || 5);
+  const items = [
+    { icon: "feather-calendar", node: <CountUp value={sessions} suffix="+" />, label: "sessions booked on CYT" },
+    { icon: "feather-star", node: <CountUp value={rating} decimals={1} suffix=" ★" duration={1100} />, label: `Google rating · ${reviewsText(ps)} reviews` },
+    { icon: "feather-trending-up", node: <CountUp value={93} prefix="up to " suffix="%" duration={1300} />, label: "of every session fee you keep" },
+    { icon: "feather-clock", node: <CountUp value={5} suffix=" min" duration={900} />, label: "to apply — free, pay after approval" },
+  ];
+  return (
+    <section className="tj-counters-wrap" aria-label="Choose Your Therapist in numbers">
+      <ul className="tj-counters tj-box">
+        {items.map((x, i) => (
+          <li key={x.label} data-reveal="" style={{ "--d": `${i * 90}ms` }}>
+            <span className="tj-c-ic"><i className={x.icon} aria-hidden="true" /></span>
+            <span className="tj-c-txt"><b>{x.node}</b><small>{x.label}</small></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ── Earnings example: fee × sessions → what you keep, and how fast a package pays for itself ── */
+function EarningsCalc({ fee, setFee, perWeek, setPerWeek, onApply }) {
+  const monthly = perWeek * WEEKS_PER_MONTH;
+  const perSession = fee * START_SHARE;
+  const keep = monthly * perSession;
+  const keepTop = monthly * fee * TOP_SHARE;
+  const cheapest = PACKAGES.reduce((m, p) => Math.min(m, pkPerMonth(p)), Infinity); // listing per month
+  const payback = Math.max(1, Math.ceil(cheapest / perSession));
+  return (
+    <section className="tj-calc" aria-labelledby="tj-calc-h">
+      <div className="tj-calc-in" data-reveal="">
+        <div className="tj-calc-copy">
+          <span className="tj-eyebrow"><i className="feather-trending-up" aria-hidden="true" /> Earnings example</span>
+          <h2 id="tj-calc-h">What could you earn on CYT?</h2>
+          <p>You set your own fee. You keep <b>70% of every session</b> from day one — and up to <b>93%</b> as you grow on CYT.</p>
+          <label className="tj-range">
+            <span>Your session fee <b>{inrN(fee)}</b></span>
+            <input type="range" min={500} max={5000} step={100} value={fee} onChange={(e) => setFee(Number(e.target.value))} aria-label="Session fee in rupees" />
+            <small><span>₹500</span><span>₹5,000</span></small>
+          </label>
+          <label className="tj-range">
+            <span>Sessions a week <b>{perWeek}</b></span>
+            <input type="range" min={1} max={30} step={1} value={perWeek} onChange={(e) => setPerWeek(Number(e.target.value))} aria-label="Sessions a week" />
+            <small><span>1</span><span>30</span></small>
+          </label>
+        </div>
+        <div className="tj-calc-out" aria-live="polite">
+          <span className="tj-out-l">You keep each month (at 70%)</span>
+          <b className="tj-out-big"><CountUp value={Math.round(keep)} prefix="₹" duration={1200} /></b>
+          <span className="tj-out-s">≈ {Math.round(monthly)} sessions × {inrN(perSession)} each</span>
+          <div className="tj-out-row">
+            <span><i className="feather-award" aria-hidden="true" /> At the top level (93%)</span><b><CountUp value={Math.round(keepTop)} prefix="₹" duration={1200} /></b>
+          </div>
+          <div className="tj-out-row gold">
+            <span><i className="feather-zap" aria-hidden="true" /> Your listing pays for itself after</span><b>{payback} session{payback > 1 ? "s" : ""} a month</b>
+          </div>
+          <button type="button" className="tj-cta" onClick={onApply}>Start your application <i className="feather-arrow-right" aria-hidden="true" /></button>
+          <p className="tj-fine">An example, not a promise — what you earn depends on your fee, your availability and how many clients book you.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── "Your practice in your pocket": a person cutout + two real phone screenshots of the therapist app
+   (sample data, the same shots as /therapist-how-it-works) ── */
+const GUIDE_IMG = (n) => `/images/therapist-guide/${n}`;
+function PocketCollage({ onApply }) {
+  return (
+    <section className="tj-pocket" aria-labelledby="tj-pocket-h">
+      <div className="tj-pocket-in">
+        <div className="tj-pocket-copy" data-reveal="">
+          <span className="tj-eyebrow"><i className="feather-smartphone" aria-hidden="true" /> Your practice, in your pocket</span>
+          <h2 id="tj-pocket-h">Run everything from your phone</h2>
+          <p>Your next session, earnings, bookings and reviews on one screen — and a profile clients can book in a few taps.</p>
+          <ul>
+            <li><i className="feather-bell" aria-hidden="true" /> New bookings and reminders, the moment they happen</li>
+            <li><i className="feather-video" aria-hidden="true" /> Join online sessions straight from the app</li>
+            <li><i className="feather-bar-chart-2" aria-hidden="true" /> Earnings, sessions and ratings at a glance</li>
+          </ul>
+          <div className="tj-pocket-ctas">
+            <button type="button" className="tj-cta" onClick={onApply}>Start your application <i className="feather-arrow-right" aria-hidden="true" /></button>
+            <a href="/therapist-how-it-works" className="tj-hero-link">See the full dashboard tour</a>
+          </div>
+        </div>
+
+        <div className="tj-pocket-art" aria-hidden="true" data-reveal="" style={{ "--d": "120ms" }}>
+          <span className="tj-arch" />
+          <img className="tj-person" src="/assets/img/join-psychologist-cutout.webp" alt="" width="686" height="900" loading="lazy" decoding="async" />
+          <figure className="tj-phone back">
+            <span className="tj-phone-scr">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={GUIDE_IMG("public-profile-phone.webp")} srcSet={`${GUIDE_IMG("public-profile-phone-sm.webp")} 360w, ${GUIDE_IMG("public-profile-phone.webp")} 520w`} sizes="230px" alt="" width="520" height="1120" loading="lazy" decoding="async" />
+            </span>
+          </figure>
+          <figure className="tj-phone front">
+            <span className="tj-phone-scr">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={GUIDE_IMG("dashboard-phone.webp")} srcSet={`${GUIDE_IMG("dashboard-phone-sm.webp")} 360w, ${GUIDE_IMG("dashboard-phone.webp")} 520w`} sizes="250px" alt="" width="520" height="1125" loading="lazy" decoding="async" />
+            </span>
+          </figure>
+          <span className="tj-float a"><i className="feather-calendar" /> <span><b>New booking</b><small>Video session · Thu 11:00</small></span></span>
+          <span className="tj-float b"><i className="feather-star" /> <span><b>Client reviews</b><small>build trust on your profile</small></span></span>
+          <span className="tj-float c"><i className="feather-trending-up" /> <span><b>You keep 70%+</b><small>of every session</small></span></span>
+        </div>
+      </div>
+      <p className="tj-pocket-note">Screens show sample data.</p>
+    </section>
+  );
+}
+
+/* ── The rest of what a therapist wants to know before applying (facts from the FAQ / how-it-works) ── */
+const JOIN_TIMELINE = [
+  { icon: "feather-edit-3", t: "Apply in ~5 minutes", d: "Your details, your practice and three documents. Progress is saved on this device." },
+  { icon: "feather-search", t: "We verify you", d: "The CYT team checks your documents — usually within 1–2 business days." },
+  { icon: "feather-credit-card", t: "Pay only after approval", d: "Nothing is charged when you apply. Pay for your listing once you're approved." },
+  { icon: "feather-zap", t: "Go live & get booked", d: "Your verified profile appears in the directory and clients book your free slots." },
+];
+const JOIN_GETS = [
+  { icon: "feather-shield", t: "Verified profile", d: "A verified badge and a profile page clients can find in our directory." },
+  { icon: "feather-calendar", t: "Bookings on autopilot", d: "Clients pick a free slot from the availability you set and pay online." },
+  { icon: "feather-video", t: "Online & in person", d: "Video, audio and in-person sessions. Google Meet links when you connect Google." },
+  { icon: "feather-map-pin", t: "Your clinic on the map", d: "Clients see your area; you choose whether the exact pin is shown." },
+  { icon: "feather-file-text", t: "Invoices & client notes", d: "Booking, invoice and client-record tools in your therapist dashboard." },
+  { icon: "feather-trending-up", t: "Keep up to 93%", d: "Start at 70% of every session fee; your share rises as you grow on CYT." },
+];
+function JoinInfo({ onApply }) {
+  return (
+    <>
+      <section className="tj-sec" aria-labelledby="tj-how-h">
+        <div className="tj-head" data-reveal="">
+          <span className="tj-eyebrow"><i className="feather-map" aria-hidden="true" /> How joining works</span>
+          <h2 id="tj-how-h">From application to your first booking</h2>
+        </div>
+        <ol className="tj-time" data-reveal="">
+          {JOIN_TIMELINE.map((s, i) => (
+            <li key={s.t} data-reveal="" style={{ "--d": `${120 + i * 110}ms` }}><span className="tj-time-n"><i className={s.icon} aria-hidden="true" /><b>{i + 1}</b></span><h3>{s.t}</h3><p>{s.d}</p></li>
+          ))}
+        </ol>
+      </section>
+      <section className="tj-sec alt" aria-labelledby="tj-get-h">
+        <div className="tj-head" data-reveal="">
+          <span className="tj-eyebrow"><i className="feather-gift" aria-hidden="true" /> What you get</span>
+          <h2 id="tj-get-h">Everything to run your practice online</h2>
+        </div>
+        <div className="tj-grid">
+          {JOIN_GETS.map((g, i) => (
+            <div key={g.t} className="tj-card" data-reveal="" style={{ "--d": `${(i % 3) * 90}ms` }}><span className="tj-ic"><i className={g.icon} aria-hidden="true" /></span><h3>{g.t}</h3><p>{g.d}</p></div>
+          ))}
+        </div>
+      </section>
+      <section className="tj-sec" aria-labelledby="tj-who-h">
+        <div className="tj-who" data-reveal="">
+          <div>
+            <span className="tj-eyebrow"><i className="feather-users" aria-hidden="true" /> Who can join</span>
+            <h2 id="tj-who-h">Built for qualified mental-health professionals</h2>
+            <ul>
+              {["Counselling & clinical psychologists", "Psychiatrists", "Counsellors and special educators", "Practising in India, or Indian practitioners abroad"].map((x) => (
+                <li key={x}><i className="feather-check" aria-hidden="true" /> {x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="tj-docs">
+            <b>Keep these ready</b>
+            <span><i className="feather-file-text" aria-hidden="true" /> Resume / CV (PDF or DOC)</span>
+            <span><i className="feather-award" aria-hidden="true" /> Degree or diploma certificate</span>
+            <span><i className="feather-credit-card" aria-hidden="true" /> Aadhaar, PAN or another photo ID</span>
+            <span className="tj-docs-note"><i className="feather-info" aria-hidden="true" /> An RCI registration number is welcome if you have one.</span>
+            <button type="button" className="tj-cta" onClick={onApply}>Apply now — it's free to apply <i className="feather-arrow-right" aria-hidden="true" /></button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }
 
 // small thumbnail for image uploads (object URL released when the file changes)
@@ -298,50 +548,37 @@ function StatusCheckLink({ onResult }) {
   );
 }
 
-function SuccessScreen({ name, email }) {
+function SuccessScreen({ name, email, plan }) {
+  const pk = PACKAGES.find((x) => x.id === plan);
+  // "Dr Riya Sharma" → "Riya" (not "Application received, Dr!")
+  const first = String(name || "").trim().replace(/^(dr|mr|mrs|ms|miss|prof)\.?\s+/i, "").split(/\s+/)[0];
   return (
-    <div style={{ minHeight: "70vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 16px" }}>
-      <div style={{ maxWidth: 520, width: "100%", textAlign: "center" }}>
-        <div style={{ width: 80, height: 80, borderRadius: "50%", background: "linear-gradient(135deg,#1b5e20,#2ecc71)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
-          <i className="feather-check" style={{ fontSize: 36, color: "#fff" }}></i>
-        </div>
-        <h2 style={{ fontSize: 26, fontWeight: 800, color: "#1e293b", marginBottom: 12 }}>
-          Your Profile Has Been Sent Under Review
-        </h2>
-        <p style={{ color: "#64748b", fontSize: 15, lineHeight: 1.8, marginBottom: 28 }}>
-          Thank you, <strong>{name}</strong>. Your application and documents have been received
-          and our team is now reviewing your profile, resume, qualification certificate, and ID.
-          You'll hear back within <strong>1–2 business days</strong> on your registered email{" "}
-          <strong>{email}</strong>.
-        </p>
-
-        <div style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0", borderRadius: 14, padding: "18px 20px", marginBottom: 24, textAlign: "left" }}>
-          <p style={{ fontSize: 13, fontWeight: 800, color: "#14532d", margin: "0 0 4px" }}>Need further assistance?</p>
-          <p style={{ fontSize: 12.5, color: "#3f6212", margin: "0 0 12px", lineHeight: 1.6 }}>
-            Message us on WhatsApp or email us — our team is happy to help with any questions about your application.
-          </p>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a href="https://wa.me/918077757951?text=Hi%2C%20I%20registered%20as%20a%20therapist%20and%20need%20assistance."
-              target="_blank" rel="noreferrer"
-              style={{ display: "inline-flex", alignItems: "center", gap: 7, textDecoration: "none", background: "#25D366", color: "#fff", padding: "9px 16px", borderRadius: 10, fontSize: 12.5, fontWeight: 700 }}>
-              <i className="feather-message-circle"></i> WhatsApp Us
-            </a>
-            <a href="mailto:hello@chooseyourtherapist.in"
-              style={{ display: "inline-flex", alignItems: "center", gap: 7, textDecoration: "none", background: "#fff", color: "#14532d", border: "1.5px solid #86efac", padding: "9px 16px", borderRadius: 10, fontSize: 12.5, fontWeight: 700 }}>
-              <i className="feather-mail"></i> hello@chooseyourtherapist.in
-            </a>
-          </div>
-        </div>
-
-        <Link href="/" style={{
-          textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8,
-          padding: "13px 28px", borderRadius: 12,
-          background: "linear-gradient(135deg,#1b5e20,#1e7a4c)",
-          color: "#fff", fontWeight: 700, fontSize: 14,
-          boxShadow: "0 4px 14px rgba(34,135,86,0.25)",
-        }}>
-          <i className="feather-home"></i> Go to Home
-        </Link>
+    <div className="tr-done">
+      <span className="tr-done-ic"><i className="feather-check" aria-hidden="true" /></span>
+      <h2>Application received{first ? `, ${first}` : ""}!</h2>
+      <p className="tr-done-sub">
+        Our team is now checking your resume, qualification certificate and ID. You&rsquo;ll hear back within{" "}
+        <b>1–2 business days</b> at <b className="tr-done-mail">{email}</b>.
+      </p>
+      <ol className="tr-done-next" aria-label="What happens next">
+        <li className="done"><b><i className="feather-check" aria-hidden="true" /></b><span>Application &amp; email verified</span></li>
+        <li className="on"><b>2</b><span>Document review <small>1–2 business days</small></span></li>
+        <li><b>3</b><span>Approval email &amp; listing payment{pk ? <small>{pk.label} · {inr(pk.amount)}</small> : null}</span></li>
+        <li><b>4</b><span>Profile goes live — clients can book you</span></li>
+      </ol>
+      <div className="tr-done-tip">
+        <i className="feather-zap" aria-hidden="true" />
+        <span><b>Get booked faster:</b> once you&rsquo;re live, add a clear photo, your fees and your weekly availability — clients can only book the free slots you set.</span>
+      </div>
+      <div className="tr-done-help">
+        <a className="wa" href="https://wa.me/918077757951?text=Hi%2C%20I%20registered%20as%20a%20therapist%20and%20need%20assistance." target="_blank" rel="noreferrer">
+          <i className="feather-message-circle" aria-hidden="true" /> WhatsApp us
+        </a>
+        <a href="mailto:hello@chooseyourtherapist.in"><i className="feather-mail" aria-hidden="true" /> Email us</a>
+      </div>
+      <div className="tr-done-ctas">
+        <Link href="/therapist-how-it-works" className="tr-done-btn">See how your dashboard works <i className="feather-arrow-right" aria-hidden="true" /></Link>
+        <Link href="/" className="tr-done-link"><i className="feather-home" aria-hidden="true" /> Back to home</Link>
       </div>
     </div>
   );
@@ -375,14 +612,42 @@ export default function TherapistRegistration() {
   const [step, setStep] = useState(1);
   const [fileErrors, setFileErrors] = useState({});
   const [draftRestored, setDraftRestored] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+  // earnings example (shared with the package step's "pays for itself" line)
+  const [calcFee, setCalcFee] = useState(1000);
+  const [calcWeek, setCalcWeek] = useState(8);
   const formTopRef = React.useRef(null);
+  const infoRef = React.useRef(null);
 
-  // Restore a saved draft (text fields only — browsers can't keep picked files)
+  // scroll reveal for the sections under the form. The hiding class is added here, in the browser, so the
+  // server HTML (and anyone without JS) always shows everything; reduced-motion users get no animation.
+  useEffect(() => {
+    const root = infoRef.current;
+    if (!root || prefersReduced() || typeof IntersectionObserver === "undefined") return undefined;
+    root.classList.add("tj-anim");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    root.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [submitted, otpStep]);
+
+  useEffect(() => {
+    if (resendIn <= 0) return undefined;
+    const t = setInterval(() => setResendIn((s) => (s <= 1 ? 0 : s - 1)), 1000);
+    return () => clearInterval(t);
+  }, [resendIn]);
+
+  // Restore a saved draft (text fields only — browsers can't keep picked files). Coming back now reopens the
+  // step they were on (up to Documents — files have to be picked again), instead of always starting at step 1.
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
       if (saved && (saved.name || saved.email || saved.phone)) {
-        setForm((f) => ({ ...f, ...saved }));
+        const { step: savedStep, ...fields } = saved;
+        setForm((f) => ({ ...f, ...fields }));
+        const docsStep = FORM_STEPS.findIndex((s) => s.key === "documents") + 1;
+        if (Number.isInteger(savedStep) && savedStep > 1) setStep(Math.min(savedStep, docsStep));
         setDraftRestored(true);
       }
     } catch { /* storage blocked or bad JSON */ }
@@ -393,8 +658,8 @@ export default function TherapistRegistration() {
     if (submitted) return;
     const { name, email, phone, profileType, mode, about, officeAddress, officePincode, officeCity, officeState, officeLat, officeLng, idCardType, preferredPlan } = form;
     if (!name && !email && !phone) return;
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, profileType, mode, about, officeAddress, officePincode, officeCity, officeState, officeLat, officeLng, idCardType, preferredPlan })); } catch { /* ignore */ }
-  }, [form, submitted]);
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, profileType, mode, about, officeAddress, officePincode, officeCity, officeState, officeLat, officeLng, idCardType, preferredPlan, step })); } catch { /* ignore */ }
+  }, [form, submitted, step]);
 
   const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } };
   const startOver = () => { clearDraft(); setForm(EMPTY); setStep(1); setDraftRestored(false); setError(""); };
@@ -419,7 +684,7 @@ export default function TherapistRegistration() {
     setError("");
     const err = validateStep(step, form);
     if (err) { setError(err); scrollToForm(); return; }
-    if (step === 2) {
+    if (stepKey(step) === "details") {
       // tell them now (not after uploading documents) if this email is already registered
       setLoading(true);
       try {
@@ -430,8 +695,14 @@ export default function TherapistRegistration() {
       }
       setLoading(false);
     }
-    setStep((n) => Math.min(4, n + 1));
+    setStep((n) => Math.min(STEP_COUNT, n + 1));
     scrollToForm();
+  };
+  // "Start your application" buttons further down the page
+  const applyNow = () => {
+    const el = formTopRef.current;
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+    setTimeout(() => el?.querySelector("input, button.pk-card")?.focus({ preventScroll: true }), 500);
   };
   const goBack = () => { setError(""); setStep((n) => Math.max(1, n - 1)); scrollToForm(); };
 
@@ -473,8 +744,10 @@ export default function TherapistRegistration() {
   const handleReview = async (e) => {
     e.preventDefault();
     setError("");
-    const err = validate(form);
-    if (err) { setError(err); scrollToForm(); return; }
+    // a problem on an earlier step (e.g. documents to pick again after coming back) opens that step,
+    // instead of showing an error about a field that isn't on screen
+    const problem = firstProblem(form);
+    if (problem) { setStep(problem.step); setError(problem.err); scrollToForm(); return; }
 
     setLoading(true);
     try {
@@ -529,26 +802,30 @@ export default function TherapistRegistration() {
         setRegisteredEmail(form.email.trim().toLowerCase());
         setReviewing(false);
         setOtpStep(true);
+        setResendIn(RESEND_COOLDOWN);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        setError("Something went wrong");
+        setError(response.message || "We couldn't submit your application. Please try again.");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      setError(err.response?.data?.message || "We couldn't reach the server. Please check your connection and try again — your details are saved.");
     }
     submittingRef.current = false;
     setLoading(false);
   };
 
-  const handleOtpChange = (value) => setOtp(value.replace(/\D/g, "").trim().slice(0, 6));
+  const handleOtpChange = (value) => { setOtp(value.replace(/\D/g, "").slice(0, 6)); if (otpError) setOtpError(""); };
 
+  // there was no wait between resends — every tap emailed again
   const resendOtp = async () => {
+    if (resendLoading || resendIn > 0) return;
     setResendMsg("");
     setOtpError("");
     setResendLoading(true);
     try {
       await postData(resendTherapistOtpUrl, { email: registeredEmail.trim().toLowerCase() });
       setOtp("");
+      setResendIn(RESEND_COOLDOWN);
       setResendMsg("Code sent again — it's the same code as before, so any of our emails will work.");
     } catch (err) {
       setOtpError(err.response?.data?.message || "Failed to resend OTP. Please try again.");
@@ -558,15 +835,16 @@ export default function TherapistRegistration() {
 
   const verifyingRef = React.useRef(false); // a quick double tap must not send the code twice
   const finishVerified = () => { setOtp(""); setOtpStep(false); setSubmitted(true); clearDraft(); };
-  const verifyOtp = async () => {
+  const verifyOtp = async (value) => {
     if (verifyingRef.current) return;
+    const code = String(typeof value === "string" ? value : otp).replace(/\D/g, "");
     setOtpError("");
     setResendMsg("");
-    if (otp.length !== 6) return setOtpError("Please enter the 6-digit code from the email.");
+    if (code.length !== 6) return setOtpError("Please enter the 6-digit code from the email.");
     verifyingRef.current = true;
     setLoading(true);
     try {
-      const response = await postData(verifyOtpUrl, { email: registeredEmail.trim().toLowerCase(), otp: otp.trim() });
+      const response = await postData(verifyOtpUrl, { email: registeredEmail.trim().toLowerCase(), otp: code });
       if (response.status) finishVerified();
       else setOtpError(response.message || "That code didn't match. Please use the code from the most recent email.");
     } catch (err) {
@@ -579,15 +857,16 @@ export default function TherapistRegistration() {
     setLoading(false);
   };
 
+  // same field look as the sign-in / sign-up pages (rounded, soft fill, green focus ring)
   const inputStyle = {
-    width: "100%", background: "#fff", border: "1.5px solid #cbd5c9",
-    borderRadius: 3, padding: "10px 13px", fontSize: 14, color: "#1e293b",
-    outline: "none", transition: "border-color 0.2s",
-    fontFamily: "inherit",
+    width: "100%", background: "#f8faf9", border: "1.5px solid #dbe5df",
+    borderRadius: 12, padding: "12px 14px", fontSize: 15, color: "#0b1712",
+    outline: "none", transition: "border-color .15s ease, box-shadow .15s ease, background .15s ease",
+    fontFamily: "inherit", minHeight: 48,
   };
-  const labelStyle = { fontSize: 11.5, fontWeight: 700, color: "#3f4d47", marginBottom: 6, display: "block", textTransform: "uppercase", letterSpacing: "0.4px" };
-  const sectionHead = { fontSize: 13.5, fontWeight: 800, color: "#0f3d24", marginBottom: 20, paddingBottom: 12, borderBottom: "2px solid #0f3d24", display: "flex", alignItems: "center", gap: 12, textTransform: "uppercase", letterSpacing: "0.8px" };
-  const sectionNum = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 4, background: "#0f3d24", color: "#fff", fontSize: 12, fontWeight: 900, flexShrink: 0, letterSpacing: 0, textTransform: "none" };
+  const labelStyle = { fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 6, display: "block" };
+  const sectionHead = { fontSize: 19, fontWeight: 800, color: "#0b1712", marginBottom: 18, display: "flex", alignItems: "center", gap: 10, letterSpacing: "-.01em" };
+  const sectionNum = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: 30, height: 30, borderRadius: 9, background: "#1e7a4c", color: "#fff", fontSize: 13, fontWeight: 900, flexShrink: 0, border: "1px solid rgba(227,168,58,.6)" };
   const fieldWrap = { marginBottom: 18 };
   const gridTwo = { display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "0 18px", alignItems: "start" };
 
@@ -618,7 +897,7 @@ export default function TherapistRegistration() {
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        input:focus, select:focus, textarea:focus { border-color: #1e7a4c !important; box-shadow: 0 0 0 3px rgba(34,135,86,0.08) !important; }
+        .trs-main input:focus, .trs-main textarea:focus { border-color: #1e7a4c !important; background: #fff !important; box-shadow: 0 0 0 3px #dcefe3 !important; }
         .req { color: #ef4444; }
         /* 2026-11-16: the form already sits in one card (.trs-shell) — sections are no longer boxes inside it (they were
            3–4 boxes deep on phones). A section is its heading + content; two sections in a row get a thin line between. */
@@ -702,9 +981,12 @@ export default function TherapistRegistration() {
         .tr-next { flex: 2; padding: 14px; border-radius: 10px; border: none; background: linear-gradient(135deg, #1b5e20, #1e7a4c); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .tr-next:disabled { opacity: .7; cursor: not-allowed; }
         @media (max-width: 575px) {
-          .tr-step-label { font-size: 11px; }
+          .tr-step-label { font-size: 12px; }
           .tr-step-dot { width: 24px; height: 24px; font-size: 11px; }
-          .tr-step { gap: 5px; }
+          .tr-step { gap: 5px; flex: 0 0 auto; }
+          /* four labels don't fit a phone ("Your d…", "Docu…") — show just the current step's name */
+          .tr-step:not(.on) .tr-step-label { display: none; }
+          .tr-step.on { flex: 1 1 auto; }
         }
         .trs-shell { max-width: none; margin: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); border: 1px solid #e3ebe6; border-radius: 24px; overflow: clip; background: #fff; box-shadow: 0 30px 60px -30px rgba(20,83,45,.35), 0 2px 8px rgba(20,83,45,.05); }
         .trs-side { background: linear-gradient(170deg, #f6faf7 0%, #eef6f1 100%); border-right: 1px solid #e3ebe6; }
@@ -771,79 +1053,353 @@ export default function TherapistRegistration() {
           .trs-sub { display: none; }
               }
         .af-notice { display: flex; gap: 10px; align-items: flex-start; background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #e3a83a; border-radius: 3px; padding: 12px 14px; margin: 18px; font-size: 11.5px; color: #78350f; line-height: 1.6; }
+
+        /* ── 2026-12-02 brand pass: deep green + gold side panel (same family as sign-in / sign-up) ── */
+        .trs-side { position: relative; background: linear-gradient(150deg, #1e7a4c 0%, #1a6b43 55%, #14532d 100%); border-right: none; color: #fff; isolation: isolate; overflow: hidden; }
+        .trs-side::before { content: ""; position: absolute; left: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(227,168,58,.22), transparent 70%); pointer-events: none; z-index: -1; }
+        .trs-side-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 20px; background: rgba(227,168,58,.16); border: 1px solid rgba(243,201,107,.45); color: #ecc77d; font-size: 12px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; }
+        .trs-side .trs-h { color: #fff; }
+        .trs-side .trs-sub { color: rgba(255,255,255,.78); }
+        .trs-side .trs-link { color: #ecc77d; }
+        .trs-side .trs-link:hover { color: #ffe3a3; }
+        .trs-side .trs-list li { color: rgba(255,255,255,.94); }
+        .trs-side .trs-list li i { background: rgba(227,168,58,.18); border: 1px solid rgba(243,201,107,.5); color: #ecc77d; }
+        .trs-side .trs-help { border-top-color: rgba(255,255,255,.16); color: rgba(255,255,255,.78); }
+        .trs-side .trs-help a { color: #ecc77d; }
+        .trs-side .trs-share, .trs-side .trs-box { box-shadow: 0 14px 30px -20px rgba(0,0,0,.5); border-color: rgba(255,255,255,.2); }
+        .trs-side .trs-reg { margin-top: 2px; padding: 12px; border-radius: 14px; background: #fff; }
+        .trs-trust { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .trs-trust li { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: #f6faf7; border: 1px solid #e3ebe6; font-size: 12.5px; font-weight: 600; color: #475569; }
+        .trs-trust li::before { content: none; }
+        .trs-trust li i { color: #1e7a4c; }
+        .trs-trust a { color: #1e7a4c; font-weight: 800; }
+        .trs-reg-main { margin-top: 16px; }
+        .trs-share-d { border-radius: 14px; background: rgba(255,255,255,.1); border: 1px solid rgba(236,199,125,.45); }
+        .trs-share-d > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; }
+        .trs-share-d > summary::-webkit-details-marker { display: none; }
+        .trs-share-d > summary b { display: block; font-size: 15px; color: #ecc77d; }
+        .trs-share-d > summary small { display: block; font-size: 12px; color: rgba(255,255,255,.75); }
+        .trs-share-d > summary i { color: #ecc77d; transition: transform .2s ease; }
+        .trs-share-d[open] > summary i { transform: rotate(180deg); }
+        .trs-share-d .trs-share { margin: 0 8px 8px; }
+        @media (max-width: 899px) { .trs-side .trs-share-d { display: none; } }
+        .trs-main::before { content: ""; display: block; height: 3px; margin: -30px 0 27px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #1e7a4c, #e3a83a); }
+        @media (max-width: 991px) { .trs-main::before { margin: -20px 0 17px; } }
+
+        .tr-back { border-radius: 12px; border-color: #dbe5df; color: #14532d; }
+        .tr-back:hover { background: #f0fdf4; border-color: #1e7a4c; }
+        .tr-next { border-radius: 12px; border: 1px solid rgba(227,168,58,.55); background: linear-gradient(135deg, #1e7a4c 0%, #14532d 100%); box-shadow: 0 12px 24px -14px rgba(20,83,45,.9), inset 0 1px 0 rgba(255,255,255,.14); transition: filter .18s ease; }
+        .tr-next i { color: #ecc77d; }
+        .tr-next:hover:not(:disabled) { filter: brightness(1.08); }
+        .tr-next:focus-visible, .tr-back:focus-visible, .tj-cta:focus-visible { outline: 3px solid rgba(227,168,58,.6); outline-offset: 2px; }
+        .tr-step.on .tr-step-dot { background: #1e7a4c; color: #fff; border-color: #e3a83a; box-shadow: 0 0 0 3px rgba(227,168,58,.18); }
+        .tr-bar i { background: linear-gradient(90deg, #1e7a4c, #e3a83a); }
+        .tr-note { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+        .tr-note button { color: #14532d; }
+        .pk-payback { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 11px 14px; border-radius: 12px; background: #fffaf0; border: 1px solid #f0dfba; font-size: 13.5px; color: #5b4a2a; line-height: 1.5; }
+        .pk-payback i { color: #b7791f; font-size: 16px; flex-shrink: 0; }
+        .pk-payback b { color: #14532d; }
+
+        /* OTP step */
+        .tr-otp-card { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e3ebe6; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(20,83,45,.35), 0 2px 8px rgba(20,83,45,.05); }
+        .tr-otp-top { padding: 22px 26px 18px; background: linear-gradient(150deg, #1e7a4c 0%, #1a6b43 55%, #14532d 100%); color: #fff; border-bottom: 3px solid #e3a83a; }
+        .tr-otp-top small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #ecc77d; }
+        .tr-otp-top h1 { margin: 4px 0 2px; font-size: 22px; font-weight: 800; color: #fff !important; }
+        .tr-otp-top p { margin: 0; font-size: 13px; color: rgba(255,255,255,.78); }
+        .tr-otp-body { padding: 24px 26px 22px; }
+        .tr-otp-body .tr-otp-to { margin: 0 0 18px; font-size: 14px; color: #64748b; line-height: 1.6; }
+        .tr-otp-body .tr-otp-to b { color: #14532d; overflow-wrap: anywhere; }
+        .tr-otp-msg { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+        .tr-otp-msg.err { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+        .tr-otp-msg.ok { background: #eef6f1; border: 1px solid #cfe3d6; color: #14532d; }
+        .tr-otp-body .tr-next { width: 100%; margin-top: 16px; min-height: 52px; }
+        .tr-otp-resend { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: #64748b; }
+        .tr-otp-resend button { background: none; border: none; padding: 0; color: #1e7a4c; font-weight: 800; cursor: pointer; }
+        .tr-otp-resend button:disabled { color: #94a3b8; cursor: default; }
+
+        /* success */
+        .tr-done { max-width: 560px; margin: 0 auto; padding: 40px 20px 36px; text-align: center; }
+        .tr-done-ic { width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e7a4c, #14532d); border: 3px solid #ecc77d; box-shadow: 0 16px 30px -16px rgba(20,83,45,.8); }
+        .tr-done-ic i { font-size: 34px; color: #fff; }
+        .tr-done h2 { font-size: 26px; font-weight: 800; color: #0b1712; margin: 0 0 10px; letter-spacing: -.01em; }
+        .tr-done-sub { margin: 0 0 22px; font-size: 15px; color: #5b6b62; line-height: 1.7; }
+        .tr-done-sub b { color: #0b1712; } .tr-done-mail { overflow-wrap: anywhere; }
+        .tr-done-next { list-style: none; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; background: #f6faf7; border: 1px solid #e3ebe6; text-align: left; display: flex; flex-direction: column; gap: 12px; }
+        .tr-done-next li { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 700; color: #94a3b8; }
+        .tr-done-next li::before { content: none; }
+        .tr-done-next li > b { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; background: #fff; border: 1.5px solid #dbe5df; color: #94a3b8; }
+        .tr-done-next li span small { display: block; font-size: 12px; font-weight: 600; color: #64748b; }
+        .tr-done-next li.done, .tr-done-next li.on { color: #14532d; }
+        .tr-done-next li.done > b { background: #1e7a4c; border-color: #1e7a4c; color: #fff; }
+        .tr-done-next li.on > b { background: #1e7a4c; border-color: #e3a83a; color: #fff; }
+        .tr-done-tip { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: #fffaf0; border: 1px solid #f0dfba; font-size: 13.5px; color: #5b4a2a; line-height: 1.55; }
+        .tr-done-tip i { color: #b7791f; font-size: 16px; margin-top: 2px; }
+        .tr-done-tip b { color: #14532d; }
+        .tr-done-help { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+        .tr-done-help a { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 11px; border: 1.5px solid #dbe5df; color: #14532d !important; font-size: 13.5px; font-weight: 700; text-decoration: none !important; }
+        .tr-done-help a.wa { background: #25D366; border-color: #25D366; color: #fff !important; }
+        .tr-done-ctas { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .tr-done-btn { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 12px; border: 1px solid rgba(227,168,58,.55); background: linear-gradient(135deg, #1e7a4c 0%, #14532d 100%); color: #fff !important; font-weight: 800; font-size: 15px; text-decoration: none !important; box-shadow: 0 12px 24px -14px rgba(20,83,45,.9); }
+        .tr-done-btn i { color: #ecc77d; }
+        .tr-done-link { display: inline-flex; align-items: center; gap: 6px; color: #64748b !important; font-size: 13.5px; font-weight: 700; text-decoration: none !important; }
+
+        /* ── page sections under the form: earnings example, how joining works, what you get, who can join ── */
+        .tj-wrap { background: #fff; }
+        .tj-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #b7791f; }
+        .tj-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 12px; border: 1px solid rgba(227,168,58,.55); background: linear-gradient(135deg, #1e7a4c 0%, #14532d 100%); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 24px -14px rgba(20,83,45,.9); transition: filter .18s ease; }
+        .tj-cta i { color: #ecc77d; }
+        .tj-cta:hover { filter: brightness(1.08); }
+        .tj-calc { padding: 8px 0 44px; }
+        .tj-calc-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; padding: 30px; border-radius: 24px; background: linear-gradient(160deg, #f6faf7, #eef6f1); border: 1px solid #e3ebe6; }
+        .tj-calc-copy h2 { font-size: 28px; font-weight: 800; color: #0b1712; margin: 6px 0 8px; letter-spacing: -.01em; line-height: 1.2; }
+        .tj-calc-copy > p { margin: 0 0 20px; font-size: 15px; color: #475569; line-height: 1.6; }
+        .tj-calc-copy > p b { color: #14532d; }
+        .tj-range { display: block; margin: 0 0 18px; }
+        .tj-range > span { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+        .tj-range > span b { font-size: 18px; color: #14532d; }
+        .tj-range input[type=range] { width: 100%; accent-color: #1e7a4c; height: 28px; margin: 0; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+        .tj-range small { display: flex; justify-content: space-between; font-size: 11.5px; color: #94a3b8; }
+        .tj-calc-out { padding: 24px; border-radius: 20px; background: linear-gradient(150deg, #1e7a4c 0%, #1a6b43 55%, #14532d 100%); color: #fff; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 24px 50px -28px rgba(20,83,45,.9); }
+        .tj-out-l { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.75); }
+        .tj-out-big { font-size: 40px; font-weight: 900; line-height: 1.1; color: #fff; letter-spacing: -.02em; }
+        .tj-out-s { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 8px; }
+        .tj-out-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-size: 13.5px; color: rgba(255,255,255,.88); }
+        .tj-out-row span { display: inline-flex; align-items: center; gap: 7px; }
+        .tj-out-row b { color: #fff; white-space: nowrap; }
+        .tj-out-row.gold { background: rgba(227,168,58,.16); border-color: rgba(243,201,107,.45); }
+        .tj-out-row.gold b, .tj-out-row i { color: #ecc77d; }
+        .tj-calc-out .tj-cta { margin-top: 10px; width: 100%; background: linear-gradient(135deg, #ecc77d, #e3a83a); color: #14532d; border-color: #ecc77d; }
+        .tj-calc-out .tj-cta i { color: #14532d; }
+        .tj-fine { margin: 6px 0 0; font-size: 11.5px; color: rgba(255,255,255,.6); line-height: 1.5; }
+        .tj-sec { padding: 44px 16px; }
+        .tj-sec.alt { background: #f6faf7; border-top: 1px solid #e3ebe6; border-bottom: 1px solid #e3ebe6; }
+        .tj-sec > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+        .tj-head { text-align: center; margin-bottom: 26px; }
+        .tj-head h2, .tj-who h2 { font-size: 28px; font-weight: 800; color: #0b1712; margin: 6px 0 0; letter-spacing: -.01em; line-height: 1.2; }
+        .tj-time { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: none; }
+        .tj-time li { margin: 0; position: relative; padding: 20px 18px; border-radius: 18px; background: #fff; border: 1px solid #e3ebe6; box-shadow: 0 18px 36px -28px rgba(20,83,45,.5); }
+        .tj-time li::before { content: none; }
+        .tj-time-n { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: #1e7a4c; color: #fff; font-size: 19px; margin-bottom: 12px; }
+        .tj-time-n b { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: #e3a83a; color: #14532d; font-size: 11.5px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+        .tj-time h3, .tj-card h3 { font-size: 16.5px; font-weight: 800; color: #0b1712; margin: 0 0 6px; }
+        .tj-time p, .tj-card p { margin: 0; font-size: 14px; color: #5b6b62; line-height: 1.55; }
+        .tj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .tj-card { padding: 20px; border-radius: 18px; background: #fff; border: 1px solid #e3ebe6; transition: border-color .15s ease, box-shadow .15s ease; }
+        .tj-card:hover { border-color: #9fcdb2; box-shadow: 0 18px 36px -26px rgba(20,83,45,.5); }
+        .tj-ic { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: #e8f5ee; color: #1e7a4c; font-size: 18px; margin-bottom: 12px; }
+        .tj-who { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+        .tj-who ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+        .tj-who li { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: #26392f; }
+        .tj-who li::before { content: none; }
+        .tj-who li i { width: 26px; height: 26px; border-radius: 50%; background: #dcf2e4; color: #1e7a4c; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+        .tj-docs { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; background: #fff; border: 1px solid #e3ebe6; box-shadow: 0 24px 48px -30px rgba(20,83,45,.5); font-size: 14.5px; color: #33463b; }
+        .tj-docs > b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #b7791f; }
+        .tj-docs span { display: flex; align-items: center; gap: 9px; }
+        .tj-docs span i { color: #1e7a4c; }
+        .tj-docs-note { font-size: 13px; color: #64748b; }
+        .tj-docs .tj-cta { margin-top: 6px; }
+        @media (max-width: 991px) {
+          .tj-calc-in { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+          .tj-time { grid-template-columns: 1fr 1fr; }
+          .tj-grid { grid-template-columns: 1fr 1fr; }
+          .tj-who { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 575px) {
+          .tj-calc { padding: 0 0 30px; }
+          .tj-calc-copy h2, .tj-head h2, .tj-who h2 { font-size: 22px; }
+          .tj-out-big { font-size: 34px; }
+          .tj-sec { padding: 32px 14px; }
+          .tj-time, .tj-grid { grid-template-columns: 1fr; gap: 12px; }
+          .tj-time li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; }
+          .tj-time-n { grid-row: span 2; margin: 0; }
+          .tj-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; padding: 16px; }
+          .tj-ic { grid-row: span 2; margin: 0; }
+          .tj-cta { width: 100%; }
+          .tr-done h2 { font-size: 22px; }
+        }
+        /* ── ONE width for every section on this page (2026-12-02): the same max width and side gutters as the
+           banner (.phx-in) and the site's .container — 16px phones, 40px tablets, 40–56px laptops, max 1380px.
+           Sections used to mix 1100px/16px with the container's 40px, so their left/right edges didn't line up. */
+        :root { --tj-max: 1380px; --tj-g: 16px; }
+        @media (min-width: 601px) and (max-width: 1023px) { :root { --tj-g: 40px; } }
+        @media (min-width: 1024px) { :root { --tj-g: clamp(40px, 4.5vw, 56px); } }
+        @media (min-width: 1300px) { :root { --tj-g: 40px; } }
+        .tj-box { width: 100%; max-width: var(--tj-max); margin-left: auto; margin-right: auto; padding-left: var(--tj-g); padding-right: var(--tj-g); box-sizing: border-box; }
+        .tj-calc-in { max-width: none !important; }
+        .tj-pocket { padding-left: 0 !important; padding-right: 0 !important; }
+        .tj-pocket-in, .tj-pocket-note { max-width: var(--tj-max) !important; padding-left: var(--tj-g); padding-right: var(--tj-g); box-sizing: border-box; }
+        .tj-sec { padding-left: 0 !important; padding-right: 0 !important; }
+        .tj-sec > * { max-width: var(--tj-max) !important; padding-left: var(--tj-g); padding-right: var(--tj-g); box-sizing: border-box; }
+        .tj-sec > .tj-head { max-width: var(--tj-max) !important; }
+        .trs-faq .fqb { max-width: var(--tj-max); padding-left: var(--tj-g); padding-right: var(--tj-g); box-sizing: border-box; }
+        .tj-counters { max-width: var(--tj-max); }
+
+        /* ── counters band ── */
+        .tj-counters-wrap { padding: 6px 0 34px; background: #fff; }
+        .tj-counters { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .tj-counters li { margin: 0; position: relative; display: flex; align-items: center; gap: 12px; padding: 18px 16px; border-radius: 18px; background: #fff; border: 1px solid #e3ebe6; box-shadow: 0 18px 36px -28px rgba(20,83,45,.55); overflow: hidden; }
+        .tj-counters li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #1e7a4c, #e3a83a); }
+        .tj-c-ic { flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; background: #e8f5ee; color: #1e7a4c; font-size: 19px; }
+        .tj-counters li:nth-child(2) .tj-c-ic, .tj-counters li:nth-child(3) .tj-c-ic { background: #fdf3dc; color: #b7791f; }
+        .tj-c-txt { min-width: 0; display: flex; flex-direction: column; }
+        .tj-c-txt b { font-size: 24px; font-weight: 900; color: #14532d; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+        .tj-c-txt small { font-size: 12.5px; color: #64748b; line-height: 1.35; }
+        .tj-num { font-variant-numeric: tabular-nums; }
+        @media (max-width: 991px) { .tj-counters { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 575px) {
+          .tj-counters-wrap { padding: 0 0 26px; }
+          .tj-counters { gap: 10px; }
+          .tj-counters li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 12px; }
+          .tj-c-ic { width: 36px; height: 36px; font-size: 16px; border-radius: 11px; }
+          .tj-c-txt b { font-size: 20px; } .tj-c-txt small { font-size: 11.5px; }
+        }
+
+        /* ── scroll reveal (only once the browser has added .tj-anim) ── */
+        .tj-anim [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .7s cubic-bezier(.2,.75,.25,1); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+        .tj-anim [data-reveal].is-in { opacity: 1; transform: none; }
+        .tj-anim .tj-pocket-art[data-reveal] { transform: translateY(30px) scale(.97); }
+        .tj-anim .tj-pocket-art[data-reveal].is-in { transform: none; }
+
+        /* ── gentle, continuous motion ── */
+        @keyframes tjFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+        @keyframes tjShine { 0%, 70% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(260%) skewX(-18deg); } }
+        @keyframes tjPulse { 0% { box-shadow: 0 0 0 0 rgba(227,168,58,.45); } 100% { box-shadow: 0 0 0 14px rgba(227,168,58,0); } }
+        .tj-float { animation: tjFloat 5.5s ease-in-out infinite; }
+        .tj-float.b { animation-delay: -1.8s; } .tj-float.c { animation-delay: -3.4s; }
+        .tj-phone.front { animation: tjFloat 7s ease-in-out infinite; }
+        .tj-phone.back { animation: tjFloat 8s ease-in-out infinite -2.5s; }
+        .tj-cta { position: relative; overflow: hidden; }
+        .tj-cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: translateX(-120%) skewX(-18deg); pointer-events: none; }
+        .tj-hero-cta .tj-cta::after, .tj-calc-out .tj-cta::after { animation: tjShine 4.2s ease-in-out infinite 1.2s; }
+        .tj-hero-cta .tj-cta { animation: tjPulse 2.4s ease-out infinite 1.5s; }
+        .tj-card, .tj-time li, .tj-counters li { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .tj-wrap .tj-card:hover, .tj-wrap .tj-time li:hover, .tj-wrap .tj-counters li:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -26px rgba(20,83,45,.6); border-color: #b9dcc7; }
+        .tj-card:hover .tj-ic { background: #1e7a4c; color: #fff; }
+        .tj-ic { transition: background .25s ease, color .25s ease; }
+        /* timeline: a green→gold line drawn across the four steps as it comes into view (desktop) */
+        @media (min-width: 992px) {
+          .tj-time { position: relative; }
+          .tj-time::before { content: ""; position: absolute; left: 12%; right: 12%; top: 42px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #1e7a4c, #e3a83a); transform: scaleX(0); transform-origin: left; transition: transform 1.3s cubic-bezier(.2,.75,.25,1) .35s; z-index: 0; }
+          .tj-time.is-in::before, .tj-wrap:not(.tj-anim) .tj-time::before { transform: scaleX(1); }
+          .tj-time li { z-index: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tj-float, .tj-phone.front, .tj-phone.back, .tj-hero-cta .tj-cta, .tj-cta::after { animation: none !important; }
+          .tj-card, .tj-time li, .tj-counters li { transition: none; }
+          .tj-wrap .tj-card:hover, .tj-wrap .tj-time li:hover, .tj-wrap .tj-counters li:hover { transform: none; }
+          .tj-time::before { transform: scaleX(1) !important; transition: none !important; }
+        }
+
+        /* ── phone collage + person cutout ── */
+        .tj-pocket { position: relative; padding: 56px 16px 36px; overflow: hidden; background: radial-gradient(1200px 500px at 80% 40%, #eef7f1 0%, #fff 65%); border-top: 1px solid #e3ebe6; }
+        .tj-pocket-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
+        .tj-pocket-copy h2 { font-size: 30px; font-weight: 800; color: #0b1712; margin: 6px 0 10px; letter-spacing: -.01em; line-height: 1.15; }
+        .tj-pocket-copy > p { margin: 0 0 18px; font-size: 15.5px; color: #475569; line-height: 1.6; }
+        .tj-pocket-copy ul { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+        .tj-pocket-copy li { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #26392f; }
+        .tj-pocket-copy li::before { content: none; }
+        .tj-pocket-copy li i { width: 30px; height: 30px; border-radius: 9px; background: #e8f5ee; color: #1e7a4c; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .tj-pocket-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .tj-pocket-art { position: relative; height: 560px; }
+        .tj-arch { position: absolute; left: 4%; bottom: 0; width: 46%; height: 82%; border-radius: 999px 999px 28px 28px; background: linear-gradient(170deg, #1e7a4c 0%, #14532d 100%); box-shadow: inset 0 0 0 6px rgba(236,199,125,.35); }
+        .tj-arch::after { content: ""; position: absolute; inset: 14px; border-radius: inherit; border: 1.5px dashed rgba(236,199,125,.45); }
+        .tj-person { position: absolute; left: -2%; bottom: 0; width: 56%; height: auto; max-height: 100%; object-fit: contain; object-position: bottom; z-index: 2; filter: drop-shadow(0 20px 30px rgba(20,83,45,.25));
+          /* the photo ends at the waist — fade the last bit instead of a hard cut line */
+          -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
+        .tj-phone { position: absolute; margin: 0; padding: 9px; border-radius: 34px; background: #0b1712; box-shadow: 0 30px 60px -24px rgba(11,23,18,.55), inset 0 0 0 2px #2a3a32; }
+        .tj-phone-scr { display: block; border-radius: 26px; overflow: hidden; background: #fff; }
+        .tj-phone-scr img { display: block; width: 100%; height: auto; }
+        .tj-phone.front { width: 250px; right: 12%; top: 26px; z-index: 3; transform: rotate(4deg); }
+        .tj-phone.back { width: 220px; right: -2%; top: 86px; z-index: 1; transform: rotate(10deg); opacity: .96; }
+        .tj-float { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px; background: #fff; border: 1px solid #e3ebe6; box-shadow: 0 18px 36px -18px rgba(20,83,45,.45); white-space: nowrap; }
+        .tj-float > i { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #e8f5ee; color: #1e7a4c; font-size: 16px; }
+        .tj-float b { display: block; font-size: 13.5px; color: #0b1712; }
+        .tj-float small { display: block; font-size: 11.5px; color: #64748b; }
+        .tj-float.a { left: 34%; top: 8px; }
+        .tj-float.b { right: 0; bottom: 70px; }
+        .tj-float.c { left: 30%; bottom: 22px; }
+        .tj-float.c > i { background: #fdf3dc; color: #b7791f; }
+        .tj-pocket-note { max-width: 1100px; margin: 10px auto 0; text-align: right; font-size: 11.5px; color: #94a3b8; }
+        @media (max-width: 991px) {
+          .tj-pocket-in { grid-template-columns: 1fr; }
+          .tj-pocket-art { height: 520px; max-width: 560px; width: 100%; margin: 0 auto; }
+        }
+        @media (max-width: 575px) {
+          .tj-pocket { padding: 36px 14px 24px; }
+          .tj-pocket-copy h2 { font-size: 24px; }
+          .tj-pocket-art { height: 420px; }
+          .tj-person { width: 58%; left: -4%; }
+          .tj-arch { width: 50%; left: 0; }
+          .tj-phone { padding: 6px; border-radius: 26px; } .tj-phone-scr { border-radius: 21px; }
+          .tj-phone.front { width: 168px; right: 4%; top: 30px; }
+          .tj-phone.back { width: 140px; right: -10%; top: 80px; }
+          .tj-float { padding: 7px 10px 7px 7px; gap: 7px; } .tj-float > i { width: 28px; height: 28px; font-size: 13px; }
+          .tj-float b { font-size: 12px; } .tj-float small { font-size: 10.5px; }
+          .tj-float.a { left: 26%; top: 0; } .tj-float.b { display: none; } .tj-float.c { left: 24%; bottom: 10px; }
+          .tj-pocket-ctas .tj-cta { width: 100%; }
+        }
+        .tj-hero-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .tj-hero-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 800; color: #14532d !important; text-decoration: underline !important; text-underline-offset: 3px; }
+        @media (min-width: 1024px) { .tj-hero-cta { justify-content: center; } }
+        /* the form card overlaps the hero's bottom edge — leave room for the buttons */
+        .phx:has(.tj-hero-cta) { padding-bottom: 96px; }
+        @media (max-width: 640px) { .tj-hero-cta { gap: 12px; } .tj-hero-cta .tj-cta { width: 100%; } .phx:has(.tj-hero-cta) { padding-bottom: 80px; } }
+        @media (prefers-reduced-motion: reduce) { .tj-cta, .tr-next, .tj-card { transition: none; } }
       ` }} />
 
       <MyNavbar />
       <PhotoHero
         images={["/assets/img/hero/in-consultation-1920.webp", "/assets/img/hero/in-therapy-session-1920.webp", "/assets/img/hero/in-calm-room-1920.webp"]}
-        pill={<><i className="feather-award" aria-hidden="true" /> Be a preferred therapist</>}
-        title={<>Build your practice — <span>list yourself on CYT</span></>}
-        lead="Reach clients looking for support, show your specialisations, and offer online or in-person sessions."
-        stats={[{ value: sessionsText(ps), label: "sessions booked" }, { value: "Verified", label: "profiles only" }, { value: "5 min", label: "to apply" }]}
+        pill={<><i className="feather-award" aria-hidden="true" /> For psychologists &amp; counsellors</>}
+        title={<>Get booked by new clients — <span>keep up to 93%</span></>}
+        lead="A verified profile, online and in-person bookings, and payments handled for you. Apply free in 5 minutes — pay for your listing only after you're approved."
+        stats={[{ value: sessionsText(ps), label: "sessions booked" }, { value: "70%+", label: "of every fee" }, { value: "5 min", label: "to apply" }]}
+        action={!submitted && !otpStep ? (
+          <div className="tj-hero-cta">
+            <button type="button" className="tj-cta" onClick={applyNow}>Start your application <i className="feather-arrow-right" aria-hidden="true" /></button>
+            <a href="#tj-calc-h" className="tj-hero-link"><i className="feather-trending-up" aria-hidden="true" /> See what you could earn</a>
+          </div>
+        ) : null}
       />
 
       {/* Full-bleed white backdrop — Footer.js forces <body> dark site-wide,
           so without this the margins around the container (and the gap
           before Footer actually starts) would show that dark green through. */}
       <div style={{ background: "#fff" }}>
-      <div className="container" style={{ paddingTop: 0, paddingBottom: isMobile ? 32 : 48 }}>
+      <div className="tj-box" style={{ paddingTop: 0, paddingBottom: isMobile ? 32 : 48 }}>
         {checkedStage && !submitted && (
-          <div className="phx-overlap tr-journey-lift" style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div className="phx-overlap tr-journey-lift">
             <JourneySteps current={checkedStage ? (STAGE_TO_STEP[checkedStage] ?? (submitted ? 1 : 0)) : (submitted ? 1 : 0)} isMobile={isMobile} />
           </div>
         )}
         {submitted ? (
-          <div className="phx-overlap" style={{ background: "#fff", borderRadius: 24, border: "1px solid #e3ebe6", boxShadow: "0 30px 60px -30px rgba(20,83,45,.35)", maxWidth: 1100, margin: "0 auto" }}>
-            <SuccessScreen name={form.name} email={registeredEmail} />
+          <div className="phx-overlap" style={{ background: "#fff", borderRadius: 24, border: "1px solid #e3ebe6", boxShadow: "0 30px 60px -30px rgba(20,83,45,.35)" }}>
+            <SuccessScreen name={form.name} email={registeredEmail} plan={form.preferredPlan} />
           </div>
         ) : otpStep ? (
           /* ── OTP VERIFICATION ── */
-          <div className={checkedStage ? "" : "phx-overlap"} style={{ maxWidth: 480, margin: "0 auto" }}>
-            <div className="af-doc">
-              <div className="af-titlebar">
-                <p className="af-titlebar-eyebrow">Choose Your Therapist</p>
-                <h1 className="af-titlebar-title">Verify Your Email</h1>
-                <p className="af-titlebar-sub">Final step to complete your registration</p>
+          <div className={checkedStage ? "" : "phx-overlap"}>
+            <div className="tr-otp-card">
+              <div className="tr-otp-top">
+                <small>Last step</small>
+                <h1>Verify your email</h1>
+                <p>Confirm it&rsquo;s you and your application goes to our team.</p>
               </div>
-              <div style={{ padding: "26px 28px" }}>
-                <div style={{ textAlign: "center", marginBottom: 20 }}>
-                  <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#f0fdf4", border: "2px solid #bbf7d0", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
-                    <i className="feather-mail" style={{ fontSize: 22, color: "#14532d" }}></i>
-                  </div>
-                  <p style={{ fontSize: 13, color: "#64748b", margin: 0, lineHeight: 1.6 }}>
-                    We've sent a 6-digit code to<br />
-                    <strong style={{ color: "#14532d" }}>{registeredEmail}</strong>
-                  </p>
-                </div>
-
-                <div style={{ background: "#f8fafc", border: "1px solid #dbe3df", borderRadius: 3, padding: "18px 14px", marginBottom: 16 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "1px", textAlign: "center", margin: "0 0 12px" }}>Enter Verification Code</p>
-                  <input
-                    type="text" inputMode="numeric" placeholder="• • • • • •"
-                    value={otp} onChange={(e) => handleOtpChange(e.target.value)} maxLength={6}
-                    style={{
-                      width: "100%", padding: 14, border: "1.5px solid #cbd5c9", borderRadius: 3,
-                      fontSize: isMobile ? 24 : 28, fontWeight: 800, letterSpacing: isMobile ? 10 : 14, textAlign: "center",
-                      boxSizing: "border-box", outline: "none", color: "#111827", background: "#fff", fontFamily: "inherit",
-                    }}
-                  />
-                </div>
-
-                {otpError && <p style={{ color: "#dc2626", fontSize: 13, marginBottom: 8, textAlign: "center", fontWeight: 600 }}>{otpError}</p>}
-                {resendMsg && <p style={{ color: "#1e7a4c", fontSize: 13, marginBottom: 8, textAlign: "center", fontWeight: 600 }}>{resendMsg}</p>}
-
-                <button onClick={verifyOtp} disabled={loading}
-                  style={{ width: "100%", padding: "14px", borderRadius: 3, border: "none", background: "linear-gradient(135deg,#1b5e20,#1e7a4c)", color: "#fff", fontSize: 14, fontWeight: 800, cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+              <div className="tr-otp-body">
+                <p className="tr-otp-to">We sent a 6-digit code to <b>{registeredEmail}</b>. It may take a minute — check Spam or Promotions too.</p>
+                {/* the same 6-box code input as sign-in (paste / autofill friendly); a full code submits itself */}
+                <OtpInput autoFocus value={otp} onChange={handleOtpChange} onComplete={(v) => verifyOtp(v)} disabled={loading} error={Boolean(otpError)} />
+                {otpError && <p className="tr-otp-msg err" role="alert">{otpError}</p>}
+                {resendMsg && !otpError && <p className="tr-otp-msg ok" role="status">{resendMsg}</p>}
+                <button type="button" className="tr-next" onClick={() => verifyOtp()} disabled={loading}>
                   {loading
-                    ? <><span style={{ width: 18, height: 18, border: "2.5px solid rgba(255,255,255,0.3)", borderTopColor: "#fff", borderRadius: "50%", display: "inline-block", animation: "trspin 0.8s linear infinite" }}></span> Verifying...</>
-                    : <><i className="feather-check-circle"></i> Verify &amp; Complete Registration</>}
+                    ? <><span style={{ width: 18, height: 18, border: "2.5px solid rgba(255,255,255,0.3)", borderTopColor: "#fff", borderRadius: "50%", display: "inline-block", animation: "trspin 0.8s linear infinite" }}></span> Verifying…</>
+                    : <>Verify &amp; submit application <i className="feather-arrow-right" /></>}
                 </button>
-
-                <p style={{ textAlign: "center", marginTop: 14, fontSize: 13, color: "#94a3b8" }}>
-                  Didn't receive the code?{" "}
-                  <button onClick={resendOtp} disabled={resendLoading}
-                    style={{ background: "none", border: "none", color: "#1e7a4c", fontWeight: 700, fontSize: 13, cursor: "pointer", padding: 0, opacity: resendLoading ? 0.6 : 1 }}>
-                    {resendLoading ? "Sending..." : "Resend"}
+                <p className="tr-otp-resend">
+                  Didn&rsquo;t get the code?{" "}
+                  <button type="button" onClick={resendOtp} disabled={resendLoading || resendIn > 0}>
+                    {resendLoading ? "Sending…" : resendIn > 0 ? `Resend in ${resendIn}s` : "Resend code"}
                   </button>
                 </p>
               </div>
@@ -853,6 +1409,7 @@ export default function TherapistRegistration() {
           <div className={`trs-shell ${checkedStage ? "" : "phx-overlap"}`}>
           <aside className="trs-side" aria-label="Why join Choose Your Therapist">
             <div className="trs-side-in">
+              <span className="trs-side-tag"><i className="feather-award" aria-hidden="true" /> For therapists</span>
               <h2 className="trs-h">Grow your practice with CYT</h2>
               <p className="trs-sub">Join verified psychologists and psychiatrists reaching clients across India.</p>
               <StatusCheckLink onResult={(data) => setCheckedStage(data?.stage || null)} />
@@ -860,19 +1417,14 @@ export default function TherapistRegistration() {
                 {["A verified profile in our therapist directory", "Clients book you online or in person", "Bookings, reminders and payments handled for you"]
                   .map((x) => <li key={x}><i className="feather-check" aria-hidden="true" /> {x}</li>)}
               </ul>
-              <ShareLadder compact />
-              <div className="trs-box">
-                <b>Keep these ready</b>
-                <span><i className="feather-file-text" aria-hidden="true" /> Resume / CV (PDF or DOC)</span>
-                <span><i className="feather-award" aria-hidden="true" /> Degree or diploma certificate</span>
-                <span><i className="feather-credit-card" aria-hidden="true" /> Aadhaar, PAN or another photo ID</span>
-              </div>
-              <div className="trs-help">
-                <span><i className="feather-clock" aria-hidden="true" /> Takes about 5 minutes</span>
-                <span><i className="feather-save" aria-hidden="true" /> Progress is saved on this device — finish later anytime</span>
-                <span><i className="feather-phone" aria-hidden="true" /> Need help? <a href="tel:+918077757951">+91 80777 57951</a></span>
-              </div>
-              <RegistrationsRow />
+              {/* the full share ladder was ~500px tall beside a ~480px step-1 form — a big white gap. Folded now;
+                  the documents list lives in "Who can join" under the form. */}
+              <details className="trs-share-d">
+                <summary><span><b>You keep 70% → up to 93%</b><small>See how your share grows</small></span><i className="feather-chevron-down" aria-hidden="true" /></summary>
+                <ShareLadder compact />
+              </details>
+              {/* "takes 5 min / saved / help" and the registration badges moved under the form (2026-12-02) —
+                  this column was ~280px taller than the step-1 form, leaving white space on the right */}
             </div>
           </aside>
           <div className="trs-main" style={{
@@ -969,10 +1521,10 @@ export default function TherapistRegistration() {
               </div>
             ) : (
               /* ── MAIN FORM: 3 short steps ── */
-              <form ref={formTopRef} noValidate onSubmit={(e) => { e.preventDefault(); if (step < 4) goNext(); else handleReview(e); }}>
+              <form ref={formTopRef} noValidate onSubmit={(e) => { e.preventDefault(); if (step < STEP_COUNT) goNext(); else handleReview(e); }}>
 
                 {/* step progress */}
-                <div className="tr-steps" aria-label={`Step ${step} of 4`}>
+                <div className="tr-steps" aria-label={`Step ${step} of ${STEP_COUNT}`}>
                   {FORM_STEPS.map((st, i) => {
                     const n = i + 1;
                     const state = n < step ? "done" : n === step ? "on" : "";
@@ -984,12 +1536,13 @@ export default function TherapistRegistration() {
                     );
                   })}
                 </div>
-                <div className="tr-bar"><i style={{ width: `${(step / 3) * 100}%` }} /></div>
+                {/* was step / 3 with four steps — the bar was full on step 3 and overflowed on step 4 */}
+                <div className="tr-bar"><i style={{ width: `${(step / STEP_COUNT) * 100}%` }} /></div>
 
-                {draftRestored && step === 1 && (
+                {draftRestored && (
                   <div className="tr-note">
                     <i className="feather-rotate-ccw" />
-                    <span>We restored the details you filled in last time.</span>
+                    <span>Welcome back — we kept what you filled in last time.</span>
                     <button type="button" onClick={startOver}>Start over</button>
                   </div>
                 )}
@@ -1001,10 +1554,11 @@ export default function TherapistRegistration() {
                 )}
 
                 {/* ── Step 1: details ── */}
-                {step === 2 && (
+                {stepKey(step) === "details" && (
                   <>
                     <div className="section-card">
-                      <div style={sectionHead}><span style={sectionNum}>02</span> Your details</div>
+                      <div style={sectionHead}><span style={sectionNum}>1</span> Your details</div>
+                      <p className="pk-intro">Applying is free and takes about 5 minutes. <b>Nothing is charged until you&rsquo;re approved.</b></p>
                       <div style={gridTwo}>
                         <div style={fieldWrap}>
                           <label style={labelStyle} htmlFor="tr-name">Full Name <span className="req">*</span></label>
@@ -1016,9 +1570,11 @@ export default function TherapistRegistration() {
                         </div>
                       </div>
                       <div style={{ ...fieldWrap, marginBottom: 0 }}>
-                        <label style={labelStyle} htmlFor="tr-phone">Phone Number <span className="req">*</span></label>
-                        <input id="tr-phone" style={{ ...inputStyle, maxWidth: isMobile ? "100%" : "calc(50% - 9px)" }} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit number"
-                          value={form.phone} onChange={e => set("phone", e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "").slice(0, 10))} />
+                        <label style={labelStyle} htmlFor="tr-phone">Mobile Number <span className="req">*</span></label>
+                        {/* "098765 43210" used to become 0987654321; a pasted "+91 98765 43210" now keeps the right 10 digits too */}
+                        <input id="tr-phone" style={{ ...inputStyle, maxWidth: isMobile ? "100%" : "calc(50% - 9px)" }} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="98765 43210"
+                          value={form.phone} onChange={e => set("phone", cleanPhone(e.target.value))}
+                          onPaste={e => { e.preventDefault(); set("phone", cleanPhone(e.clipboardData.getData("text"))); }} />
                         <p className="tr-hint">We&rsquo;ll send your verification code to your email after you submit.</p>
                       </div>
                     </div>
@@ -1026,9 +1582,9 @@ export default function TherapistRegistration() {
                 )}
 
                 {/* ── Step 2: practice ── */}
-                {step === 3 && (
+                {stepKey(step) === "practice" && (
                   <div className="section-card">
-                    <div style={sectionHead}><span style={sectionNum}>03</span> Your practice</div>
+                    <div style={sectionHead}><span style={sectionNum}>2</span> Your practice</div>
 
                     <div style={fieldWrap}>
                       <label style={labelStyle}>Profile Type <span className="req">*</span></label>
@@ -1117,9 +1673,9 @@ export default function TherapistRegistration() {
                 )}
 
                 {/* ── Step 3: documents ── */}
-                {step === 4 && (
+                {stepKey(step) === "documents" && (
                   <div className="section-card">
-                    <div style={sectionHead}><span style={sectionNum}>04</span> Verification documents</div>
+                    <div style={sectionHead}><span style={sectionNum}>3</span> Verification documents</div>
                     <p style={{ fontSize: 13, color: "#64748b", marginTop: -8, marginBottom: 18 }}>
                       We verify every therapist before listing them. Clear photos or PDFs work best — each file up to {MAX_FILE_MB}MB.
                     </p>
@@ -1203,30 +1759,16 @@ export default function TherapistRegistration() {
                       {fileErrors.idCardFile && <p className="tr-file-err">{fileErrors.idCardFile}</p>}
                     </div>
 
-                    {/* Terms */}
-                    <label style={{ display: "flex", gap: 12, alignItems: "flex-start", cursor: "pointer", marginTop: 6, padding: "14px 16px", borderRadius: 10, border: `1.5px solid ${form.agreeTerms ? "#86efac" : "#cbd5c9"}`, background: form.agreeTerms ? "#f0fdf4" : "#fafafa", transition: "all 0.2s" }}>
-                      <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ position: "absolute", opacity: 0, width: 1, height: 1 }} />
-                      <div style={{ width: 20, height: 20, borderRadius: 6, flexShrink: 0, marginTop: 1, border: `2px solid ${form.agreeTerms ? "#1e7a4c" : "#cbd5e1"}`, background: form.agreeTerms ? "#1e7a4c" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.15s" }}>
-                        {form.agreeTerms && <i className="feather-check" style={{ fontSize: 12, color: "#fff" }}></i>}
-                      </div>
-                      <span style={{ fontSize: 12.5, color: form.agreeTerms ? "#14532d" : "#475569", lineHeight: 1.7, fontWeight: form.agreeTerms ? 600 : 400 }}>
-                        I agree to the{" "}
-                        <Link href="/terms-conditions" style={{ color: "#1e7a4c", fontWeight: 700 }}>Terms &amp; Conditions</Link>{" "}
-                        and{" "}
-                        <Link href="/privacy-policy" style={{ color: "#1e7a4c", fontWeight: 700 }}>Privacy Policy</Link>,
-                        and confirm that the information and documents are accurate and mine.
-                      </span>
-                    </label>
-                    <p className="tr-hint" style={{ marginTop: 12 }}>
-                      <i className="feather-info" /> Applications are reviewed within 1–2 business days. You&rsquo;ll hear back by email and phone.
+                    <p className="tr-hint" style={{ marginTop: 4 }}>
+                      <i className="feather-lock" /> Your documents are only used to verify you — never shown on your profile.
                     </p>
                   </div>
                 )}
 
-                {/* ── Step 4: package ── */}
-                {step === 1 && (
+                {/* ── Step 4: package — last, once they've put the work in ── */}
+                {stepKey(step) === "package" && (
                   <div className="section-card">
-                    <div style={sectionHead}><span style={sectionNum}>01</span> Choose a package for your profile</div>
+                    <div style={sectionHead}><span style={sectionNum}>4</span> Choose a package for your profile</div>
                     <p className="pk-intro">Pick how long you&rsquo;d like your profile listed. <b>You pay only after your profile is approved</b> — nothing is charged now.</p>
                     <div className="pk-grid" role="radiogroup" aria-label="Packages">
                       {PACKAGES.map((pk) => {
@@ -1245,12 +1787,32 @@ export default function TherapistRegistration() {
                       })}
                     </div>
 
+                    {(() => {
+                      const pk = PACKAGES.find((x) => x.id === form.preferredPlan) || PACKAGES.find((x) => x.tag === "Best value") || PACKAGES[0];
+                      const perMonth = pkPerMonth(pk);
+                      const perSession = calcFee * START_SHARE;
+                      const n = Math.max(1, Math.ceil(perMonth / perSession));
+                      return (
+                        <p className="pk-payback">
+                          <i className="feather-zap" aria-hidden="true" />
+                          <span>At a {inrN(calcFee)} session fee you keep {inrN(perSession)} a session — the <b>{pk.label}</b> plan ({inrN(perMonth)}/month) is covered by <b>{n} session{n > 1 ? "s" : ""} a month</b>. <a href="#tj-calc-h" className="pk-check-link">Try your own fee</a></span>
+                        </p>
+                      );
+                    })()}
+
                     {/* "How it works" and the share levels live on /therapist-how-it-works now (linked in the agreement below) —
                         step 1 shows just the packages, the agreement and Continue (2026-11-16) */}
                     <label className={`pk-check ${form.planTerms ? "on" : ""}`}>
                       <input type="checkbox" checked={form.planTerms} onChange={(e) => set("planTerms", e.target.checked)} />
                       <span>Yes, I have read <a href="/therapist-how-it-works" target="_blank" rel="noopener" className="pk-check-link">How it works</a> and I accept the terms — the <b>website listing charge</b> and the <b>70:30 split for every booking</b>.</span>
                     </label>
+                    <label className={`pk-check ${form.agreeTerms ? "on" : ""}`}>
+                      <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} />
+                      <span>I agree to the <Link href="/terms-conditions" target="_blank" className="pk-check-link">Terms &amp; Conditions</Link> and <Link href="/privacy-policy" target="_blank" className="pk-check-link">Privacy Policy</Link>, and confirm the information and documents are accurate and mine.</span>
+                    </label>
+                    <p className="tr-hint" style={{ marginTop: 12 }}>
+                      <i className="feather-info" /> Applications are reviewed within 1–2 business days. You&rsquo;ll hear back by email and phone.
+                    </p>
                   </div>
                 )}
 
@@ -1264,8 +1826,8 @@ export default function TherapistRegistration() {
                   <button type="submit" className="tr-next" disabled={loading}>
                     {loading ? (
                       <><span style={{ width: 18, height: 18, border: "2.5px solid rgba(255,255,255,0.3)", borderTopColor: "#fff", borderRadius: "50%", display: "inline-block", animation: "trspin 0.8s linear infinite" }}></span> Checking…</>
-                    ) : step < 4 ? (
-                      <>Continue <i className="feather-arrow-right" /></>
+                    ) : step < STEP_COUNT ? (
+                      <>{FORM_STEPS[step] ? `Continue to ${FORM_STEPS[step].label.toLowerCase()}` : "Continue"} <i className="feather-arrow-right" /></>
                     ) : (
                       <><i className="feather-eye" /> Review Application</>
                     )}
@@ -1273,17 +1835,40 @@ export default function TherapistRegistration() {
                 </div>
 
                 <div style={{ textAlign: "center", marginTop: 20, paddingTop: 16, borderTop: "1px solid #f1f5f9" }}>
-                  <Link href="/login" style={{ fontSize: 13, color: "#64748b", textDecoration: "none", fontWeight: 600 }}>
-                    Already have an account? <span style={{ color: "#1e7a4c" }}>Login here</span>
+                  {/* opened the client sign-in before — therapists land on their own wording now */}
+                  <Link href="/login?as=therapist" style={{ fontSize: 13, color: "#64748b", textDecoration: "none", fontWeight: 600 }}>
+                    Already listed on CYT? <span style={{ color: "#1e7a4c" }}>Sign in to your practice</span>
                   </Link>
                 </div>
               </form>
+            )}
+            {!reviewing && (
+              <>
+                <ul className="trs-trust" aria-label="About applying">
+                  <li><i className="feather-clock" aria-hidden="true" /> About 5 minutes</li>
+                  <li><i className="feather-save" aria-hidden="true" /> Saved on this device</li>
+                  <li><i className="feather-phone" aria-hidden="true" /> Help: <a href="tel:+918077757951">+91 80777 57951</a></li>
+                </ul>
+                <div className="trs-reg-main"><RegistrationsRow /></div>
+              </>
             )}
           </div>
           </div>
         )}
       </div>
       </div>
+
+      {/* earnings example + everything else a therapist wants to know before applying */}
+      {!submitted && !otpStep && (
+        <div className="tj-wrap" ref={infoRef}>
+          <CounterBand ps={ps} />
+          <div className="tj-box">
+            <EarningsCalc fee={calcFee} setFee={setCalcFee} perWeek={calcWeek} setPerWeek={setCalcWeek} onApply={applyNow} />
+          </div>
+          <PocketCollage onApply={applyNow} />
+          <JoinInfo onApply={applyNow} />
+        </div>
+      )}
 
       {/* the questions on a full-width light band — on the dark page colour they looked like part of the footer */}
       <div className="trs-faq" style={{ background: "#f6faf7", borderTop: "1px solid #e3ebe6", padding: "18px 0 30px" }}>
