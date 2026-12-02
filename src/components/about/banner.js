@@ -80,7 +80,7 @@ export default function AboutUsBanner() {
               <span>Our Story &amp; Vision</span>
             </div>
             <h1 className="ab-title">
-              Find the <span className="ab-accent">Right Therapist</span> in India — Online or In-Person in Noida
+              Find the <span className="ab-accent">Right Psychologist</span> in India — Online or In-Person in Noida
             </h1>
             <p className="ab-subtitle">
               Founded in 2020, Choose Your Therapist connects individuals across India with

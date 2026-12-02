@@ -45,7 +45,8 @@ export default function LocalLandingPage({ ncrCards = [] }) {
   return (
     <div style={{ overflowX: 'hidden', width: '100%' }}>
       <Head>
-        <title>Not Sure Which Therapist? Free Call Back – Delhi NCR & Online | CYT</title>
+        {/* the URL says "psychologist in Noida/Delhi" — the title now does too (it had no "psychologist" at all) */}
+        <title>Psychologist in Noida &amp; Delhi NCR — Free Call-Back | CYT</title>
         <meta name="description" content="Not sure which therapist is right for you? Share a few details and our team calls you back to match you with a verified psychologist across Delhi NCR or online." />
         <meta name="keywords" content="find a therapist Delhi NCR, help choosing a therapist, therapist matching, psychologist call back, online therapist India, therapist near me Delhi NCR" />
         
@@ -124,7 +125,7 @@ export default function LocalLandingPage({ ncrCards = [] }) {
             <div className="row align-items-center">
               <div className="col-lg-7" style={{ textAlign: 'left' }}>
                 <h1 style={{ fontSize: '4.8rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.1, marginBottom: '24px', textShadow: '0 2px 10px rgba(0,0,0,0.3)' }}>
-                  Not sure which therapist? <br/> <span style={{ color: '#4ade80' }}>We'll help you choose</span>
+                  Psychologist in Noida &amp; Delhi? <br/> <span style={{ color: '#4ade80' }}>We'll help you choose</span>
                 </h1>
                 <p style={{ fontSize: '1.8rem', color: 'rgba(255, 255, 255, 0.95)', marginBottom: '40px', maxWidth: '800px', fontWeight: 500, lineHeight: 1.6 }}>
                   Tell us what you're going through and our team calls you back with a verified psychologist who fits — in person across Delhi NCR, or online from anywhere.

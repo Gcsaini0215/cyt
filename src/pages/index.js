@@ -3,6 +3,7 @@ import Head from "next/head";
 import dynamic from "next/dynamic";
 import Footer from "../components/footer";
 import Banner from "../components/home/banner";
+import SeasonalNote from "../components/global/seasonal-note";
 import MyNavbar from "../components/navbar";
 
 const Specializations = dynamic(() => import("../components/home/specializations"), { ssr: true });
@@ -489,6 +490,11 @@ export default function HomePage({ initialBanner = [], initialTop = [], stats = 
         <div className="ptr" ref={ptrRef} aria-hidden="true" dangerouslySetInnerHTML={{ __html: PTR_ICON }} />
         {/* Homepage Sections */}
         <Banner topTherapists={bannerTherapists} stats={stats} />
+        {/* what's on people's minds this time of year (changes by month — utils/seasonal.js) */}
+        {/* full-width white band: the page body is dark here, and the next section starts white */}
+        <div style={{ background: "#fff" }}>
+          <div className="container" style={{ paddingTop: 26, paddingBottom: 4 }}><SeasonalNote variant="card" /></div>
+        </div>
         <Specializations stats={concerns} />
         <TopTherapists people={people} visitorState={userState} total={stats?.count || people.length} />
         <FeelBetter stats={concerns?.bySlug} week={concerns?.week} people={people} />

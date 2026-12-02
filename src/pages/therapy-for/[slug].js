@@ -16,8 +16,20 @@ import { PLACES, placePath } from "../../utils/places";
 import { siteCardUrl } from "../../utils/og-urls";
 import { concernHinglishFaqs } from "../../utils/hinglish-faqs";
 
+// The concern as people search for it after "psychologist for …" — the short directory labels
+// ("Relationships", "Parenting & child") read oddly in a title
+const SEO_LABEL = {
+  relationships: "Relationship & Couple Problems",
+  "work-stress-burnout": "Work Stress & Burnout",
+  "trauma-ptsd": "Trauma & PTSD",
+  parenting: "Parenting & Child Problems",
+  anger: "Anger Issues",
+  "self-esteem": "Low Self-Esteem",
+  grief: "Grief & Loss",
+};
+
 // cities / states with the most psychologists, linked from every concern page
-const TOP_PLACES = ["delhi", "uttar-pradesh", "mumbai", "bangalore", "pune", "jaipur", "hyderabad", "chandigarh", "kolkata", "lucknow"];
+const TOP_PLACES =["delhi", "uttar-pradesh", "mumbai", "bangalore", "pune", "jaipur", "hyderabad", "chandigarh", "kolkata", "lucknow"];
 
 const BookingPopup = dynamic(() => import("../../components/global/booking-popup"), { ssr: false });
 
@@ -64,7 +76,10 @@ export default function TherapyFor({ slug, count, minFee, therapists, inPerson =
   const all = `/view-all-therapist?concern=${encodeURIComponent(c.value)}`;
   const label = c.label.toLowerCase();
   const faqs = [...c.faqs, ...concernHinglishFaqs(c)];
-  const title = fitTitle(`${c.title} in India`);
+  // "Psychologist for …" first (2026-12-03): Google Trends India — "psychologist" is searched steadily and far
+  // more than "therapist" (and "relationship counsellor" is ~0), so the title and H1 lead with it
+  const seoLabel = SEO_LABEL[c.slug] || c.label;
+  const title = fitTitle(`Psychologist for ${seoLabel} in India`);
   // the "talk to N psychologists" part first — the concern's intro sentence can be long
   const description = fitDesc(`Talk to ${count ? `${count} verified psychologists` : "verified psychologists"} for ${c.slug === "ocd" ? "OCD" : label} in India${minFee ? `, from ₹${minFee}` : ""} — online or in person. ${c.intro.split(". ")[0]}.`);
   const others = CONCERN_PAGES.filter((x) => x.slug !== c.slug);
@@ -138,7 +153,7 @@ export default function TherapyFor({ slug, count, minFee, therapists, inPerson =
               <span aria-current="page">{c.label}</span>
             </nav>
             <p className="tf-eyebrow">Verified psychologists · online &amp; in person</p>
-            <h1 id="tf-h1">Therapy for <span>{c.label}</span></h1>
+            <h1 id="tf-h1">Psychologist for <span>{seoLabel}</span></h1>
             <p className="tf-sub">{c.intro}</p>
             <ul className="tf-facts">
               {count > 0 && <li><b>{count}</b> verified psychologists</li>}

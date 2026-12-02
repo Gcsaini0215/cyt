@@ -42,6 +42,7 @@ function CountUp({ value, prefix = "", suffix = "" }) {
 import { CONCERN_PAGES, concernPath } from "../../utils/concerns";
 import dynamic from "next/dynamic";
 import LeadCard from "../global/lead-card";
+import SeasonalNote from "../global/seasonal-note";
 import { profilePath } from "../../utils/therapist-slug";
 import { cleanName, cityOf } from "../../utils/related-therapists";
 import MobileActionBar from "../global/mobile-action-bar";
@@ -564,6 +565,9 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
               <button type="button" className="vat-clear" onClick={resetFilters}>Clear all</button>
             </div>
           )}
+
+          {/* this season's note (only on the plain directory, not on filtered views or the client portal) */}
+          {!embedded && activeChips.length === 0 && <SeasonalNote variant="slim" />}
 
           {/* quick one-tap filters */}
           {!embedded && quick.length > 0 && (
