@@ -1,6 +1,6 @@
 import { profilePath } from "../../utils/therapist-slug";
 import { cleanName } from "../../utils/related-therapists";
-import { therapistPhotoUrl, therapistCardUrl } from "../../utils/og-urls";
+import { therapistPhotoUrl } from "../../utils/og-urls";
 
 const THERAPIST_API = "https://api.chooseyourtherapist.in/api/get-therapists-profile";
 const BASE_URL = "https://www.chooseyourtherapist.in";
@@ -25,9 +25,10 @@ export default async function handler(req, res) {
     const urls = therapists
       .filter((t) => t._id)
       .map((t) => {
-        // our own-domain copies: the raw uploads can have spaces in the file name (an invalid URL)
+        // our own-domain copy: the raw uploads can have spaces in the file name (an invalid URL).
+        // ONE image per profile — the therapist's own photo, the same URL as on the page and in the schema.
+        // The 1200x630 share card (og:image) is not listed (2026-12-03): 59 profiles = 59 photos.
         const photo = therapistPhotoUrl(t);
-        const card = therapistCardUrl(t);
         const name = cleanName(t);
         return `
   <url>
@@ -38,10 +39,6 @@ export default async function handler(req, res) {
     <image:image>
       <image:loc>${esc(photo)}</image:loc>
       <image:title>${esc(`${name} — ${t.profile_type || "Psychologist"}`)}</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>${esc(card)}</image:loc>
-      <image:title>${esc(`${name}, ${t.profile_type || "Psychologist"} — Choose Your Therapist`)}</image:title>
     </image:image>` : ""}
   </url>`;
       })
