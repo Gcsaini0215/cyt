@@ -18,8 +18,20 @@ const version = (t) => {
   return v ? `?v=${Math.floor(v / 1000)}` : "";
 };
 
-// square 800x800 photo on our own domain (schema "image", image sitemap)
-export const therapistPhotoUrl = (t) => (uploadUrl(t) && therapistSlug(t) ? `${SITE}/api/therapist-photo/${therapistSlug(t)}.jpg${version(t)}` : null);
+// The photo's version comes from the uploaded file's own name (a new upload = a new uuid name), not from
+// updatedAt: the sitemap's therapist list has no user.updatedAt while the profile page does, so the same
+// photo got two different ?v= URLs (page vs image sitemap) and a new one on every profile edit (2026-12-02).
+const photoVersion = (t) => {
+  const p = String(t?.user?.profile || t?.image || "");
+  if (!p || p === "null") return "";
+  let h = 0;
+  for (let i = 0; i < p.length; i += 1) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+  return `?v=${h.toString(36)}`;
+};
+
+// square 800x800 photo on our own domain — the profile's main <img>, schema "image" and the image sitemap
+// all use this one URL, so Google sees the same photo on the page and in the sitemap
+export const therapistPhotoUrl = (t) => (uploadUrl(t) && therapistSlug(t) ? `${SITE}/api/therapist-photo/${therapistSlug(t)}.jpg${photoVersion(t)}` : null);
 // 1200x630 card: photo, name, role, city, rating (og:image)
 export const therapistCardUrl = (t) => (therapistSlug(t) ? `${SITE}/api/og/therapist/${therapistSlug(t)}.jpg${version(t)}` : null);
 // 1200x630 card with real therapist photos — page: home | directory | city | concern | noida

@@ -14,6 +14,7 @@ import StarHalfIcon from "@mui/icons-material/StarHalf";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import VerifiedRounded from "@mui/icons-material/VerifiedRounded";
 import ImageTag from "../../utils/image-tag";
+import { therapistPhotoUrl } from "../../utils/og-urls";
 import { getDecodedToken } from "../../utils/jwt";
 import { Facebook, Twitter, Linkedin, Link as LinkIcon, MessageCircle, Share2 } from "lucide-react";
 import ConsultationForm from "../home/consultation-form";
@@ -382,9 +383,17 @@ export default function ProfileHeader({ pageData, favrioutes }) {
               border: "1px solid #e3e8e4", boxShadow: "0 4px 16px rgba(15,61,36,0.10)",
               position: "relative",
             }}>
+              {/* The photo Google should index (2026-12-02): the same clean URL on our own domain that the image
+                  sitemap and the schema "image" use — /api/therapist-photo/<slug>.jpg (square, cached). It used to be
+                  the raw upload on api.chooseyourtherapist.in with spaces in the file name ("WhatsApp Image … .jpg"),
+                  so the photo on the page and the one in the sitemap never matched and the profile showed no image
+                  in Google. It's the main picture above the fold: load it now, not lazily. */}
               <ImageTag
-                alt={pageData.user.name}
-                src={`${imagePath}/${pageData.user.profile}`}
+                alt={`${pageData.user.name}${pageData.profile_type ? `, ${pageData.profile_type}` : ""}${pageData.state ? ` in ${pageData.state}` : ""}`}
+                src={therapistPhotoUrl(pageData) || `${imagePath}/${pageData.user.profile}`}
+                loading="eager"
+                width={148}
+                height={148}
                 style={{ objectFit: "cover", borderRadius: 5, width: isMobile ? (isTab ? 112 : 76) : 148, height: isMobile ? (isTab ? 112 : 76) : 148, display: "block" }}
               />
             </div>
