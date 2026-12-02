@@ -32,7 +32,8 @@ function bioLine(raw) {
    to compare. Styles live in CARD_CSS, rendered once by the directory (not once per card).
    highlight: the concern being filtered on — shown first in the expertise chips.
    now: Date.now() once the page has mounted (null during SSR), for "next available". */
-export default function ProfileCardRow({ data, favrioutes, highlight = "", now = null }) {
+// eager: the first card or two on a page — their photo is above the fold, so load it now (the rest stay lazy)
+export default function ProfileCardRow({ data, favrioutes, highlight = "", now = null, eager = false }) {
   const [bookmark, setBookmark] = useState(favrioutes?.includes(data._id) || false);
   const [showBookmark, setShowBookmark] = useState(true);
   // expertise strip only drifts while this card is on screen
@@ -77,7 +78,9 @@ export default function ProfileCardRow({ data, favrioutes, highlight = "", now =
       {/* the photo opens the profile too, but isn't a second link to it — the name and "View Profile"
           already are (SEO audits flag the same profile linked three times per card) */}
       <div className="pcr-photo" role="presentation" style={{ cursor: "pointer" }} onClick={() => router.push(profileHref)}>
-        <ImageTag alt={name} src={thumb(`${imagePath}/${data.user?.profile}`, 256)} srcSet={thumbSet(`${imagePath}/${data.user?.profile}`, 128, 256)} width="124" height="124" />
+        <ImageTag alt={`${name}, ${data.profile_type || "Psychologist"}${data.state ? ` in ${data.state}` : ""}`}
+          src={thumb(`${imagePath}/${data.user?.profile}`, 256)} srcSet={thumbSet(`${imagePath}/${data.user?.profile}`, 128, 256)} width="124" height="124"
+          loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
         {data.priority === 1 && <span className="pcr-badge top" title="Handpicked by the CYT team">★ Top Pick</span>}
         {data.priority === 2 && <span className="pcr-badge ver" title="Documents checked by our team">✓ Verified</span>}
       </div>
@@ -219,6 +222,8 @@ export const CARD_CSS = `
 
 .pcr-bk { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 9px; border: 1.5px solid #e3ebe6; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .pcr-bk:hover, .pcr-bk.on { border-color: #ecd3a3; background: #fffaf0; }
+/* looks 32px, taps like 44px (it measured 32x32 on phones) */
+.pcr-bk::before { content: ""; position: absolute; inset: -6px; }
 
 @media (max-width: 767px) {
   .pcr { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "photo main" "bio bio" "specs specs" "side side"; grid-template-rows: auto; column-gap: 14px; row-gap: 10px; padding: 14px; border-radius: 14px; }

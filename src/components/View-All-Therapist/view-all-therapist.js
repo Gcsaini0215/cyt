@@ -12,8 +12,33 @@ import { ExpList, services } from "../../utils/static-lists";
 import { getDecodedToken } from "../../utils/jwt";
 import { filterTherapists } from "../../utils/filterTherapists";
 import {
-  split, getMinFee, sortTherapists, SORTS, CONCERNS, MODES, PLACE_LINKS, feeBand, directoryFaqs,
+  split, getMinFee, sortTherapists, SORTS, CONCERNS, MODES, PLACE_LINKS, feeBand, directoryFaqs, directoryStats,
 } from "../../utils/therapist-directory";
+
+// count up to the number once it's on screen (server HTML keeps the real number; reduced motion: no count)
+function CountUp({ value, prefix = "", suffix = "" }) {
+  const ref = React.useRef(null);
+  const [n, setN] = React.useState(value);
+  const target = React.useRef(value);
+  target.current = value;
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    setN(0);
+    let raf = 0;
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / 1100); setN(Math.round(target.current * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+  React.useEffect(() => { setN((cur) => (cur === 0 ? cur : value)); }, [value]);
+  return <b ref={ref}>{prefix}{Number(n).toLocaleString("en-IN")}{suffix}</b>;
+}
 import { CONCERN_PAGES, concernPath } from "../../utils/concerns";
 import dynamic from "next/dynamic";
 import LeadCard from "../global/lead-card";
@@ -306,13 +331,29 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
 
   const heading = headingFor(filter);
   const band = React.useMemo(() => feeBand(allData), [allData]);
-  const faqs = directoryFaqs(band);
+  const stats = React.useMemo(() => directoryStats(allData), [allData]);
+  const faqs = directoryFaqs(band, stats);
+
+  // one-tap filters above the list — each is an existing filter/sort, so the URL, chips and SEO rules apply
+  const quick = [
+    { key: "online", label: "Online", icon: "feather-video", on: filter.mode === "online", tap: () => setField("mode", filter.mode === "online" ? "" : "online") },
+    stats.inPerson > 0 && { key: "inperson", label: "In-person", icon: "feather-map-pin", on: filter.mode === "in-person", tap: () => setField("mode", filter.mode === "in-person" ? "" : "in-person") },
+    hasGender && { key: "female", label: "Female therapist", icon: "feather-user", on: filter.gender === "Female", tap: () => setField("gender", filter.gender === "Female" ? "" : "Female") },
+    feeBounds && feeBounds.min < 1000 && { key: "under1k", label: "Under ₹1,000", icon: "feather-tag", on: feeRange === `${feeBounds.min}-1000`, tap: () => setFeeRange(feeRange === `${feeBounds.min}-1000` ? "" : `${feeBounds.min}-1000`) },
+    { key: "soon", label: "Available soonest", icon: "feather-clock", on: sort === "soon", tap: () => setSort(sort === "soon" ? "" : "soon") },
+    { key: "rating", label: "Top rated", icon: "feather-star", on: sort === "rating", tap: () => setSort(sort === "rating" ? "" : "rating") },
+  ].filter(Boolean);
 
   // ── shared bits of markup ──
-  const selects = (cls) => (
+  // the desktop bar fits 7 dropdowns in one row, so its empty-state labels are one word ("Mode", not
+  // "Online or in-person", which was cut to "Online or in-…"); the mobile sheet keeps the full wording
+  const selects = (cls) => {
+    const short = cls === "vat-sel";
+    const L = (full, one) => (short ? one : full);
+    return (
     <>
-      <select name="concern" aria-label="Concern" className={`${cls}${filter.concern ? " on" : ""}`} value={filter.concern} onChange={onSelect}>
-        <option value="">Any concern</option>
+      <select name="concern" aria-label="Concern" title={filter.concern || undefined} className={`${cls}${filter.concern ? " on" : ""}`} value={filter.concern} onChange={onSelect}>
+        <option value="">{L("Any concern", "Concern")}</option>
         <optgroup label="Common">
           {concernOptions.common.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </optgroup>
@@ -320,36 +361,36 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
           {concernOptions.rest.map((v) => <option key={v} value={v}>{v}</option>)}
         </optgroup>
       </select>
-      <select name="profile_type" aria-label="Therapist type" className={`${cls}${filter.profile_type ? " on" : ""}`} value={filter.profile_type} onChange={onSelect}>
-        <option value="">All types</option>
+      <select name="profile_type" aria-label="Therapist type" title={filter.profile_type || undefined} className={`${cls}${filter.profile_type ? " on" : ""}`} value={filter.profile_type} onChange={onSelect}>
+        <option value="">{L("All types", "Type")}</option>
         {typeOptions.map((v) => <option key={v} value={v}>{v}</option>)}
       </select>
       <select name="mode" aria-label="Session mode" className={`${cls}${filter.mode ? " on" : ""}`} value={filter.mode} onChange={onSelect}>
-        <option value="">Online or in-person</option>
+        <option value="">{L("Online or in-person", "Mode")}</option>
         {MODES.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
       </select>
-      <select name="language_spoken" aria-label="Language" className={`${cls}${filter.language_spoken ? " on" : ""}`} value={filter.language_spoken} onChange={onSelect}>
-        <option value="">Any language</option>
+      <select name="language_spoken" aria-label="Language" title={filter.language_spoken || undefined} className={`${cls}${filter.language_spoken ? " on" : ""}`} value={filter.language_spoken} onChange={onSelect}>
+        <option value="">{L("Any language", "Language")}</option>
         {langOptions.map((v) => <option key={v} value={v}>{v}</option>)}
       </select>
       <select name="year_of_exp" aria-label="Experience" className={`${cls}${filter.year_of_exp ? " on" : ""}`} value={filter.year_of_exp} onChange={onSelect}>
-        <option value="">Any experience</option>
+        <option value="">{L("Any experience", "Experience")}</option>
         {expOptions.map((v) => <option key={v} value={v}>{v}</option>)}
       </select>
-      <select name="services" aria-label="Service" className={`${cls}${filter.services ? " on" : ""}`} value={filter.services} onChange={onSelect}>
-        <option value="">Any service</option>
+      <select name="services" aria-label="Service" title={filter.services || undefined} className={`${cls}${filter.services ? " on" : ""}`} value={filter.services} onChange={onSelect}>
+        <option value="">{L("Any service", "Service")}</option>
         {services.map((v) => <option key={v} value={v}>{v}</option>)}
       </select>
       {hasGender && (
         <select name="gender" aria-label="Therapist gender" className={`${cls}${filter.gender ? " on" : ""}`} value={filter.gender} onChange={onSelect}>
-          <option value="">Any gender</option>
+          <option value="">{L("Any gender", "Gender")}</option>
           <option value="Female">Female therapist</option>
           <option value="Male">Male therapist</option>
         </select>
       )}
     </>
   );
-
+  };
   const sortSelect = (cls) => (
     <label className={`vat-sort ${cls}`}>
       <span>Sort</span>
@@ -439,11 +480,21 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
         <div className="container vat-ban-inner">
           <p className="vat-ban-eyebrow">Verified psychologists &amp; therapists across India</p>
           <h1 id="vat-ban-title" className="vat-ban-title">
-            {heading || <>Find the right <span className="vat-gold">therapist</span> for you</>}
+            {heading || <>Find the right <span className="vat-gold">psychologist</span> for you</>}
           </h1>
           <p className="vat-ban-sub">Compare expertise, languages and fees — then book online or in-person.</p>
 
           {searchBlock}
+
+          {/* live numbers, counted from the therapists listed */}
+          {stats.total > 0 && (
+            <ul className="vat-stats" aria-label="The directory in numbers">
+              <li><CountUp value={stats.total} /><span>verified therapists</span></li>
+              {stats.states > 0 && <li><CountUp value={stats.states} /><span>states</span></li>}
+              {stats.languages.length > 0 && <li><CountUp value={stats.languages.length} /><span>languages</span></li>}
+              {band?.min ? <li><CountUp value={band.min} prefix="from ₹" /><span>per session</span></li> : null}
+            </ul>
+          )}
         </div>
       </section>
       )}
@@ -514,6 +565,17 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
             </div>
           )}
 
+          {/* quick one-tap filters */}
+          {!embedded && quick.length > 0 && (
+            <div className="vat-quick" role="group" aria-label="Quick filters">
+              {quick.map((q) => (
+                <button key={q.key} type="button" className={q.on ? "on" : ""} aria-pressed={q.on} onClick={q.tap}>
+                  <i className={q.on ? "feather-check" : q.icon} aria-hidden="true" /> {q.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {loading ? (
             <div className="vat-list">
               {Array.from({ length: 4 }).map((_, i) => (
@@ -541,7 +603,7 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
             <div className="vat-list">
               {shown.map((item, i) => (
                 <React.Fragment key={item._id}>
-                  <ProfileCardRow data={item} favrioutes={favrioutes} highlight={filter.concern} now={now} />
+                  <ProfileCardRow data={item} favrioutes={favrioutes} highlight={filter.concern} now={now} eager={i < 2} />
                   {i === 5 && shown.length > 6 && (
                     <aside className="vat-cta" aria-label="Help choosing a therapist">
                       <div>
@@ -611,6 +673,20 @@ export default function ViewAllTherapist({ initialAllData = [], initialFilters =
               ))}
             </div>
           </section>
+
+          {/* answer-first summary (the page's "speakable" block) — what an AI answer or a voice assistant quotes */}
+          {stats.total > 0 && (
+            <section className="vat-glance" aria-labelledby="vat-glance-h">
+              <h2 id="vat-glance-h">Choose Your Therapist directory, in short</h2>
+              <p className="vat-glance-sum">
+                Choose Your Therapist lists {stats.total} verified psychologists and therapists across {stats.states} Indian state{stats.states === 1 ? "" : "s"},
+                {stats.languages.length ? ` working in ${stats.languages.slice(0, 4).join(", ")}${stats.languages.length > 4 ? " and more" : ""},` : ""} with
+                {" "}{stats.online} offering online sessions and {stats.inPerson} seeing clients in person.
+                {band ? ` Sessions start from ₹${band.min.toLocaleString("en-IN")}; most therapists charge ₹${band.lo.toLocaleString("en-IN")}–₹${band.hi.toLocaleString("en-IN")}.` : ""}
+                {" "}Every therapist's documents are checked by the CYT team, and you book and pay online on their profile.
+              </p>
+            </section>
+          )}
 
           <section className="vat-faq" aria-labelledby="vat-faq-h">
             <h2 id="vat-faq-h">Questions people ask</h2>
@@ -969,4 +1045,40 @@ const CSS = `
   .vat-mob-btn.ghost { display: none; }
   .vat-sort.mob select { max-width: none; }
 }
+
+/* ── 2026-12-03: live numbers in the banner ── */
+.vat-stats { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.vat-stats li { margin: 0; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid #d3e3d9; box-shadow: 0 8px 20px -14px rgba(20,83,45,.35); }
+.vat-stats li::before { content: none; }
+.vat-stats b { font-size: 16px; font-weight: 900; color: #14532d; font-variant-numeric: tabular-nums; }
+.vat-stats span { font-size: 12.5px; color: #4b5d53; }
+@media (min-width: 992px) { .vat-stats { justify-content: center; } }
+@media (max-width: 767px) {
+  /* phones: 4 equal pills on one row, number over label */
+  .vat-stats { flex-wrap: nowrap; gap: 6px; margin-top: 14px; }
+  .vat-stats li { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; gap: 0; padding: 7px 4px; border-radius: 14px; text-align: center; }
+  .vat-stats b { font-size: 14px; white-space: nowrap; } .vat-stats span { font-size: 10px; line-height: 1.2; }
+}
+
+/* ── quick one-tap filters ── */
+.vat-quick { display: flex; gap: 8px; margin: -4px 0 16px; overflow-x: auto; scrollbar-width: none; padding: 2px 1px; }
+.vat-quick::-webkit-scrollbar { display: none; }
+.vat-quick button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #dbe5df; background: #fff; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.vat-quick button i { font-size: 13px; color: #1e7a4c; }
+.vat-quick button:hover { border-color: #9fcdb2; }
+.vat-quick button.on { background: #1e7a4c; border-color: #1e7a4c; color: #fff; }
+.vat-quick button.on i { color: #ecc77d; }
+
+/* ── answer-first summary ── */
+.vat-glance { margin-top: 48px; padding: 22px 24px; border-radius: 18px; background: linear-gradient(160deg, #f6faf7, #eef6f1); border: 1px solid #e3ebe6; border-left: 4px solid #e3a83a; }
+.vat-glance h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; color: #0b1712; }
+.vat-glance-sum { margin: 0; padding: 0; font-size: 15px; line-height: 1.7; color: #26392f; }
+@media (max-width: 767px) { .vat-glance { margin-top: 36px; padding: 18px 16px; } .vat-glance h2 { font-size: 18px; } }
+
+/* ── cards ease in as each batch appears (CSS only: the server HTML stays fully visible) ── */
+@keyframes vatCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.vat-list > * { animation: vatCardIn .45s cubic-bezier(.2,.75,.25,1) both; }
+.vat-list > *:nth-child(2) { animation-delay: 60ms; } .vat-list > *:nth-child(3) { animation-delay: 120ms; }
+.vat-list > *:nth-child(4) { animation-delay: 180ms; } .vat-list > *:nth-child(5) { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) { .vat-list > * { animation: none; } .vat-quick button { transition: none; } }
 `;

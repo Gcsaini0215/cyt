@@ -134,7 +134,31 @@ export const feeBand = (list) => {
 
 const inr = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
-export const directoryFaqs = (band) => [
+// Live numbers for the directory (counters, "at a glance", FAQ) — counted from the therapists actually
+// listed, so nothing on the page is a typed-in figure that goes stale.
+export const directoryStats = (list = []) => {
+  const langs = {}, states = new Set();
+  let online = 0, inPerson = 0, female = 0;
+  list.forEach((t) => {
+    split(t.language_spoken).forEach((l) => { langs[l] = (langs[l] || 0) + 1; });
+    const st = String(t.state || "").trim(); if (st) states.add(st.toLowerCase());
+    const m = sessionModes(t); if (m.online) online += 1; if (m.inPerson) inPerson += 1;
+    if (String(t.user?.gender || "").toLowerCase() === "female") female += 1;
+  });
+  const languages = Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l);
+  return { total: list.length, states: states.size, languages, online, inPerson, female, band: feeBand(list) };
+};
+
+// "Hindi, English, Bengali and 4 more"
+const langText = (langs) => (langs.length <= 3 ? langs.join(", ") : `${langs.slice(0, 3).join(", ")} and ${langs.length - 3} more`);
+
+// The questions people ask before booking — shown at the bottom of the directory and as FAQPage schema.
+// Answer-first (the first sentence stands alone) so search snippets and AI answers can quote it.
+export const directoryFaqs = (band, stats = null) => [
+  ...(stats?.total ? [{
+    q: "How many therapists are listed on Choose Your Therapist?",
+    a: `${stats.total} verified psychologists and therapists are listed right now, across ${stats.states} state${stats.states === 1 ? "" : "s"}${stats.languages.length ? ` and in ${langText(stats.languages)}` : ""}. ${stats.online} offer online sessions and ${stats.inPerson} also see clients in person.`,
+  }] : []),
   {
     q: "How do I choose the right therapist?",
     a: "Start with what you want help with — pick it under “Concern”, or use “Help me choose” and answer three quick questions. Then compare a few profiles: their areas of expertise, languages, experience and fees. If you're still unsure, book a 15-minute call with our team and we'll suggest a good fit.",
@@ -156,6 +180,30 @@ export const directoryFaqs = (band) => [
   {
     q: "Is what I share kept confidential?",
     a: "Yes. Sessions are private between you and your therapist, and we never show your phone number or email on the site.",
+  },
+  {
+    q: "How do I book a session?",
+    a: "Open a therapist's profile, pick a free time from their availability and pay online by UPI, card or netbanking. Sessions are usually 50–60 minutes, online over video or audio call, or in person where the therapist offers it.",
+  },
+  ...(stats?.languages?.length ? [{
+    q: "Which languages can I have therapy in?",
+    a: `Therapists on Choose Your Therapist work in ${langText(stats.languages)}. Choose a language under “Any language” to see only the therapists who speak it.`,
+  }] : []),
+  ...(stats?.female ? [{
+    q: "Can I choose a female therapist?",
+    a: `Yes. ${stats.female} of the listed therapists are women — choose “Female therapist” under the gender filter.`,
+  }] : []),
+  {
+    q: "Can I see a psychologist in person in Noida?",
+    a: "Yes. Choose Your Therapist has its own centre at D-137, Block D, Sector 51, Noida (open every day, 9 AM – 9 PM), and many listed therapists also see clients in person in their own cities — choose “In-person” under Session mode.",
+  },
+  {
+    q: "Can someone help me pick a therapist?",
+    a: "Yes. Tap “Help me choose” and answer three quick questions, book a 15-minute call with our team for ₹99, or WhatsApp us on +91 80777 57951 and we'll suggest two or three therapists who fit.",
+  },
+  {
+    q: "What should I do in a mental-health emergency?",
+    a: "If you or someone else is in danger, call Tele-MANAS on 1800-89-14416 (free, 24×7) or go to the nearest hospital. Booked therapy sessions are not an emergency service.",
   },
 ];
 

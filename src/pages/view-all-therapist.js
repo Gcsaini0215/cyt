@@ -7,11 +7,9 @@ import { fetchData } from "../utils/actions";
 import { getTherapistProfiles } from "../utils/url";
 import { filterTherapists } from "../utils/filterTherapists";
 import { profilePath } from "../utils/therapist-slug";
-import { slimTherapist, feeBand, directoryFaqs, CONCERNS } from "../utils/therapist-directory";
-import dynamic from "next/dynamic";
+import { slimTherapist, feeBand, directoryFaqs, directoryStats, CONCERNS } from "../utils/therapist-directory";
 import { fitTitle, fitDesc } from "../utils/seo-text";
 import { therapistPhotoUrl } from "../utils/og-urls";
-const BookingPopup = dynamic(() => import("../components/global/booking-popup"), { ssr: false });
 
 const PAGE_URL = "https://www.chooseyourtherapist.in/view-all-therapist";
 // real therapist photos (utils/og-images)
@@ -21,8 +19,8 @@ const OG_IMAGE = "https://www.chooseyourtherapist.in/api/og/site.jpg?page=direct
 const medicalOrgSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
-  "@id": "https://www.chooseyourtherapist.in#medicalorg",
-  "name": "Choose Your Therapist — Verified Psychologist Directory",
+  "@id": "https://www.chooseyourtherapist.in#organization", // the same entity as the rest of the site (was a separate #medicalorg)
+  "name": "Choose Your Therapist",
   "description": "India's trusted directory of verified counselling psychologists, clinical psychologists, and special educators offering online and in-person therapy sessions.",
   "url": PAGE_URL,
   "logo": {
@@ -73,7 +71,13 @@ const collectionPageSchema = {
   "name": "Find Verified Psychologists & Therapists in India",
   "description": "Browse our directory of verified psychologists, counselling psychologists, clinical psychologists, and special educators across India. Filter by specialty, state, language, and experience.",
   "url": PAGE_URL,
-  "provider": { "@id": "https://www.chooseyourtherapist.in#medicalorg" },
+  "@id": `${PAGE_URL}#page`,
+  "provider": { "@id": "https://www.chooseyourtherapist.in#organization" },
+  "isPartOf": { "@type": "WebSite", "@id": "https://www.chooseyourtherapist.in#website", "name": "Choose Your Therapist", "url": "https://www.chooseyourtherapist.in" },
+  // the therapists themselves (the ItemList below)
+  "mainEntity": { "@id": `${PAGE_URL}#list` },
+  // the short answer an assistant can read out
+  "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".vat-glance-sum"] },
   "about": {
     "@type": "MedicalCondition",
     "name": "Mental Health Disorders",
@@ -94,7 +98,7 @@ const serviceSchema = {
   "@type": "Service",
   "name": "Therapist Matching & Directory Service",
   "description": "Search and book verified psychologists and therapists in India based on specialization, location, language, and experience.",
-  "provider": { "@id": "https://www.chooseyourtherapist.in#medicalorg" },
+  "provider": { "@id": "https://www.chooseyourtherapist.in#organization" },
   "serviceType": "Mental Health Therapist Directory",
   "areaServed": { "@type": "Country", "name": "India" },
   "hasOfferCatalog": {
@@ -206,9 +210,13 @@ export default function ViewAllTherapistPage({ initialAllData, listed, initialFi
 
   // ItemList schema — lets Google see the actual therapists on this
   // combination of filters, not just the generic directory description.
+  const stats = directoryStats(initialAllData);
   const itemListSchema = listed?.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${PAGE_URL}#list`,
+    "name": title.replace(/ \| Choose Your Therapist$/, ""),
+    "numberOfItems": listed.length,
     "itemListElement": listed.map((t, i) => ({
       "@type": "ListItem",
       "position": i + 1,
@@ -225,7 +233,7 @@ export default function ViewAllTherapistPage({ initialAllData, listed, initialFi
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": directoryFaqs(feeBand(initialAllData)).map((f) => ({
+    "mainEntity": directoryFaqs(feeBand(initialAllData), stats).map((f) => ({
       "@type": "Question",
       "name": f.q,
       "acceptedAnswer": { "@type": "Answer", "text": f.a },
@@ -234,15 +242,16 @@ export default function ViewAllTherapistPage({ initialAllData, listed, initialFi
   const pageSchemas = [...allSchemas, ...(itemListSchema ? [itemListSchema] : []), faqSchema];
 
   return (
-    <div id="__next">
+    // (was <div id="__next"> — Next.js already renders a #__next root, so the page had the same id twice)
+    <>
       <Head>
         <title>{fitTitle(title.replace(/ \| Choose Your Therapist$/, ""))}</title>
         <meta name="description" content={fitDesc(description)} />
         <meta name="keywords" content="find psychologist India, verified therapists India, counselling psychologist near me, online therapy India, best psychologist India, therapist directory, clinical psychologist, mental health counseling, book therapist online" />
         <meta name="robots" content={seo.robots} />
         <link rel="canonical" href={seo.canonical} />
-        <link rel="preload" as="image" href="/assets/img/therapist-directory-banner-1600.webp"
-          imageSrcSet="/assets/img/therapist-directory-banner-800.webp 800w, /assets/img/therapist-directory-banner-1600.webp 1600w" imageSizes="100vw" />
+        {/* (a preload of therapist-directory-banner-*.webp was here — the banner is a CSS gradient now and
+            never shows that image, so every visit downloaded it for nothing) */}
 
         {/* Open Graph */}
         <meta property="og:title" content={title} />
@@ -269,16 +278,13 @@ export default function ViewAllTherapistPage({ initialAllData, listed, initialFi
           />
         ))}
       </Head>
-      <main className="">
-        <MyNavbar />
-        <main className="rbt-main-wrapper">
-          <ViewAllTherapist initialAllData={initialAllData} initialFilters={initialFilters} />
-        </main>
-        {/* lead capture: people comparing profiles often want a recommendation */}
-      <BookingPopup showHeading={false} showLocation={false} showSource={false}
-        title="Not sure whom to choose?" note="Tell us what you're going through — our team will suggest the right psychologist on WhatsApp." sourceTag="Popup · Directory" />
-      <Footer />
+      {/* one <main> (it was a <main> inside a <main>); the "Need help choosing?" popup lives in the directory
+          component — a second one here could open on top of it */}
+      <MyNavbar />
+      <main className="rbt-main-wrapper">
+        <ViewAllTherapist initialAllData={initialAllData} initialFilters={initialFilters} />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
