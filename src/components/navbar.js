@@ -295,7 +295,10 @@ export default function App() {
 
                 {/* phones: a one-tap way to book next to the menu button */}
                 {userType !== 2 && (
-                  <Link className="nav-mob-book d-lg-none" href="/view-all-therapist">Book</Link>
+                  <Link className="nav-mob-book d-lg-none" href="/view-all-therapist" aria-label="Book a therapy session">
+                    <i className="feather-calendar" aria-hidden="true"></i>
+                    <span>Book</span>
+                  </Link>
                 )}
 
                 {/* Mobile Menu Button - Moved to right corner */}
@@ -624,9 +627,30 @@ export default function App() {
         }
         .nav-cta-btn:hover { background: #186640; }
         .nav-mob-book {
-          display: inline-flex; align-items: center; height: 36px; padding: 0 14px; margin-right: 10px; border-radius: 10px;
-          background: #1e7a4c; color: #fff !important; font-size: 13.5px; font-weight: 800; text-decoration: none !important;
+          display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 12px 0 10px; margin-right: 8px; border-radius: 10px;
+          background: linear-gradient(135deg, #1e7a4c 0%, #14532d 100%); color: #fff !important;
+          font-size: 13px; font-weight: 800; white-space: nowrap; text-decoration: none !important;
+          border: 1px solid rgba(227,168,58,.5);
+          box-shadow: 0 4px 10px -7px rgba(20,83,45,.8);
+          transition: transform .12s ease, box-shadow .18s ease, filter .18s ease;
+          -webkit-tap-highlight-color: transparent;
         }
+        .nav-mob-book i { font-size: 14px; color: #f3c96b; }
+        /* menu (3-line) button: same height + corner as Book, so the two read as one pair */
+        .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn {
+          width: 38px; height: 38px; min-width: 38px; padding: 0; border-radius: 10px;
+          display: flex; align-items: center; justify-content: center;
+          background: #f8faf9; border: 1.5px solid #dbe3df; color: #14532d; box-shadow: none;
+          transition: background .15s ease, border-color .15s ease;
+        }
+        .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn::after { display: none; }
+        .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn:hover,
+        .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn:active { background: #f0fdf4; border-color: #14532d; }
+        .rbt-header .mobile-menu-bar .hamberger-button.rbt-round-btn i { font-size: 19px; line-height: 1; color: #14532d; }
+        .nav-mob-book:hover { filter: brightness(1.08); }
+        .nav-mob-book:active { transform: scale(.96); box-shadow: 0 3px 8px -6px rgba(20,83,45,.9); }
+        .nav-mob-book:focus-visible { outline: 3px solid rgba(227,168,58,.6); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .nav-mob-book { transition: none; } .nav-mob-book:active { transform: none; } }
         .header-right { display: flex; align-items: center; }
 
         /* ── Tablet landscape (iPad 1024–1194px): same desktop menu, compacted ── */
