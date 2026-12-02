@@ -65,8 +65,33 @@ const JOIN_SCHEMA = {
   },
 };
 const BookingPopup = dynamic(() => import("../components/global/booking-popup"), { ssr: false });
-import { therapistRegistrationUrl, verifyOtpUrl, checkTherapistEmailUrl, checkTherapistStatusUrl, resendTherapistOtpUrl } from "../utils/url";
-import { postData, postFormData } from "../utils/actions";
+import { therapistRegistrationUrl, verifyOtpUrl, checkTherapistEmailUrl, checkTherapistStatusUrl, resendTherapistOtpUrl, SubmitConsultationUrl } from "../utils/url";
+import { postData, postFormData, postFormUrlEncoded } from "../utils/actions";
+
+// Drop-off leads (2026-12-02): once someone finishes step 1, their name / email / mobile go to the team's
+// lead list (the same /save-lead the "Need help joining CYT?" popup uses — it only emails the CYT team), so
+// a therapist who stops half-way can be called and helped to finish. Once per email per device; it never
+// blocks the form and a failure is silent. Step 1 tells them this may happen.
+const LEAD_KEY = "cyt_ther_reg_lead";
+function saveStartedLead(f) {
+  const email = f.email.trim().toLowerCase();
+  try { if (localStorage.getItem(LEAD_KEY) === email) return; } catch { /* storage blocked */ }
+  postFormUrlEncoded(SubmitConsultationUrl, {
+    name: f.name.trim(),
+    phone: f.phone,
+    email,
+    subject: "Therapist application started",
+    concern: "Started the therapist application (finished step 1 of 4: name, email, mobile) — call to help them finish.",
+    source: "Therapist registration · stopped after step 1",
+  }).then((res) => {
+    if (res?.status) {
+      try {
+        localStorage.setItem(LEAD_KEY, email);
+        localStorage.setItem("cyt_lead_sent", String(Date.now())); // the "Need help joining?" popup stays shut
+      } catch { /* ignore */ }
+    }
+  }).catch(() => { /* not the visitor's problem */ });
+}
 
 const MapPicker = dynamic(() => import("../components/therapist/map-picker"), { ssr: false });
 
@@ -694,6 +719,7 @@ export default function TherapistRegistration() {
         if (err2.response?.status === 400 && msg) { setLoading(false); setError(msg); scrollToForm(); return; }
       }
       setLoading(false);
+      saveStartedLead(form); // fire and forget — see saveStartedLead
     }
     setStep((n) => Math.min(STEP_COUNT, n + 1));
     scrollToForm();
@@ -1576,6 +1602,7 @@ export default function TherapistRegistration() {
                           value={form.phone} onChange={e => set("phone", cleanPhone(e.target.value))}
                           onPaste={e => { e.preventDefault(); set("phone", cleanPhone(e.clipboardData.getData("text"))); }} />
                         <p className="tr-hint">We&rsquo;ll send your verification code to your email after you submit.</p>
+                        <p className="tr-hint"><i className="feather-phone-call" aria-hidden="true" /> If you stop part-way, our team may call or WhatsApp you on this number to help you finish.</p>
                       </div>
                     </div>
                   </>
