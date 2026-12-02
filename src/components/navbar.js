@@ -293,8 +293,14 @@ export default function App() {
                   </div>
                 )}
 
-                {/* phones: a one-tap way to book next to the menu button */}
-                {userType !== 2 && (
+                {/* phones: a one-tap button next to the menu. The page arrives with "Book" (nobody is known yet);
+                    a signed-in therapist gets "Dashboard" in the same slot instead of the button vanishing after load */}
+                {userType === 2 ? (
+                  <Link className="nav-mob-book d-lg-none" href="/therapist-dashboard" aria-label="Open your dashboard">
+                    <i className="feather-grid" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                  </Link>
+                ) : (
                   <Link className="nav-mob-book d-lg-none" href="/view-all-therapist" aria-label="Book a therapy session">
                     <i className="feather-calendar" aria-hidden="true"></i>
                     <span>Book</span>
