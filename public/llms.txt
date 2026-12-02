@@ -62,5 +62,15 @@
 - [Mental health blog](https://www.chooseyourtherapist.in/blogs): articles on anxiety, depression, OCD, stress, relationships, trauma, self-care and therapy in India, written or reviewed by verified psychologists
 - [Full article index](https://www.chooseyourtherapist.in/api/llms-blogs.txt): every article with its topic, date, summary and link (always current)
 
+## For psychologists and therapists — join CYT
+- [Join as a therapist](https://www.chooseyourtherapist.in/therapist-registration): counselling and clinical psychologists, psychiatrists, counsellors and special educators in India (or Indian practitioners abroad) apply free online in about 5 minutes.
+- Steps: (1) name, email and mobile; (2) profile type, session mode (online, in person or both), a 50–250 word "about you" and, for in-person work, the clinic pinned on a map; (3) resume / CV, degree or diploma certificate and a photo ID (Aadhaar, PAN, Voter ID, passport or driving licence; an RCI number is welcome); (4) choose a listing package and verify the email with a 6-digit code.
+- Verification: the CYT team checks the documents, usually within 1–2 business days; applicants can check their status on the same page with their email.
+- Listing packages (paid only after approval): ₹999 for 1 month, ₹4,999 for 6 months, ₹7,300 for 12 months. Longer plans add priority placement in the directory and a "Top Pick" badge.
+- Earnings: therapists set their own fee for each service and format and keep 70% of every session fee from day one, rising with CYT achievements to 75%, 80%, 85% and up to 93%. If the average rating drops under 4★, CYT's share is 30% until it is back to 4★; CYT never keeps less than 7%.
+- Bookings: clients pick a free slot from the therapist's availability and pay online; the therapist gets each booking by email and on the dashboard, and online sessions get a Google Meet link when Google is connected. Video, audio and in-person sessions are supported.
+- [How the therapist dashboard works](https://www.chooseyourtherapist.in/therapist-how-it-works): bookings, schedule, fees, profile, payouts, achievements, insights and reviews, with screenshots.
+- Existing therapists sign in at [chooseyourtherapist.in/login](https://www.chooseyourtherapist.in/login?as=therapist) with a one-time email code (no password).
+
 ## Optional
 - [Privacy policy](https://www.chooseyourtherapist.in/privacy-policy)

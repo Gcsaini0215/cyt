@@ -36,33 +36,105 @@ function ShareLadder({ compact = false }) {
 // the share card: the same style as the home page (real therapist photos), with the joining headline
 const JOIN_CARD = siteCardUrl("join");
 const PAGE_URL = "https://www.chooseyourtherapist.in/therapist-registration";
-// the answers psychologists look for before signing up — shown on the page and as FAQPage schema
+// the answers psychologists look for before signing up — shown on the page and as FAQPage schema.
+// Written answer-first (the first sentence answers the question on its own) so search snippets and AI
+// answers can quote one line. Every fact here is also on the page (packages, share levels, steps).
 const JOIN_FAQ = [
-  { q: "Who can join Choose Your Therapist?", a: "Counselling psychologists, clinical psychologists, psychiatrists and counsellors practising in India (or Indian practitioners abroad) with a relevant degree or diploma. Every application is checked by the CYT team before the profile goes live." },
-  { q: "What documents do I need to apply?", a: "Your resume or CV (PDF or DOC), your degree or diploma certificate, and a photo ID such as Aadhaar or PAN. An RCI registration number is welcome if you have one. Applying takes about 5 minutes and your progress is saved on the device." },
-  { q: "How much does it cost to be listed?", a: "Listing plans are ₹999 for a month, ₹4,999 for 6 months (about ₹833 a month) and ₹7,300 for 12 months (about ₹608 a month). Longer plans add priority placement in the directory and a Top Pick badge." },
-  { q: "How much do I earn from each booking?", a: "You start at 70% of the session fee (30% to CYT), and your share goes up as you earn achievements on CYT — 75%, 80%, 85%, and up to 93% for the most experienced, well-reviewed therapists. You set your own fee for each service and format (video, audio or in person)." },
+  { q: "How do I join Choose Your Therapist as a psychologist?", a: "Apply online on this page in about 5 minutes: add your details, your practice and three documents (resume, degree certificate and a photo ID), then choose a listing package. The CYT team verifies your documents, usually within 1–2 business days, and you pay for your listing only after you're approved." },
+  { q: "Who can join Choose Your Therapist?", a: "Counselling psychologists, clinical psychologists, psychiatrists, counsellors and special educators practising in India (or Indian practitioners abroad) with a relevant degree or diploma. Every application is checked by the CYT team before the profile goes live." },
+  { q: "Is it free to apply?", a: "Yes. Applying is free and nothing is charged when you apply. You pay for your listing package only after your profile is approved." },
+  { q: "How much does it cost to be listed?", a: "Listing plans are ₹999 for a month, ₹4,999 for 6 months and ₹7,300 for 12 months, paid only after your profile is approved. Longer plans add priority placement in the directory and a Top Pick badge." },
+  { q: "How much do I earn from each booking?", a: "You keep 70% of every session fee from day one (30% to CYT), and your share rises as you earn achievements on CYT — 75%, 80%, 85%, and up to 93% for the most experienced, well-reviewed therapists. Each session keeps the share it was completed at." },
+  { q: "Can I set my own session fees?", a: "Yes. You set your own fee for each service and each format — video, audio or in person — and you can change it from your dashboard." },
+  { q: "What documents do I need to apply?", a: "Your resume or CV (PDF or DOC), your degree or diploma certificate, and a photo ID such as Aadhaar, PAN, Voter ID, passport or driving licence. An RCI registration number is welcome if you have one. Your photo ID is used to verify you and is never shown publicly." },
+  { q: "How long does verification take?", a: "Usually 1–2 business days. You can check where your application is at any time from this page with your email, and you get an email when your profile is approved and goes live." },
   { q: "Can I see clients online and in person?", a: "Yes. Choose video, audio and in-person sessions in your profile. For in-person sessions you place your practice on a map — clients see only the area until they book, and you choose whether your clinic's exact pin is shown." },
   { q: "How do clients book and pay?", a: "Clients pick a free time from the availability you set, and pay online when they book. You get the booking by email and on your dashboard; online sessions get a Google Meet link when you connect your Google account." },
-  { q: "How long does verification take?", a: "The CYT team reviews your documents after you apply. You can check where your application is at any time from this page with your email, and you get an email when your profile is approved and goes live." },
+  { q: "What happens if my rating drops?", a: "If your average rating drops under 4★, CYT's share is 30% until it is back to 4★. CYT never keeps less than 7% of a session fee." },
+  { q: "Can I finish my application later?", a: "Yes. Your progress is saved on the device you started on, so you can come back and continue; documents have to be picked again. If you stop part-way, the CYT team may call or WhatsApp you to help you finish." },
+  { q: "I'm already listed — where do I sign in?", a: "Sign in to your practice at chooseyourtherapist.in/login with the email you applied with; a one-time code is sent to your email, so there is no password to remember." },
 ];
+
+// One @graph: the page, the listing service with its real prices, how to apply, and the breadcrumb.
+// (FAQPage comes from <FaqBlock> with the same JOIN_FAQ list.)
+const SITE = "https://www.chooseyourtherapist.in";
+const PAGE_MODIFIED = "2026-12-02";
 const JOIN_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": `${PAGE_URL}#page`,
-  url: PAGE_URL,
-  name: "Join Choose Your Therapist as a psychologist",
-  description: "Psychologists and counsellors: get a verified profile on Choose Your Therapist, get booked online or in person and keep 70% of every booking.",
-  audience: { "@type": "Audience", audienceType: "Psychologists, counsellors and psychiatrists in India" },
-  isPartOf: { "@type": "WebSite", name: "Choose Your Therapist", url: "https://www.chooseyourtherapist.in" },
-  primaryImageOfPage: { "@type": "ImageObject", url: JOIN_CARD, width: 1200, height: 630 },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.chooseyourtherapist.in/" },
-      { "@type": "ListItem", position: 2, name: "Join as a therapist", item: PAGE_URL },
-    ],
-  },
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#page`,
+      url: PAGE_URL,
+      name: "Join Choose Your Therapist as a psychologist or therapist",
+      description: "Psychologists and counsellors in India: apply free in 5 minutes, get a verified profile and online or in-person bookings, and keep 70% to 93% of every session fee. Listing from ₹999, paid only after approval.",
+      inLanguage: "en-IN",
+      dateModified: PAGE_MODIFIED,
+      audience: { "@type": "Audience", audienceType: "Psychologists, counsellors, psychiatrists and special educators in India" },
+      isPartOf: { "@type": "WebSite", "@id": `${SITE}#website`, name: "Choose Your Therapist", url: SITE },
+      publisher: { "@id": `${SITE}#organization` },
+      about: { "@id": `${PAGE_URL}#service` },
+      mainEntity: { "@id": `${PAGE_URL}#service` },
+      primaryImageOfPage: { "@type": "ImageObject", url: JOIN_CARD, width: 1200, height: 630 },
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+      // the short answer blocks a voice assistant / AI answer can read out
+      speakable: { "@type": "SpeakableSpecification", cssSelector: [".phx-lead", ".tj-glance-sum"] },
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Therapist listing on Choose Your Therapist",
+      serviceType: "Online directory listing and booking platform for psychologists and therapists",
+      description: "A verified therapist profile in the Choose Your Therapist directory with online (video, audio) and in-person bookings, online payments, invoices, client notes and a therapist dashboard. Therapists set their own fees and keep 70% of every session fee, rising to up to 93%.",
+      provider: { "@type": "Organization", "@id": `${SITE}#organization`, name: "Choose Your Therapist", url: SITE },
+      areaServed: { "@type": "Country", name: "India" },
+      audience: { "@type": "Audience", audienceType: "Psychologists, counsellors, psychiatrists and special educators" },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "INR",
+        lowPrice: Math.min(...PACKAGES.map((p) => p.amount)),
+        highPrice: Math.max(...PACKAGES.map((p) => p.amount)),
+        offerCount: PACKAGES.length,
+        offers: PACKAGES.map((p) => ({
+          "@type": "Offer",
+          name: `${p.label} listing`,
+          price: p.amount,
+          priceCurrency: "INR",
+          description: `${p.label} listing. Paid only after the profile is approved.`,
+          eligibleDuration: { "@type": "QuantitativeValue", value: Math.max(1, Math.round(p.days / 30)), unitCode: "MON" },
+          url: PAGE_URL,
+          availability: "https://schema.org/InStock",
+        })),
+      },
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${PAGE_URL}#howto`,
+      name: "How to join Choose Your Therapist as a psychologist",
+      description: "Apply online in about 5 minutes; the CYT team verifies you and you pay for your listing only after approval.",
+      totalTime: "PT5M",
+      estimatedCost: { "@type": "MonetaryAmount", currency: "INR", value: 0 },
+      supply: [
+        { "@type": "HowToSupply", name: "Resume or CV (PDF or DOC)" },
+        { "@type": "HowToSupply", name: "Degree or diploma certificate" },
+        { "@type": "HowToSupply", name: "Photo ID (Aadhaar, PAN, Voter ID, passport or driving licence)" },
+      ],
+      step: [
+        { "@type": "HowToStep", position: 1, name: "Add your details", text: "Enter your full name, email and 10-digit mobile number.", url: `${PAGE_URL}#apply` },
+        { "@type": "HowToStep", position: 2, name: "Describe your practice", text: "Choose your profile type and session mode (online, in person or both), write 50–250 words about yourself, and pin your clinic on the map for in-person sessions.", url: `${PAGE_URL}#apply` },
+        { "@type": "HowToStep", position: 3, name: "Upload documents", text: "Upload your resume, your highest qualification certificate and a photo ID (each file up to 5MB).", url: `${PAGE_URL}#apply` },
+        { "@type": "HowToStep", position: 4, name: "Choose a package and verify your email", text: "Pick a 1, 6 or 12-month listing package (paid only after approval), accept the terms, then enter the 6-digit code sent to your email. The CYT team reviews your documents within 1–2 business days.", url: `${PAGE_URL}#apply` },
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Join as a therapist", item: PAGE_URL },
+      ],
+    },
+  ],
 };
 const BookingPopup = dynamic(() => import("../components/global/booking-popup"), { ssr: false });
 import { therapistRegistrationUrl, verifyOtpUrl, checkTherapistEmailUrl, checkTherapistStatusUrl, resendTherapistOtpUrl, SubmitConsultationUrl } from "../utils/url";
@@ -130,13 +202,13 @@ const cleanPhone = (raw) => {
 };
 const RESEND_COOLDOWN = 30;
 
-// Earnings example: starting share, and the cheapest listing per month (12-month plan)
+// Earnings example: starting share
 const START_SHARE = 0.7;
 const TOP_SHARE = 0.93;
 const WEEKS_PER_MONTH = 4.33;
 const inrN = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
-// a package's price per month, the way the package cards show it (₹7,300 / 12 = ₹608, ₹4,999 / 6 = ₹833)
-const pkPerMonth = (pk) => pk.amount / Math.max(1, Math.round(pk.days / 30));
+// the monthly subscription (₹999) — the price a listing starts at. No per-month breakdown of the longer plans anywhere.
+const MONTHLY_PK = PACKAGES.find((p) => p.id === "1_month") || PACKAGES[0];
 
 
 
@@ -325,8 +397,7 @@ function EarningsCalc({ fee, setFee, perWeek, setPerWeek, onApply }) {
   const perSession = fee * START_SHARE;
   const keep = monthly * perSession;
   const keepTop = monthly * fee * TOP_SHARE;
-  const cheapest = PACKAGES.reduce((m, p) => Math.min(m, pkPerMonth(p)), Infinity); // listing per month
-  const payback = Math.max(1, Math.ceil(cheapest / perSession));
+  const payback = Math.max(1, Math.ceil(MONTHLY_PK.amount / perSession)); // sessions that cover the ₹999 month
   return (
     <section className="tj-calc" aria-labelledby="tj-calc-h">
       <div className="tj-calc-in" data-reveal="">
@@ -353,7 +424,7 @@ function EarningsCalc({ fee, setFee, perWeek, setPerWeek, onApply }) {
             <span><i className="feather-award" aria-hidden="true" /> At the top level (93%)</span><b><CountUp value={Math.round(keepTop)} prefix="₹" duration={1200} /></b>
           </div>
           <div className="tj-out-row gold">
-            <span><i className="feather-zap" aria-hidden="true" /> Your listing pays for itself after</span><b>{payback} session{payback > 1 ? "s" : ""} a month</b>
+            <span><i className="feather-zap" aria-hidden="true" /> Your {inr(MONTHLY_PK.amount)} monthly listing is covered by</span><b>{payback} session{payback > 1 ? "s" : ""} a month</b>
           </div>
           <button type="button" className="tj-cta" onClick={onApply}>Start your application <i className="feather-arrow-right" aria-hidden="true" /></button>
           <p className="tj-fine">An example, not a promise — what you earn depends on your fee, your availability and how many clients book you.</p>
@@ -385,27 +456,67 @@ function PocketCollage({ onApply }) {
           </div>
         </div>
 
-        <div className="tj-pocket-art" aria-hidden="true" data-reveal="" style={{ "--d": "120ms" }}>
-          <span className="tj-arch" />
-          <img className="tj-person" src="/assets/img/join-psychologist-cutout.webp" alt="" width="686" height="900" loading="lazy" decoding="async" />
+        <div className="tj-pocket-art" data-reveal="" style={{ "--d": "120ms" }}>
+          <span className="tj-arch" aria-hidden="true" />
+          <img className="tj-person" src="/assets/img/join-psychologist-cutout.webp" alt="A psychologist using the Choose Your Therapist app on her phone" width="686" height="900" loading="lazy" decoding="async" />
           <figure className="tj-phone back">
             <span className="tj-phone-scr">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={GUIDE_IMG("public-profile-phone.webp")} srcSet={`${GUIDE_IMG("public-profile-phone-sm.webp")} 360w, ${GUIDE_IMG("public-profile-phone.webp")} 520w`} sizes="230px" alt="" width="520" height="1120" loading="lazy" decoding="async" />
+              <img src={GUIDE_IMG("public-profile-phone.webp")} srcSet={`${GUIDE_IMG("public-profile-phone-sm.webp")} 360w, ${GUIDE_IMG("public-profile-phone.webp")} 520w`} sizes="230px" alt="A therapist's public profile on Choose Your Therapist, as clients see it on a phone (sample data)" width="520" height="1120" loading="lazy" decoding="async" />
             </span>
           </figure>
           <figure className="tj-phone front">
             <span className="tj-phone-scr">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={GUIDE_IMG("dashboard-phone.webp")} srcSet={`${GUIDE_IMG("dashboard-phone-sm.webp")} 360w, ${GUIDE_IMG("dashboard-phone.webp")} 520w`} sizes="250px" alt="" width="520" height="1125" loading="lazy" decoding="async" />
+              <img src={GUIDE_IMG("dashboard-phone.webp")} srcSet={`${GUIDE_IMG("dashboard-phone-sm.webp")} 360w, ${GUIDE_IMG("dashboard-phone.webp")} 520w`} sizes="250px" alt="The Choose Your Therapist therapist dashboard on a phone: next session, earnings, sessions and rating (sample data)" width="520" height="1125" loading="lazy" decoding="async" />
             </span>
           </figure>
-          <span className="tj-float a"><i className="feather-calendar" /> <span><b>New booking</b><small>Video session · Thu 11:00</small></span></span>
-          <span className="tj-float b"><i className="feather-star" /> <span><b>Client reviews</b><small>build trust on your profile</small></span></span>
-          <span className="tj-float c"><i className="feather-trending-up" /> <span><b>You keep 70%+</b><small>of every session</small></span></span>
+          <span className="tj-float a" aria-hidden="true"><i className="feather-calendar" /> <span><b>New booking</b><small>Video session · Thu 11:00</small></span></span>
+          <span className="tj-float b" aria-hidden="true"><i className="feather-star" /> <span><b>Client reviews</b><small>build trust on your profile</small></span></span>
+          <span className="tj-float c" aria-hidden="true"><i className="feather-trending-up" /> <span><b>You keep 70%+</b><small>of every session</small></span></span>
         </div>
       </div>
       <p className="tj-pocket-note">Screens show sample data.</p>
+    </section>
+  );
+}
+
+/* ── "At a glance": one answer-first summary (the schema's speakable block) + a facts table — the lines search
+   snippets and AI answers quote. Same facts as the FAQ / packages / share levels; nothing new is claimed. ── */
+function AtAGlance() {
+ const facts = [
+    { k: "Cost to apply", v: "Free — nothing is charged when you apply" },
+    { k: "Listing plans", v: PACKAGES.map((p) => `${p.label} ${inr(p.amount)}`).join(" · ") + " — paid only after approval" },
+    { k: "What you keep", v: `${Math.round(START_SHARE * 100)}% of every session fee from day one, rising to 75%, 80%, 85% and up to ${Math.round(TOP_SHARE * 100)}%` },
+    { k: "Your fees", v: "You set your own fee for each service and format" },
+    { k: "Time to apply", v: "About 5 minutes; progress is saved on your device" },
+    { k: "Verification", v: "Usually 1–2 business days, by the CYT team" },
+    { k: "Documents", v: "Resume / CV, degree or diploma certificate, photo ID (RCI number welcome)" },
+    { k: "Who can join", v: "Counselling & clinical psychologists, psychiatrists, counsellors and special educators in India, or Indian practitioners abroad" },
+    { k: "Session modes", v: "Video, audio and in person (your clinic on a map)" },
+    { k: "Bookings & payments", v: "Clients book your free slots and pay online; you get each booking by email and on your dashboard" },
+  ];
+  return (
+    <section className="tj-sec tj-glance" aria-labelledby="tj-glance-h">
+      <div className="tj-glance-in" data-reveal="">
+        <div className="tj-glance-copy">
+          <span className="tj-eyebrow"><i className="feather-zap" aria-hidden="true" /> At a glance</span>
+          <h2 id="tj-glance-h">Joining Choose Your Therapist, in short</h2>
+          <p className="tj-glance-sum">
+            Psychologists, psychiatrists and counsellors in India can join Choose Your Therapist by applying free on this page in about 5 minutes.
+            After the CYT team verifies your documents (usually 1–2 business days), you pay for a listing — from {inr(MONTHLY_PK.amount)} —
+            and clients book and pay for your sessions online or in person. You keep {Math.round(START_SHARE * 100)}% of every session fee, rising to up to {Math.round(TOP_SHARE * 100)}%.
+          </p>
+          <nav className="tj-glance-links" aria-label="Related pages">
+            <a href="/therapist-how-it-works"><i className="feather-layout" aria-hidden="true" /> How the therapist dashboard works</a>
+            <a href="/view-all-therapist"><i className="feather-users" aria-hidden="true" /> See verified therapists on CYT</a>
+            <a href="/login?as=therapist"><i className="feather-log-in" aria-hidden="true" /> Already listed? Sign in</a>
+          </nav>
+        </div>
+        <dl className="tj-facts">
+          {facts.map((f) => (<div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+        </dl>
+      </div>
     </section>
   );
 }
@@ -899,15 +1010,17 @@ export default function TherapistRegistration() {
   return (
     <>
       <Head>
-        <title>Join as a Therapist | List Your Practice on Choose Your Therapist</title>
-        <meta name="robots" content="index, follow" />
-        <meta name="description" content="Psychologists and counsellors: get a verified profile on Choose Your Therapist, get booked online or in person and keep 70% of every booking. From ₹999/month." />
+        <title>Join as a Psychologist or Therapist — Keep up to 93% | CYT</title>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta name="description" content="Psychologists and counsellors in India: apply free in 5 minutes, get a verified profile and bookings, and keep 70%–93% of every fee. Listing from ₹999." />
         <link rel="canonical" href="https://www.chooseyourtherapist.in/therapist-registration" />
 
         <meta key="og:type" property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:site_name" content="Choose Your Therapist" />
         <meta property="og:url" content="https://www.chooseyourtherapist.in/therapist-registration" />
-        <meta property="og:title" content="Grow your practice with Choose Your Therapist" />
-        <meta property="og:description" content="Get a verified profile, get booked online or in person, and keep 70% of every booking. Plans from ₹999/month. Apply in about 5 minutes." />
+        <meta property="og:title" content="Join Choose Your Therapist — get booked, keep up to 93%" />
+        <meta property="og:description" content="Apply free in 5 minutes. A verified profile, online and in-person bookings, and 70%–93% of every session fee. Listing from ₹999, paid only after approval." />
         <meta key="og:image" property="og:image" content={JOIN_CARD} />
         <meta property="og:image:secure_url" content={JOIN_CARD} />
         <meta property="og:image:type" content="image/jpeg" />
@@ -916,8 +1029,8 @@ export default function TherapistRegistration() {
         <meta property="og:image:alt" content="Grow your practice with Choose Your Therapist — verified psychologists across India" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Grow your practice with Choose Your Therapist" />
-        <meta name="twitter:description" content="Get a verified profile, get booked online or in person, and keep 70% of every booking. Plans from ₹999/month." />
+        <meta name="twitter:title" content="Join Choose Your Therapist — get booked, keep up to 93%" />
+        <meta name="twitter:description" content="Apply free in 5 minutes. Verified profile, online and in-person bookings, 70%–93% of every session fee. Listing from ₹999." />
         <meta name="twitter:image" content={JOIN_CARD} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JOIN_SCHEMA) }} />
       </Head>
@@ -1260,6 +1373,26 @@ export default function TherapistRegistration() {
         .trs-faq .fqb { max-width: var(--tj-max); padding-left: var(--tj-g); padding-right: var(--tj-g); box-sizing: border-box; }
         .tj-counters { max-width: var(--tj-max); }
 
+        /* ── at a glance (answer-first summary + facts) ── */
+        .tj-glance { background: #f6faf7; border-top: 1px solid #e3ebe6; }
+        .tj-glance-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+        .tj-glance-copy h2 { font-size: 28px; font-weight: 800; color: #0b1712; margin: 6px 0 12px; letter-spacing: -.01em; line-height: 1.2; }
+        .tj-glance-sum { margin: 0 0 18px; font-size: 16px; color: #26392f; line-height: 1.7; }
+        .tj-glance-links { display: flex; flex-direction: column; gap: 8px; }
+        .tj-glance-links a { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: #1e7a4c !important; text-decoration: none !important; }
+        .tj-glance-links a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+        .tj-facts { margin: 0; border-radius: 18px; background: #fff; border: 1px solid #e3ebe6; overflow: hidden; box-shadow: 0 18px 36px -28px rgba(20,83,45,.5); }
+        .tj-facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 12px 18px; border-top: 1px solid #eef2f0; }
+        .tj-facts > div:first-child { border-top: 0; }
+        .tj-facts > div:nth-child(odd) { background: #fbfdfc; }
+        .tj-facts dt { margin: 0; font-size: 13px; font-weight: 800; color: #14532d; }
+        .tj-facts dd { margin: 0; font-size: 14px; color: #33463b; line-height: 1.55; }
+        @media (max-width: 991px) { .tj-glance-in { grid-template-columns: 1fr; } }
+        @media (max-width: 575px) {
+          .tj-glance-copy h2 { font-size: 22px; } .tj-glance-sum { font-size: 15px; }
+          .tj-facts > div { grid-template-columns: 1fr; gap: 2px; padding: 11px 14px; }
+        }
+
         /* ── counters band ── */
         .tj-counters-wrap { padding: 6px 0 34px; background: #fff; }
         .tj-counters { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -1377,7 +1510,7 @@ export default function TherapistRegistration() {
       <PhotoHero
         images={["/assets/img/hero/in-consultation-1920.webp", "/assets/img/hero/in-therapy-session-1920.webp", "/assets/img/hero/in-calm-room-1920.webp"]}
         pill={<><i className="feather-award" aria-hidden="true" /> For psychologists &amp; counsellors</>}
-        title={<>Get booked by new clients — <span>keep up to 93%</span></>}
+        title={<>Join as a therapist — <span>get booked, keep up to 93%</span></>}
         lead="A verified profile, online and in-person bookings, and payments handled for you. Apply free in 5 minutes — pay for your listing only after you're approved."
         stats={[{ value: sessionsText(ps), label: "sessions booked" }, { value: "70%+", label: "of every fee" }, { value: "5 min", label: "to apply" }]}
         action={!submitted && !otpStep ? (
@@ -1432,7 +1565,7 @@ export default function TherapistRegistration() {
             </div>
           </div>
         ) : (
-          <div className={`trs-shell ${checkedStage ? "" : "phx-overlap"}`}>
+          <div id="apply" className={`trs-shell ${checkedStage ? "" : "phx-overlap"}`}>
           <aside className="trs-side" aria-label="Why join Choose Your Therapist">
             <div className="trs-side-in">
               <span className="trs-side-tag"><i className="feather-award" aria-hidden="true" /> For therapists</span>
@@ -1787,7 +1920,7 @@ export default function TherapistRegistration() {
                     </div>
 
                     <p className="tr-hint" style={{ marginTop: 4 }}>
-                      <i className="feather-lock" /> Your documents are only used to verify you — never shown on your profile.
+                      <i className="feather-lock" /> Your documents are used to verify you; your photo ID is never shown publicly.
                     </p>
                   </div>
                 )}
@@ -1807,7 +1940,7 @@ export default function TherapistRegistration() {
                             <span className="pk-label">{pk.label}</span>
                             <span className="pk-price">{inr(pk.amount)}</span>
                             <span className="pk-day">{perDay(pk)}</span>
-                            <span className="pk-per">{pk.per}</span>
+                            {/* no per-month breakdown ("₹608 / month") — only the package price */}
                             <ul>{pk.points.map((pt) => <li key={pt}><i className="feather-check" /> {pt}</li>)}</ul>
                           </button>
                         );
@@ -1815,14 +1948,14 @@ export default function TherapistRegistration() {
                     </div>
 
                     {(() => {
-                      const pk = PACKAGES.find((x) => x.id === form.preferredPlan) || PACKAGES.find((x) => x.tag === "Best value") || PACKAGES[0];
-                      const perMonth = pkPerMonth(pk);
+                      // the chosen package's own price (no per-month breakdown); the ₹999 monthly plan until one is picked
+                      const pk = PACKAGES.find((x) => x.id === form.preferredPlan) || MONTHLY_PK;
                       const perSession = calcFee * START_SHARE;
-                      const n = Math.max(1, Math.ceil(perMonth / perSession));
+                      const n = Math.max(1, Math.ceil(pk.amount / perSession));
                       return (
                         <p className="pk-payback">
                           <i className="feather-zap" aria-hidden="true" />
-                          <span>At a {inrN(calcFee)} session fee you keep {inrN(perSession)} a session — the <b>{pk.label}</b> plan ({inrN(perMonth)}/month) is covered by <b>{n} session{n > 1 ? "s" : ""} a month</b>. <a href="#tj-calc-h" className="pk-check-link">Try your own fee</a></span>
+                          <span>At a {inrN(calcFee)} session fee you keep {inrN(perSession)} a session — the <b>{pk.label}</b> plan ({inr(pk.amount)}) is covered by your first <b>{n} session{n > 1 ? "s" : ""}</b>. <a href="#tj-calc-h" className="pk-check-link">Try your own fee</a></span>
                         </p>
                       );
                     })()}
@@ -1894,6 +2027,7 @@ export default function TherapistRegistration() {
           </div>
           <PocketCollage onApply={applyNow} />
           <JoinInfo onApply={applyNow} />
+          <AtAGlance />
         </div>
       )}
 
