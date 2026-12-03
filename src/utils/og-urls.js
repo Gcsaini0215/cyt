@@ -21,12 +21,17 @@ const version = (t) => {
 // The photo's version comes from the uploaded file's own name (a new upload = a new uuid name), not from
 // updatedAt: the sitemap's therapist list has no user.updatedAt while the profile page does, so the same
 // photo got two different ?v= URLs (page vs image sitemap) and a new one on every profile edit (2026-12-02).
-const photoVersion = (t) => {
+// the bare version key ("13dbw74"); /api/therapist-photo checks a request's ?v against it
+export const photoVersionKey = (t) => {
   const p = String(t?.user?.profile || t?.image || "");
   if (!p || p === "null") return "";
   let h = 0;
   for (let i = 0; i < p.length; i += 1) h = (h * 31 + p.charCodeAt(i)) >>> 0;
-  return `?v=${h.toString(36)}`;
+  return h.toString(36);
+};
+const photoVersion = (t) => {
+  const k = photoVersionKey(t);
+  return k ? `?v=${k}` : "";
 };
 
 // square 800x800 photo on our own domain — the profile's main <img>, schema "image" and the image sitemap
