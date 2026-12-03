@@ -127,7 +127,6 @@ export default function ProfileInfoTab({ pageData }) {
   const firstName = name.replace(/^(dr|mr|ms|mrs)\.?\s+/i, "").split(" ")[0];
   const licence = String(pageData.license_number || pageData.rci_number || "").trim();
   const since = sinceOf(pageData.createdAt);
-  const badges = Array.isArray(pageData.achievements) ? pageData.achievements : [];
   const approved = pageData.verification_status === "approved";
   const exp = String(pageData.year_of_exp || "").trim();
   const bookHref = bookPath(pageData);
@@ -177,24 +176,7 @@ export default function ProfileInfoTab({ pageData }) {
                   <li><span className="pit-ci" aria-hidden="true"><i className="feather-calendar" /></span><div><small>On CYT since</small><b>{since}</b></div></li>
                 ) : null}
               </ul>
-              {/* CYT achievements as branded awards — each links to its public certificate */}
-              {badges.length > 0 && (
-                <div className={`pit-awards${badges.length > 1 ? " multi" : ""}`} aria-label="Achievements on Choose Your Therapist">
-                  {badges.map((b) => (
-                    <a key={b.key} href={`/verify-achievement/${b.code}`} className={`pit-award ${b.tier || "bronze"}`} title="Verified CYT achievement — see the certificate">
-                      <span className="pit-medal" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.6l2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 16.63 6.5 19.52l1.05-6.12L3.1 9.07l6.15-.9z" /></svg>
-                      </span>
-                      <span className="pit-aw-t">
-                        <small>CYT Achievement · {String(b.tier || "bronze").replace(/^./, (c) => c.toUpperCase())}</small>
-                        <b>{b.title}</b>
-                        <em>{b.unlockedAt ? `Awarded ${sinceOf(b.unlockedAt)} · ` : ""}{b.code}</em>
-                      </span>
-                      <span className="pit-aw-go">View certificate <span aria-hidden="true">→</span></span>
-                    </a>
-                  ))}
-                </div>
-              )}
+              {/* CYT achievements are not shown on the public profile — only in the therapist dashboard (owner, 2026-12-04) */}
             </section>
 
             {expertise.length > 0 && (
