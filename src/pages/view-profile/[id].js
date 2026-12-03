@@ -15,6 +15,7 @@ import ErrorPage from "../error-page";
 import PageProgressBar from "../../components/global/page-progress";
 import ProfileWorkshop from "../../components/view_profile/profile-workshop";
 import ProfileReview from "../../components/view_profile/profile-review";
+import BookingPanel from "../../components/view_profile/booking-panel";
 import SocialShare from "../../components/global/social-share";
 import { useRouter } from "next/router";
 import { getDecodedToken } from "../../utils/jwt";
@@ -28,6 +29,44 @@ import { trackProfileView, trackProfileAction, startProfilePresence } from "../.
 import OwnerInsightsBar from "../../components/therapists/owner-insights-bar";
 import { therapistPhotoUrl, therapistCardUrl, siteCardUrl } from "../../utils/og-urls";
 import FaqBlock from "../../components/seo/faq-block";
+/* weekly hours as words + schema.org opening hours (for answer engines) */
+const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const minsOf = (t) => {
+  const m = String(t || "").trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
+  if (!m) return null;
+  let h = Number(m[1]);
+  if (m[3]) h = (h % 12) + (m[3] === "pm" ? 12 : 0);
+  return h * 60 + Number(m[2] || 0);
+};
+const hhmm = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+const ampm = (n) => { const h = Math.floor(n / 60) % 24, mm = n % 60; return `${h % 12 || 12}${mm ? `:${String(mm).padStart(2, "0")}` : ""} ${h < 12 ? "AM" : "PM"}`; };
+function weeklyHours(profile) {
+  const byDay = {};
+  (profile?.availabilities || []).forEach((d) => {
+    const day = WEEK.find((w) => w.toLowerCase() === String(d.day || "").trim().toLowerCase());
+    const ranges = (d.times || []).map((t) => [minsOf(t.open), minsOf(t.close)]).filter(([o, c]) => o != null && c != null && c > o);
+    if (day && ranges.length) byDay[day] = ranges;
+  });
+  const days = WEEK.filter((d) => byDay[d]);
+  // group days that share the same hours: "Monday to Thursday: 5 PM–7 PM and 9 PM–10 PM"
+  const groups = [];
+  days.forEach((d) => {
+    const key = byDay[d].map((r) => r.join("-")).join(",");
+    const last = groups[groups.length - 1];
+    if (last && last.key === key && WEEK.indexOf(d) === WEEK.indexOf(last.days[last.days.length - 1]) + 1) last.days.push(d);
+    else groups.push({ key, days: [d], ranges: byDay[d] });
+  });
+  const text = groups.map((g) => {
+    const when = g.days.length > 2 ? `${g.days[0]} to ${g.days[g.days.length - 1]}` : g.days.join(" and ");
+    return `${when}: ${g.ranges.map(([o, c]) => `${ampm(o)}–${ampm(c)}`).join(" and ")}`;
+  }).join("; ");
+  const spec = days.flatMap((d) => byDay[d].map(([o, c]) => ({ "@type": "OpeningHoursSpecification", "dayOfWeek": `https://schema.org/${d}`, "opens": hhmm(o), "closes": hhmm(c) })));
+  return { count: days.length, text, spec };
+}
+const FORMAT_LABEL = { video: "video call", audio: "voice call", "in-person": "in person" };
+// "Grief And Loss" -> "grief and loss"
+const lowerTopic = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+
 const BookingPopup = dynamic(() => import("../../components/global/booking-popup"), { ssr: false });
 
 export async function getServerSideProps(context) {
@@ -185,6 +224,25 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
     } catch {}
   }, [id, profile]);
 
+  /* Motion (2026-12-03): blocks under the header fade up as they scroll into view; the weekly-hours bars
+     grow and the first-session steps pop in once seen. Off for prefers-reduced-motion; anything already
+     on screen shows at once, and without JS nothing is hidden (the class is only added here). */
+  useEffect(() => {
+    if (!profile?._id || typeof window === "undefined" || !("IntersectionObserver" in window)) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const els = [...document.querySelectorAll(".vp-main .pit-card, .vp-main .prv, .vp-main .pr-about, .vp-main .fqb, .vp-body .rt")];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vp-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) { el.classList.add("vp-in"); return; } // on screen already
+      el.classList.add("vp-rv");
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [profile?._id]);
+
   if (error) {
     return <ErrorPage />;
   }
@@ -251,6 +309,18 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
   const modes = modesOf(profile) || "Online";
   const area = profile?.office_area?.label;
   const badges = Array.isArray(profile?.achievements) ? profile.achievements : [];
+  const hours = weeklyHours(profile);
+  const approved = profile?.verification_status === "approved";
+  // every fee as a schema.org Offer, e.g. "Individual Counselling — voice call: ₹800"
+  const offers = (profile?.fees || []).flatMap((svc) => (svc.formats || [])
+    .filter((f) => Number(f.fee) > 0)
+    .map((f) => ({
+      "@type": "Offer",
+      "name": `${svc.name} — ${FORMAT_LABEL[String(f.type || "").toLowerCase()] || f.type}`,
+      "price": Number(f.fee),
+      "priceCurrency": "INR",
+      "url": `https://www.chooseyourtherapist.in/book/${urlKey || id}`,
+    })));
   const profileFaq = [
     minFee && { q: `How much does a session with ${profileName} cost?`, a: `Sessions with ${profileName} start at ₹${minFee.toLocaleString("en-IN")} per session. The fee for each service and format is shown before you pay, and you pay online when you book.` },
     { q: `Does ${first} offer online or in-person sessions?`, a: modes === "Online & in-person"
@@ -258,8 +328,12 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
       : modes === "In-person" ? `${profileName} sees clients in person${area ? ` in ${area}` : ""}. You choose the time and pay online when you book.`
       : `${profileName} sees clients online by video or audio call, so you can join from anywhere in India or abroad.` },
     languagesList.length && { q: `Which languages does ${first} speak in sessions?`, a: `${profileName} offers sessions in ${languagesList.join(", ")}.` },
-    expertiseAreas.length && { q: `What does ${profileName} help with?`, a: `${profileName} works with ${expertiseAreas.slice(0, 8).join(", ")}${expertiseAreas.length > 8 ? ", and more" : ""}.` },
-    { q: `Is ${profileName} a verified ${profileType.toLowerCase()}?`, a: `Yes. Choose Your Therapist checks every psychologist's qualifications${profile?.qualification ? ` (${profileName}: ${profile.qualification})` : ""} and identity documents before their profile goes live.${experience ? ` ${first} has ${experience} of experience.` : ""}` },
+    expertiseAreas.length && { q: `What does ${profileName} help with?`, a: `${profileName} works with ${expertiseAreas.slice(0, 8).map(lowerTopic).join(", ")}${expertiseAreas.length > 8 ? ", and more" : ""}.` },
+    hours.count > 0 && { q: `When is ${first} available for sessions?`, a: `${profileName} sees clients ${hours.count === 7 ? "all 7 days" : `${hours.count} day${hours.count === 1 ? "" : "s"}`} a week (India time): ${hours.text}. The next free slots are shown on this page.` },
+    // only say "verified" when CYT has approved the documents (verification_status), not for profiles still under review
+    approved
+      ? { q: `Is ${profileName} a verified ${profileType.toLowerCase()}?`, a: `Yes. Choose Your Therapist has checked ${first}'s qualifications${profile?.qualification ? ` (${profile.qualification})` : ""} and identity documents.${experience ? ` ${first} has ${experience} of experience.` : ""}` }
+      : { q: `What are ${profileName}'s qualifications?`, a: `${profile?.qualification ? `${profileName} lists ${profile.qualification}` : `${profileName} is a ${profileType.toLowerCase()}`}${experience ? `, with ${experience} of experience` : ""}. Choose Your Therapist reviews the qualifications and identity documents of every psychologist on the platform.` },
     { q: `How do I book a session with ${first}?`, a: `Choose a free time on this page, then confirm and pay online. You get a confirmation by email, and for online sessions a meeting link in My Sessions. Times are shown in India time (IST).` },
   ].filter(Boolean);
 
@@ -272,11 +346,12 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
       "name": profile.qualification
     });
   }
-  if (profile?.rci_number) {
+  const licenceNo = profile?.license_number || profile?.rci_number;
+  if (licenceNo) {
     credentialList.push({
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "license",
-      "name": `RCI Registration No: ${profile.rci_number}`,
+      "name": `Registration No: ${licenceNo}`,
       "recognizedBy": {
         "@type": "Organization",
         "name": "Rehabilitation Council of India",
@@ -371,6 +446,8 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
       "addressCountry": "IN"
     },
     ...(minFee && { "priceRange": `From ₹${minFee} per session` }),
+    ...(offers.length > 0 && { "makesOffer": offers }),
+    ...(hours.spec.length > 0 && { "openingHoursSpecification": hours.spec }),
     "parentOrganization": {
       "@type": "MedicalOrganization",
       "name": "Choose Your Therapist",
@@ -470,40 +547,38 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
       {profile && (
         <>
           <ProfileHeader key={`h-${profile._id}`} pageData={profile} favrioutes={favrioutes} />
-          <ProfileInfoTab key={`i-${profile._id}`} pageData={profile} />
-          {/* the site body is dark green — give the reviews their own white page background so the footer starts below them */}
-          <div className="vp-body" style={{ background: "#fff" }}>
-            <ProfileReview key={`r-${profile._id}`} profile={profile} />
+          {/* 2026-12-03: content on the left, sticky booking panel on the right (desktop); one column below 1024px */}
+          <div style={{ background: "#fff" }}><div className="vp-layout">
+            <div className="vp-main">
+              <ProfileInfoTab key={`i-${profile._id}`} pageData={profile} />
+              <ProfileReview key={`r-${profile._id}`} profile={profile} />
             <section className="pr-about" aria-labelledby="pr-about-h">
               <style dangerouslySetInnerHTML={{ __html: PR_CSS }} />
               <h2 id="pr-about-h">{profileName} — {profileType} in {profileCity}</h2>
               <p>
-                {profileName.split(" ")[0]} offers {(modesOf(profile) || "online").toLowerCase()} sessions
+                {first} offers {(modesOf(profile) || "online").toLowerCase()} sessions
                 {languagesList.length ? ` in ${languagesList.join(", ")}` : ""}
                 {minFee ? `, with fees from ₹${minFee.toLocaleString("en-IN")} per session` : ""}. Book directly on Choose Your Therapist —
                 every psychologist here is verified.
               </p>
-              {badges.length > 0 && (
-                <div className="pr-badges" aria-label="Achievements on CYT">
-                  <span>Achievements on CYT:</span>
-                  {badges.map((b) => (
-                    <a key={b.key} href={`/verify-achievement/${b.code}`} className={`pr-badge ${b.tier}`} title="Verified CYT achievement — see the certificate">
-                      <i aria-hidden="true">🏆</i>{b.title}
-                    </a>
-                  ))}
-                </div>
-              )}
+              {/* links to the matching concern pages — a quiet line, not a second "helps with" list */}
               {concernLinksOf(profile).length > 0 && (
-                <div className="pr-links">
-                  <span>Helps with:</span>
-                  {concernLinksOf(profile).map((c) => <Link key={c.href} href={c.href}>{c.label}</Link>)}
-                </div>
+                <p className="pr-links">
+                  <span>Other psychologists for </span>
+                  {concernLinksOf(profile).map((c, i) => <React.Fragment key={c.href}>{i > 0 && " · "}<Link href={c.href}>{c.label}</Link></React.Fragment>)}
+                </p>
               )}
               {placeLinkOf(profile) && (
                 <p className="pr-place">More verified psychologists in <Link href={placeLinkOf(profile).href}>{placeLinkOf(profile).label}</Link> · <Link href="/view-all-therapist">Browse all psychologists</Link></p>
               )}
             </section>
             <FaqBlock id="profile-faq" title={`Questions about ${profileName}`} items={profileFaq} />
+            </div>
+            <aside className="vp-side" aria-label="Book a session">
+              <div className="vp-side-in"><BookingPanel key={`b-${profile._id}`} pageData={profile} /></div>
+            </aside>
+          </div></div>
+          <div className="vp-body" style={{ background: "#fff" }}>
             <RelatedTherapists
               id="similar"
               title="Similar therapists"
@@ -526,23 +601,57 @@ const PR_CSS = `
 /* one width for every block under the header card: max 1180, 32px / 14px sides (same as the card) */
 .pr-about { max-width: 1180px; margin: 0 auto; padding: 34px 32px 6px; font-family: inherit; }
 .pr-about h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #0f2a1d; letter-spacing: -.2px; }
-.pr-about p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: #334155; max-width: 860px; }
-.pr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
-.pr-links span { font-size: 14px; font-weight: 700; color: #0f2a1d; margin-right: 2px; }
-.pr-links a { padding: 6px 13px; border-radius: 999px; background: #ecfdf3; border: 1px solid #bfe8cf; color: #14532d; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: background .15s; }
-.pr-links a:hover { background: #dcfce7; }
-.pr-place { font-size: 14px !important; color: #64748b !important; }
+.pr-about p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: #2f3d35; max-width: 860px; }
+.pr-links { margin: 4px 0 10px !important; font-size: 14px !important; line-height: 1.8 !important; color: #5f6f66 !important; }
+.pr-links span { color: #46564c; font-weight: 600; }
+.pr-links a { color: #14532d; font-weight: 700; text-decoration: none; border-bottom: 1px solid #cfe6d8; }
+.pr-links a:hover { border-bottom-color: #14532d; }
+.pr-place { font-size: 14px !important; color: #5f6f66 !important; }
 .pr-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
 .pr-badges > span { font-size: 14px; font-weight: 700; color: #0f2a1d; margin-right: 2px; }
 .pr-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 800; text-decoration: none; border: 1px solid; }
 .pr-badge i { font-style: normal; font-size: 14px; }
 .pr-badge.bronze { background: #fbf1e6; border-color: #e7c7a4; color: #8a4f1c; }
-.pr-badge.silver { background: #f3f5f7; border-color: #d3d9df; color: #475569; }
+.pr-badge.silver { background: #f3f5f7; border-color: #d3d9df; color: #46564c; }
 .pr-badge.gold { background: #fdf6e3; border-color: #ecd18f; color: #8a5a06; }
 .pr-badge.platinum { background: #e9f7ee; border-color: #a9dcbb; color: #14532d; }
 .pr-place a { color: #14532d; font-weight: 700; }
 .vp-body .rt { padding-left: 32px; padding-right: 32px; padding-bottom: 40px; }
+
+/* ── two columns on desktop: profile left (~740px), booking panel right, sticky (2026-12-03) ── */
+.vp-layout { max-width: 1180px; margin: 0 auto; padding: 0 32px 10px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; align-items: start; position: relative; }
+.vp-main { min-width: 0; }
+/* the blocks inside the column drop their own page-width padding */
+.vp-main .pit-w, .vp-main .prv-w { max-width: none; padding: 0; }
+.vp-main .pr-about, .vp-main .fqb { max-width: none; }
+.vp-side { position: sticky; top: 92px; padding-top: 6px; }
+/* a short laptop screen: the panel scrolls inside itself instead of losing the Book button */
+.vp-side-in { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; border-radius: 18px; }
+/* one rhythm in the left column: every block is a card with the same edge, padding, gap and heading size */
+.vp-main { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
+.vp-main .pit { padding: 0; }
+.vp-main .pit-stack { gap: 16px; }
+.vp-main .prv, .vp-main .pr-about, .vp-main .fqb { margin: 0; background: #fff; border: 1px solid #e4ece7; border-radius: 16px; padding: 24px 26px; box-shadow: 0 1px 3px rgba(15,61,36,.05); }
+.vp-main .pit-h, .vp-main .prv-head h2, .vp-main .pr-about h2, .vp-main .fqb h2 { font-size: 19px !important; font-weight: 800; letter-spacing: -.1px; margin-top: 0; }
+.vp-main .prv-head { margin-bottom: 14px; }
+.vp-main .prv-empty .prv-head { margin: 0; padding: 0; border: 0; background: none; }
+.vp-main .prv-card { box-shadow: none; background: #fafcfb; }
+.vp-main .pr-about p { max-width: none; }
+.vp-main .pr-about p:last-child { margin-bottom: 0; }
+.vp-main .fqb-list { max-width: none; }
+/* "helps with": 2 columns fit the narrower profile column */
+@media (min-width: 600px) { .vp-main .pit-lg ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  /* same 14px sides as the header card on phones and iPad portrait */
+  .vp-layout { display: block; padding: 0 14px 10px; }
+  .vp-side { display: none; }
+}
 @media (max-width: 599px) {
+  .vp-layout { padding: 0 14px 6px; }
+  .vp-main { gap: 12px; }
+  .vp-main .pit-stack { gap: 12px; }
+  .vp-main .prv, .vp-main .pr-about, .vp-main .fqb { padding: 18px 16px; border-radius: 14px; }
+  .vp-main .pit-h, .vp-main .prv-head h2, .vp-main .pr-about h2, .vp-main .fqb h2 { font-size: 17.5px !important; }
   .pr-about { padding: 28px 14px 4px; }
   .pr-about h2 { font-size: 20px; }
   .vp-body .rt { padding-left: 14px; padding-right: 14px; }

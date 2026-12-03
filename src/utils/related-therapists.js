@@ -7,7 +7,14 @@ import { PLACES, inPlace, placePath } from "./places";
 
 const PHOTO_BASE = "https://api.chooseyourtherapist.in/uploads/images";
 
-export const cleanName = (t) => String(t?.user?.name || t?.name || "").replace(/\s+/g, " ").trim();
+// "shams tabrez" / "SHRUTI CHANDHOK" -> "Shams Tabrez" / "Shruti Chandhok". Only words typed all in one
+// case are changed, so names like "McKenzie" or "D'Souza" stay as the therapist wrote them.
+const properWord = (w) => (w.length > 1 && /[a-z]/i.test(w) && (w === w.toLowerCase() || w === w.toUpperCase())
+  ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+  : w);
+export const properName = (s) => String(s || "").replace(/\s+/g, " ").trim()
+  .split(" ").map((w) => w.split("-").map(properWord).join("-")).join(" ");
+export const cleanName = (t) => properName(t?.user?.name || t?.name || "");
 // "Noida, Uttar Pradesh" -> "Noida"
 export const cityOf = (t) => String(t?.state || t?.user?.state || "").split(",")[0].replace(/\s+/g, " ").trim();
 export const expertiseOf = (t) => String(t?.experties || "").split(",").map((s) => s.trim()).filter(Boolean);

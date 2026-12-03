@@ -39,6 +39,6 @@ const FQB_CSS = `
 .fqb-item summary::-webkit-details-marker { display: none; }
 .fqb-item summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: #14532d; }
 .fqb-item[open] summary::after { content: "–"; }
-.fqb-item p { margin: 0; padding: 0 16px 14px; font-size: 14.5px; line-height: 1.7; color: #334155; }
+.fqb-item p { margin: 0; padding: 0 16px 14px; font-size: 14.5px; line-height: 1.7; color: #2f3d35; }
 @media (max-width: 599px) { .fqb { padding: 22px 14px 8px; } .fqb h2 { font-size: 20px; } }
 `;

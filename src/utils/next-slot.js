@@ -40,20 +40,30 @@ const timeLabel = (mins) => {
  * @returns {{ date: Date, label: string } | null}
  */
 export function nextOpenSlot(availabilities = [], bookedIso = new Set(), now = new Date()) {
+  return nextOpenSlots(availabilities, bookedIso, 1, now)[0] || null;
+}
+
+/**
+ * The next `limit` open slots (same rules), for the profile's booking panel.
+ * @returns {{ date: Date, label: string, day: string, time: string }[]}
+ */
+export function nextOpenSlots(availabilities = [], bookedIso = new Set(), limit = 4, now = new Date()) {
   // availability is India time — work in IST whatever the browser's (or server's) timezone
   const nowMin = istNowMinutes(now);
-  for (let i = 0; i < 14; i++) {
+  const out = [];
+  for (let i = 0; i < 14 && out.length < limit; i++) {
     const d = istDay(now, i);
     const av = availabilities.find((a) => a.day === DAYS[d.getDay()]);
     if (!av?.times?.length) continue;
     const starts = [...new Set(av.times.flatMap((t) => slotStarts(t.open, t.close)))].sort((a, b) => a - b);
     for (const mins of starts) {
+      if (out.length >= limit) break;
       if (i === 0 && mins <= nowMin) continue;
       const at = istInstant(d, Math.floor(mins / 60), mins % 60);
       if (bookedIso.has(at.toISOString())) continue;
       const dayLabel = i === 0 ? "Today" : i === 1 ? "Tomorrow" : `${SDAYS[d.getDay()]} ${d.getDate()} ${MONS[d.getMonth()]}`;
-      return { date: at, label: `${dayLabel}, ${timeLabel(mins)}` };
+      out.push({ date: at, label: `${dayLabel}, ${timeLabel(mins)}`, day: dayLabel, time: timeLabel(mins) });
     }
   }
-  return null;
+  return out;
 }
