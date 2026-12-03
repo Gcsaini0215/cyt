@@ -2,7 +2,6 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
-import Tooltip from "@mui/material/Tooltip";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import Dialog from "@mui/material/Dialog";
@@ -16,7 +15,7 @@ import VerifiedRounded from "@mui/icons-material/VerifiedRounded";
 import ImageTag from "../../utils/image-tag";
 import { therapistPhotoUrl } from "../../utils/og-urls";
 import { getDecodedToken } from "../../utils/jwt";
-import { Facebook, Twitter, Linkedin, Link as LinkIcon, MessageCircle, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 import ConsultationForm from "../home/consultation-form";
 import { getValidServices, getMinMaxPrice } from "../../utils/helpers";
 import ChatBox from "./chat-box";
@@ -26,10 +25,11 @@ const BookingPopup = dynamic(() => import("../global/booking-popup"), { ssr: fal
 
 import { imagePath, InsertFavoriteTherapistUrl, RemoveFavoriteTherapistUrl, BookedSlotsUrl, SubmitConsultationUrl } from "../../utils/url";
 import { postData, fetchData } from "../../utils/actions";
-import { nextOpenSlot } from "../../utils/next-slot";
 import ShareModal from "../global/share-modal";
 import { profilePath, bookPath } from "../../utils/therapist-slug";
 import { useProfileOffers, OfferChip } from "./profile-offers";
+import { useNextSlots } from "./use-next-slots";
+import { cleanName, modesOf } from "../../utils/related-therapists";
 
 export default function ProfileHeader({ pageData, favrioutes }) {
   const router = useRouter();
@@ -46,24 +46,14 @@ export default function ProfileHeader({ pageData, favrioutes }) {
   const [chatOpen, setChatOpen] = React.useState(false);
   const [waitlistDone, setWaitlistDone] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
-  const [nextSlot, setNextSlot] = React.useState(null); // { date, label } | null
   const [waitlistOpen, setWaitlistOpen] = React.useState(false);
   const [wl, setWl] = React.useState({ name: "", phone: "", time: "Any time" });
   const [wlSending, setWlSending] = React.useState(false);
   const [wlError, setWlError] = React.useState("");
   const waitlistKey = `cyt_waitlist_${pageData._id}`;
 
-  // Next open slot — same rules as the booking page (weekly hours minus booked + past slots)
-  React.useEffect(() => {
-    let alive = true;
-    const avail = pageData.availabilities || [];
-    if (!avail.length) { setNextSlot(null); return undefined; }
-    setNextSlot(nextOpenSlot(avail));
-    fetchData(BookedSlotsUrl + pageData._id)
-      .then((r) => { if (alive && r?.status && Array.isArray(r.data)) setNextSlot(nextOpenSlot(avail, new Set(r.data))); })
-      .catch(() => { /* keep the estimate from weekly hours */ });
-    return () => { alive = false; };
-  }, [pageData._id, pageData.availabilities]);
+  // next open slot — same rules as the booking page (shared with the booking panel)
+  const nextSlot = useNextSlots(pageData, 1)[0] || null;
 
   // remember a waitlist request on this device so the button keeps saying so
   React.useEffect(() => {
@@ -101,24 +91,8 @@ export default function ProfileHeader({ pageData, favrioutes }) {
 
   React.useEffect(() => { setMounted(true); }, []);
 
-  // Desktop: once the header's Book button has scrolled away, a small booking card floats bottom-right
-  // (phones/iPad already have the bottom bar). Hidden again near the top and near the footer. 2026-11-15.
-  const [deskCta, setDeskCta] = React.useState(false);
-  React.useEffect(() => {
-    if (isMobile) { setDeskCta(false); return undefined; }
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const nearBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) < 480;
-      const show = window.scrollY > 520 && !nearBottom;
-      setDeskCta((prev) => (prev === show ? prev : show));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, [isMobile]);
+  // Desktop booking lives in the sticky booking panel beside the profile (booking-panel.js) — the old
+  // floating bottom-right Book card is gone (2026-12-03).
 
   // Mobile: Book / Chat live in a bar pinned to the bottom of the screen. Keep it above the
   // site's cookie + location consent bars, and pad the page so nothing hides behind it.
@@ -186,19 +160,11 @@ export default function ProfileHeader({ pageData, favrioutes }) {
     } catch (error) { return false; }
   };
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(profileUrl);
-    setSnackbarText("Profile link copied!");
-    setSnackbarOpen(true);
-  };
 
-  const shareLinks = [
-    { name: "WhatsApp", icon: <MessageCircle size={14} />, url: `https://api.whatsapp.com/send?text=${encodeURIComponent(pageData.user.name)}%20${encodeURIComponent(profileUrl)}`, color: "#25D366" },
-    { name: "LinkedIn", icon: <Linkedin size={14} />, url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(profileUrl)}`, color: "#0A66C2" },
-    { name: "Facebook", icon: <Facebook size={14} />, url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(profileUrl)}`, color: "#1877F2" },
-    { name: "Twitter", icon: <Twitter size={14} />, url: `https://twitter.com/intent/tweet?url=${encodeURIComponent(profileUrl)}&text=${encodeURIComponent(pageData.user.name)}`, color: "#1DA1F2" },
-  ];
 
+  const displayName = cleanName(pageData) || "Therapist";
+  // "New on CYT" only for profiles that joined in the last 90 days — not for everyone without reviews
+  const isNew = (() => { const t = Date.parse(pageData?.createdAt || ""); return !isNaN(t) && Date.now() - t < 90 * 864e5; })();
   const reviews = pageData?.reviews || [];
   const reviewCount = reviews.length;
   const averageRating = reviewCount > 0
@@ -209,8 +175,8 @@ export default function ProfileHeader({ pageData, favrioutes }) {
     const fullStars = Math.floor(rating);
     const hasHalf = rating % 1 >= 0.5;
     return [1, 2, 3, 4, 5].map((i) => {
-      if (i <= fullStars) return <StarIcon key={i} style={{ color: "#e8a824", fontSize: isMobile ? 15 : 17 }} />;
-      if (i === fullStars + 1 && hasHalf) return <StarHalfIcon key={i} style={{ color: "#e8a824", fontSize: isMobile ? 15 : 17 }} />;
+      if (i <= fullStars) return <StarIcon key={i} style={{ color: "#e3a83a", fontSize: isMobile ? 15 : 17 }} />;
+      if (i === fullStars + 1 && hasHalf) return <StarHalfIcon key={i} style={{ color: "#e3a83a", fontSize: isMobile ? 15 : 17 }} />;
       return <StarBorderIcon key={i} style={{ color: "#d8ded9", fontSize: isMobile ? 15 : 17 }} />;
     });
   };
@@ -219,29 +185,10 @@ export default function ProfileHeader({ pageData, favrioutes }) {
     pageData.year_of_exp ? { label: "Experience", value: `${pageData.year_of_exp}` } : null,
     pageData.language_spoken ? { label: "Languages", value: pageData.language_spoken } : null,
     pageData.state ? { label: "Location", value: pageData.state } : null,
+    modesOf(pageData) ? { label: "Sessions", value: modesOf(pageData) } : null,
   ].filter(Boolean);
-
-  const shareRow = (
-    <div style={{ display: "flex", gap: 7, alignItems: "center", justifyContent: isMobile ? "center" : "flex-start" }}>
-      {shareLinks.map((link) => (
-        <Tooltip key={link.name} title={`Share on ${link.name}`} arrow>
-          <a href={link.url} target="_blank" rel="nofollow noopener noreferrer" className="ph-share-icon"
-            style={{ width: 30, height: 30, borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", background: link.color, color: "#fff", flexShrink: 0 }}
-          >{link.icon}<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>Share on {link.name}</span></a>
-        </Tooltip>
-      ))}
-      <Tooltip title="Copy Link" arrow>
-        <div onClick={copyToClipboard} className="ph-share-icon" style={{ width: 30, height: 30, borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", background: "#5b6b62", color: "#fff", cursor: "pointer", flexShrink: 0 }}>
-          <LinkIcon size={14} />
-        </div>
-      </Tooltip>
-      <Tooltip title="More" arrow>
-        <div onClick={() => setIsShareModalOpen(true)} className="ph-share-icon" style={{ width: 30, height: 30, borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", background: "#0f3d24", color: "#fff", cursor: "pointer", flexShrink: 0 }}>
-          <Share2 size={14} />
-        </div>
-      </Tooltip>
-    </div>
-  );
+  const FACT_ICON = { Experience: "feather-briefcase", Languages: "feather-globe", Location: "feather-map-pin", Sessions: "feather-video" };
+  const priceText = getMinMaxPrice(pageData.fees || []);
 
   return (
     <>
@@ -265,8 +212,8 @@ export default function ProfileHeader({ pageData, favrioutes }) {
         .ph-next-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
         .ph-sticky-next { color: #16a34a; font-weight: 700; }
         .waitlist-btn:disabled { cursor: default; color: #14532d !important; border-color: #bbf7d0 !important; background: #f0fdf4; transform: none !important; box-shadow: none !important; }
-        .ph-wl-form label { display: block; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .4px; margin: 12px 0 6px; }
-        .ph-wl-form input, .ph-wl-form select { width: 100%; height: 46px; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0 12px; font-size: 14.5px; background: #f8fafc; outline: none; box-sizing: border-box; }
+        .ph-wl-form label { display: block; font-size: 12px; font-weight: 700; color: #5f6f66; text-transform: uppercase; letter-spacing: .4px; margin: 12px 0 6px; }
+        .ph-wl-form input, .ph-wl-form select { width: 100%; height: 46px; border: 1.5px solid #dfe7e2; border-radius: 10px; padding: 0 12px; font-size: 14.5px; background: #f7faf8; outline: none; box-sizing: border-box; }
         .ph-wl-form input:focus, .ph-wl-form select:focus { border-color: #14532d; background: #fff; }
 
         /* ── mobile sticky Book / Chat bar ── */
@@ -282,7 +229,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
         @keyframes phStickyIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
         .ph-sticky-fee { flex: 1; min-width: 0; line-height: 1.2; }
         .ph-sticky-fee b { display: block; font-size: 14.5px; font-weight: 800; color: #0f3d24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ph-sticky-fee small { display: block; font-size: 11px; color: #64748b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .ph-sticky-fee small { display: block; font-size: 11px; color: #5f6f66; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
         @media (max-width: 400px) {
           .ph-sticky { gap: 8px; padding-left: 10px; padding-right: 10px; }
           .ph-sticky-fee b { font-size: 13.5px; }
@@ -307,16 +254,21 @@ export default function ProfileHeader({ pageData, favrioutes }) {
         .ph-sticky-book:active, .ph-sticky-chat:active { transform: scale(0.97); }
         /* letterhead banner: warm sunlit calm-room photo with a soft green-to-gold wash (separates it from the
            white navbar and keeps the white card readable) */
+        /* soft green-to-gold wash (2026-12-03): the calm-room photo said nothing about the therapist and
+           pushed the card down — same light banner family as About / Our Story */
         .ph-banner { position: relative; overflow: hidden;
-          background:
-            linear-gradient(180deg, rgba(11,47,28,.55) 0%, rgba(11,47,28,.28) 45%, rgba(60,42,8,.35) 100%),
-            #3b3324 url("/assets/img/hero/in-calm-room-1920.webp") center 58% / cover no-repeat; }
-        .ph-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(212,161,47,.6), transparent); }
-        @media (max-width: 599px) {
-          .ph-banner { background:
-            linear-gradient(180deg, rgba(11,47,28,.5) 0%, rgba(11,47,28,.25) 50%, rgba(60,42,8,.35) 100%),
-            #3b3324 url("/assets/img/hero/in-calm-room-900.webp") 65% 60% / cover no-repeat; }
-        }
+          background: linear-gradient(120deg, #dcefe2 0%, #f3efd9 55%, #e2f1e6 100%); }
+        .ph-banner::before { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -190px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(104,182,136,.45), rgba(104,182,136,0)); }
+        .ph-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(212,161,47,.5), transparent); }
+        .ph-new { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #ecfdf3; border: 1px solid #bfe8cf; color: #14532d; font-size: 12px; font-weight: 800; }
+        .ph-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+        .ph-facts { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid #ecefec; }
+        .ph-fact { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 10px; background: #f6faf7; border: 1px solid #e4ece7; font-size: 13px; color: #2f3d35; white-space: nowrap; }
+        .ph-fact i { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: #e3f3e8; color: #16753f; font-size: 12.5px; }
+        .ph-fact b { font-weight: 700; color: #0f2a1d; }
+        .ph-mprice { flex-basis: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #46564c; }
+        .ph-mprice b { color: #0f2a1d; font-weight: 800; font-size: 14px; }
         /* ── desktop floating Book card (shown after the header's Book button scrolls away) ── */
         .ph-desk-cta {
           position: fixed; right: 24px; bottom: 24px; z-index: 9989; width: min(380px, calc(100vw - 48px));
@@ -328,7 +280,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
         @keyframes phDeskIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         .ph-desk-cta-who { flex: 1; min-width: 0; line-height: 1.25; }
         .ph-desk-cta-who b { display: block; font-size: 14.5px; font-weight: 800; color: #0f3d24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ph-desk-cta-who small { display: block; font-size: 12px; color: #64748b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .ph-desk-cta-who small { display: block; font-size: 12px; color: #5f6f66; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
         @media (prefers-reduced-motion: reduce) { .ph-sticky { animation: none; transition: none; } .ph-desk-cta { animation: none; } }
       ` }} />
 
@@ -336,8 +288,8 @@ export default function ProfileHeader({ pageData, favrioutes }) {
       {/* warm calm-room photo (hero/in-calm-room) under a green-gold wash. Tried flat light pastel (melted into the white navbar) and flat dark green (too plain).
           The old dark photo was: #111 url('/assets/img/profile-banner-calm-room.jpg') center 55% / cover */}
       <div className="ph-banner" style={{
-        paddingTop: isMobile ? 0 : 64,
-        paddingBottom: isMobile ? 104 : 128,
+        paddingTop: isMobile ? 0 : 36,
+        paddingBottom: isMobile ? 96 : 112,
       }} aria-hidden="true">
         
       </div>
@@ -368,13 +320,11 @@ export default function ProfileHeader({ pageData, favrioutes }) {
           position: "relative",
         }}>
 
-          {/* mobile: one share button instead of the full icon row */}
-          {isMobile && (
-            <button type="button" onClick={() => setIsShareModalOpen(true)} aria-label="Share this profile"
-              style={{ position: "absolute", top: 10, right: 10, width: 32, height: 32, borderRadius: 8, border: "1px solid #e3e8e4", background: "#fff", color: "#0f3d24", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-              <Share2 size={15} />
-            </button>
-          )}
+          {/* one share button (all sizes) — it opens the share sheet with WhatsApp, LinkedIn, copy link… */}
+          <button type="button" onClick={() => setIsShareModalOpen(true)} aria-label="Share this profile"
+            style={{ position: "absolute", top: isMobile ? 10 : 18, right: isMobile ? 10 : 18, height: isMobile ? 32 : 36, padding: isMobile ? 0 : "0 12px", width: isMobile ? 32 : "auto", gap: 6, borderRadius: 8, border: "1px solid #e3e8e4", background: "#fff", color: "#0f3d24", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 700 }}>
+            <Share2 size={15} />{!isMobile && "Share"}
+          </button>
 
           {/* ── PHOTO ── */}
           <div style={{ flexShrink: 0, position: "relative" }}>
@@ -389,7 +339,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
                   so the photo on the page and the one in the sitemap never matched and the profile showed no image
                   in Google. It's the main picture above the fold: load it now, not lazily. */}
               <ImageTag
-                alt={`${pageData.user.name}${pageData.profile_type ? `, ${pageData.profile_type}` : ""}${pageData.state ? ` in ${pageData.state}` : ""}`}
+                alt={`${displayName}${pageData.profile_type ? `, ${pageData.profile_type}` : ""}${pageData.state ? ` in ${pageData.state}` : ""}`}
                 src={therapistPhotoUrl(pageData) || `${imagePath}/${pageData.user.profile}`}
                 loading="eager"
                 width={148}
@@ -423,7 +373,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
                 {/* the blue tick sits with the last word, so a long name never leaves it alone on a new line. A plain SVG,
                     not an MUI icon: MUI puts a <style> tag inside the H1 and search engines read the CSS as part of the name */}
                 {(() => {
-                  const words = String(pageData.user.name || "").trim().split(/\s+/);
+                  const words = displayName.split(/\s+/);
                   const last = words.pop() || "";
                   return <>{words.length ? `${words.join(" ")} ` : ""}<span style={{ whiteSpace: "nowrap" }}>{last}<svg viewBox="0 0 24 24" role="img" aria-label="Verified therapist" focusable="false" style={{ width: isMobile ? (isTab ? 22 : 18) : 24, height: isMobile ? (isTab ? 22 : 18) : 24, fill: "#1d9bf0", marginLeft: 6, verticalAlign: "-0.12em", display: "inline-block" }}><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48z" /></svg></span></>;
                 })()}
@@ -434,7 +384,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
             <p style={{ margin: isMobile ? "0 0 4px" : "0 0 6px", fontSize: isMobile ? (isTab ? 12.5 : 10.5) : 13.5, color: "#0f3d24", fontWeight: 700, textTransform: "uppercase", letterSpacing: isMobile ? "0.8px" : "1.2px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {pageData.profile_type || "Therapist"}
               {/* earned badge (rating 4.5+, 3+ reviews, active) — inline so the header doesn't grow */}
-              {pageData.top_therapist && <span title="CYT Top therapist — highly rated and active" style={{ display: "inline-block", marginLeft: 8, padding: "1px 8px", borderRadius: 999, background: "linear-gradient(135deg, #f0cf7a, #c48a1c)", color: "#3d2a00", fontSize: isMobile ? 9.5 : 11, letterSpacing: ".4px", verticalAlign: "1px" }}>★ Top therapist</span>}
+              {pageData.top_therapist && <span title="CYT Top therapist — highly rated and active" style={{ display: "inline-block", marginLeft: 8, padding: "1px 8px", borderRadius: 999, background: "linear-gradient(135deg, #ecc77d, #c48a1c)", color: "#3d2a00", fontSize: isMobile ? 9.5 : 11, letterSpacing: ".4px", verticalAlign: "1px" }}>★ Top therapist</span>}
             </p>
 
             {/* Qualification */}
@@ -446,28 +396,29 @@ export default function ProfileHeader({ pageData, favrioutes }) {
             )}
 
             {/* Stars */}
-            <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "flex-start", marginBottom: isMobile ? 0 : 14 }}>
-              <div style={{ display: "flex" }}>{renderStars(averageRating)}</div>
-              <span style={{ fontSize: 12.5, color: "#374b40", fontWeight: 700 }}>{averageRating > 0 ? averageRating.toFixed(1) : "New"}</span>
-              {reviewCount > 0 && <span style={{ fontSize: 11.5, color: "#8a978f" }}>({reviewCount} reviews)</span>}
+            {/* rating — a therapist without reviews yet gets a friendly "New on CYT" tag, not five grey stars */}
+            <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "flex-start", marginBottom: isMobile ? 0 : 16 }}>
+              {reviewCount > 0 ? (
+                <>
+                  <div style={{ display: "flex" }}>{renderStars(averageRating)}</div>
+                  <span style={{ fontSize: 12.5, color: "#374b40", fontWeight: 700 }}>{averageRating.toFixed(1)}</span>
+                  <a href="#write-review" style={{ fontSize: 11.5, color: "#8a978f", textDecoration: "none" }}>({reviewCount} review{reviewCount === 1 ? "" : "s"})</a>
+                </>
+              ) : isNew ? (
+                <span className="ph-new">New on CYT</span>
+              ) : null}
             </div>
 
-            {/* Quick facts line — academic byline style, always one line (the last value gets "…") */}
+            {/* key facts with icons (desktop) — experience, languages, location, session formats */}
             {credentialFacts.length > 0 && !isMobile && (
-              <div style={{
-                display: "flex", flexWrap: "nowrap", gap: 16, minWidth: 0, overflow: "hidden", whiteSpace: "nowrap",
-                fontSize: 12, color: "#5b6b62", borderTop: "1px solid #ecefec", paddingTop: 12,
-              }}>
-                {credentialFacts.map((f, i) => {
-                  const last = i === credentialFacts.length - 1;
-                  return (
-                    <span key={f.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: last ? 1 : 0, minWidth: last ? 0 : "auto" }}>
-                      {i > 0 && <span style={{ color: "#c9d1cb" }}>·</span>}
-                      <strong style={{ color: "#122019", fontWeight: 700 }}>{f.label}:</strong>
-                      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{f.value}</span>
-                    </span>
-                  );
-                })}
+              <div className="ph-facts">
+                {credentialFacts.map((f) => (
+                  <span key={f.label} className="ph-fact" title={f.label}>
+                    <i className={FACT_ICON[f.label]} aria-hidden="true" />
+                    <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)" }}>{f.label}: </span>
+                    <b>{f.label === "Experience" ? `${f.value} exp.` : f.value}</b>
+                  </span>
+                ))}
               </div>
             )}
 
@@ -477,12 +428,12 @@ export default function ProfileHeader({ pageData, favrioutes }) {
 
           {/* mobile: experience · languages · location as one line under the photo row */}
           {isMobile && credentialFacts.length > 0 && (
-            <div style={{ flexBasis: "100%", minWidth: 0, display: "flex", flexWrap: "nowrap", gap: isTab ? 18 : 12, paddingTop: 10, borderTop: "1px solid #ecefec", fontSize: isTab ? 13.5 : 12, color: "#475569", whiteSpace: "nowrap", overflow: "hidden" }}>
+            <div style={{ flexBasis: "100%", minWidth: 0, display: "flex", flexWrap: "nowrap", gap: isTab ? 18 : 12, paddingTop: 10, borderTop: "1px solid #ecefec", fontSize: isTab ? 13.5 : 12, color: "#46564c", whiteSpace: "nowrap", overflow: "hidden" }}>
               {credentialFacts.map((f, i) => {
                 const last = i === credentialFacts.length - 1;
                 return (
                   <span key={f.label} style={{ display: "inline-flex", alignItems: "center", gap: 4, flexShrink: last ? 1 : 0, minWidth: last ? 0 : "auto" }}>
-                    <i className={f.label === "Experience" ? "feather-briefcase" : f.label === "Languages" ? "feather-globe" : "feather-map-pin"} style={{ color: "#16a34a", fontSize: isTab ? 13.5 : 12, flexShrink: 0 }} aria-hidden="true" />
+                    <i className={FACT_ICON[f.label]} style={{ color: "#16a34a", fontSize: isTab ? 13.5 : 12, flexShrink: 0 }} aria-hidden="true" />
                     <span className="na-sr" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)" }}>{f.label}: </span>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{f.value}</span>
                   </span>
@@ -490,31 +441,16 @@ export default function ProfileHeader({ pageData, favrioutes }) {
               })}
             </div>
           )}
-          {isMobile && <OfferChip offers={offers} bookHref={bookPath(pageData)} compact />}
-
-          {/* ── DESKTOP ACTION COLUMN ── */}
-          {!isMobile && (
-            <div style={{ flexShrink: 0, width: 208, display: "flex", flexDirection: "column", gap: 9, alignSelf: "center" }}>
-              {offers.length > 0 ? (
-                /* with a live coupon: the offer card carries the Book button (the code goes with it) */
-                <OfferChip offers={offers} bookHref={bookPath(pageData)} onBook={handleClick} />
-              ) : (
-                <>
-                  {nextSlot && (
-                    <div className="ph-next">
-                      <span className="ph-next-dot" aria-hidden="true" />
-                      <span>Next available<b>{nextSlot.label}</b></span>
-                    </div>
-                  )}
-                  <button onClick={handleClick} className="book-btn" style={{ width: "100%", padding: "13px 18px", borderRadius: 4, color: "#fff", fontWeight: 700, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: "0.2px" }}>
-                    Book a Session
-                  </button>
-                </>
-              )}
-              <AskButton therapistId={pageData._id} name={pageData.user?.name} photo={pageData.user?.profile || null} onBook={handleClick} />
-              <div style={{ paddingTop: 4, borderTop: "1px solid #ecefec", marginTop: 2 }}>{shareRow}</div>
+          {/* phone / iPad portrait: price + next free time right in the card */}
+          {isMobile && (priceText !== "--" || nextSlot) && (
+            <div className="ph-mprice">
+              {priceText !== "--" && <span><b>{priceText}</b> / session</span>}
+              {nextSlot && <span className="ph-next" style={{ padding: "4px 9px" }}><span className="ph-next-dot" aria-hidden="true" />Next: {nextSlot.label}</span>}
             </div>
           )}
+          {isMobile && <OfferChip offers={offers} bookHref={bookPath(pageData)} compact />}
+
+          {/* desktop: Book / Ask / fees / slots live in the sticky booking panel beside the profile (booking-panel.js) */}
         </div>
       </div>
 
@@ -525,37 +461,22 @@ export default function ProfileHeader({ pageData, favrioutes }) {
             return price && price !== "--" ? (
               <div className="ph-sticky-fee"><b>{price}</b><small>{nextSlot ? <>Next: <span className="ph-sticky-next">{nextSlot.label}</span></> : "per session"}</small></div>
             ) : (
-              <div className="ph-sticky-fee"><b>{pageData.user?.name?.split(" ")[0] || "Therapist"}</b><small>{pageData.profile_type || "Therapist"}</small></div>
+              <div className="ph-sticky-fee"><b>{displayName.split(" ")[0]}</b><small>{pageData.profile_type || "Therapist"}</small></div>
             );
           })()}
-          <AskButton therapistId={pageData._id} variant="icon" name={pageData.user?.name} photo={pageData.user?.profile || null} onBook={handleClick} />
-          <button type="button" className="ph-sticky-book" onClick={handleClick}>Book Session</button>
-        </div>,
-        document.body
-      )}
-
-      {mounted && !isMobile && deskCta && !chatOpen && createPortal(
-        <div className="ph-desk-cta" role="region" aria-label="Book this therapist">
-          <div className="ph-desk-cta-who">
-            <b>{pageData.user?.name || "Therapist"}</b>
-            {(() => {
-              const price = getMinMaxPrice(pageData.fees || []);
-              return <small>{price && price !== "--" ? price : pageData.profile_type || "Therapist"}{nextSlot ? <> · Next: <span className="ph-sticky-next">{nextSlot.label}</span></> : null}</small>;
-            })()}
-          </div>
-          <AskButton therapistId={pageData._id} variant="round" name={pageData.user?.name} photo={pageData.user?.profile || null} onBook={handleClick} />
+          <AskButton therapistId={pageData._id} variant="icon" name={displayName} photo={pageData.user?.profile || null} onBook={handleClick} />
           <button type="button" className="ph-sticky-book" onClick={handleClick}>Book Session</button>
         </div>,
         document.body
       )}
 
       <Dialog open={waitlistOpen} onClose={() => setWaitlistOpen(false)} maxWidth="xs" fullWidth PaperProps={{ style: { borderRadius: 18 } }}>
-        <IconButton aria-label="close" onClick={() => setWaitlistOpen(false)} sx={{ position: "absolute", right: 10, top: 10, color: "#64748b" }}>
+        <IconButton aria-label="close" onClick={() => setWaitlistOpen(false)} sx={{ position: "absolute", right: 10, top: 10, color: "#5f6f66" }}>
           <CloseIcon />
         </IconButton>
         <DialogContent sx={{ p: 3 }}>
-          <h3 style={{ margin: "0 36px 4px 0", fontSize: 20, fontWeight: 800, color: "#122019" }}>Join {pageData.user?.name?.split(" ")[0] || "the"}&rsquo;s waitlist</h3>
-          <p style={{ margin: 0, fontSize: 13.5, color: "#64748b", lineHeight: 1.5 }}>We&rsquo;ll call you as soon as a slot that suits you opens up.</p>
+          <h3 style={{ margin: "0 36px 4px 0", fontSize: 20, fontWeight: 800, color: "#122019" }}>Join {displayName.split(" ")[0]}&rsquo;s waitlist</h3>
+          <p style={{ margin: 0, fontSize: 13.5, color: "#5f6f66", lineHeight: 1.5 }}>We&rsquo;ll call you as soon as a slot that suits you opens up.</p>
           <form className="ph-wl-form" onSubmit={submitWaitlist} noValidate>
             <label htmlFor="ph-wl-name">Your name</label>
             <input id="ph-wl-name" autoComplete="name" value={wl.name} onChange={(e) => setWl((w) => ({ ...w, name: e.target.value }))} placeholder="Full name" />
@@ -579,12 +500,12 @@ export default function ProfileHeader({ pageData, favrioutes }) {
         <Alert onClose={() => setSnackbarOpen(false)} severity="success" sx={{ width: "100%" }}>{snackbarText}</Alert>
       </Snackbar>
 
-      <ShareModal open={isShareModalOpen} onClose={() => setIsShareModalOpen(false)} url={profileUrl} title={`${pageData.user.name} - ${pageData.profile_type}`} description={`${pageData.user.name}, a ${pageData.profile_type} based in ${pageData.state}. Book a session today!`} />
+      <ShareModal open={isShareModalOpen} onClose={() => setIsShareModalOpen(false)} url={profileUrl} title={`${displayName} - ${pageData.profile_type}`} description={`${displayName}, a ${pageData.profile_type} based in ${pageData.state}. Book a session today!`} />
 
       {chatOpen && (
         <ChatBox
           therapistId={pageData._id}
-          therapistName={pageData.user.name}
+          therapistName={displayName}
           therapistPhoto={pageData.user.profile ? `https://api.chooseyourtherapist.in/uploads/images/${pageData.user.profile}` : null}
           onClose={() => setChatOpen(false)}
           isMobile={isMobile}
@@ -592,7 +513,7 @@ export default function ProfileHeader({ pageData, favrioutes }) {
       )}
 
       <Dialog open={isConsultationModalOpen} onClose={() => setIsConsultationModalOpen(false)} maxWidth="sm" fullWidth PaperProps={{ style: { borderRadius: 24, padding: 0 } }}>
-        <IconButton aria-label="close" onClick={() => setIsConsultationModalOpen(false)} sx={{ position: "absolute", right: 12, top: 12, color: "#1e293b", zIndex: 10, background: "rgba(255,255,255,0.8)", "&:hover": { background: "#fff" } }}>
+        <IconButton aria-label="close" onClick={() => setIsConsultationModalOpen(false)} sx={{ position: "absolute", right: 12, top: 12, color: "#1f2d25", zIndex: 10, background: "rgba(255,255,255,0.8)", "&:hover": { background: "#fff" } }}>
           <CloseIcon />
         </IconButton>
         <DialogContent sx={{ p: isMobile ? 2 : 4, pt: isMobile ? 5 : 4 }}>

@@ -2,6 +2,7 @@
 // Built like the share cards (sharp + Pango text, Noto Sans) — CYT's own certificate for a therapist's
 // achievement on CYT: white paper, green + gold frame, a faint CYT watermark, the numbers in small panels,
 // the tier medal, Choose Your Therapist as the issuer (no personal signature), and a QR + ID that verify it at /verify-achievement/<code>.
+import { properName } from "./related-therapists";
 import path from "path";
 import fs from "fs";
 import sharp from "sharp";
@@ -128,7 +129,7 @@ export async function certificatePng(c, { sample = false } = {}) {
 
   const pre = await text("This is to certify that", { size: 26, color: MUTE, face: "italic" });
   layers.push(centred(pre, y)); y += pre.info.height + 14;
-  const name = await text(esc(c.therapist?.name || "Therapist"), { size: 64, bold: true, color: INK, width: 1300, face: "serif" });
+  const name = await text(esc(properName(c.therapist?.name) || "Therapist"), { size: 64, bold: true, color: INK, width: 1300, face: "serif" });
   layers.push(centred(name, y)); y += name.info.height + 8;
   layers.push({ input: Buffer.from(`<svg width="700" height="3"><rect width="700" height="2" fill="${GOLD}" fill-opacity=".7"/></svg>`), left: Math.round(W / 2 - 350), top: y }); y += 16;
   const role = [c.therapist?.profile_type, String(c.therapist?.state || "").split(",")[0]].filter(Boolean).join("   ·   ");

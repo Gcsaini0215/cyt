@@ -16,7 +16,7 @@ import { getValidServices } from "../../utils/helpers";
 import { getToken } from "../../utils/jwt";
 import { isObjectId } from "../../utils/therapist-slug";
 import { getSlugMaps, currentSlugFor } from "../../utils/therapist-slug-maps";
-import { profileSeo, cleanName } from "../../utils/related-therapists";
+import { profileSeo, cleanName, properName } from "../../utils/related-therapists";
 import { FREE_TESTS } from "../../components/self-assessment/tests";
 import { istDay, istParts, istNowMinutes, istInstant, isAwayFromIst, localTimeLabel } from "../../utils/ist";
 import { therapistCardUrl, siteCardUrl } from "../../utils/og-urls";
@@ -87,14 +87,14 @@ function TherapistBar({ profile, selFmt, couponSave }) {
       background: "#fff", borderBottom: "1px solid #e5e7eb",
       padding: "12px 20px", display: "flex", alignItems: "center", gap: 14,
     }}>
-      <img src={avatar} alt={profile?.user?.name || "Psychologist"} style={{
+      <img src={avatar} alt={properName(profile?.user?.name) || "Psychologist"} style={{
         width: 44, height: 44, borderRadius: 8, objectFit: "cover",
         objectPosition: "top", border: `2px solid ${GOLD}`, flexShrink: 0,
       }} onError={e => { e.target.src = defaultProfile; }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 700, fontSize: 15, color: "#132a1c",
           overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {profile?.user?.name}
+          {properName(profile?.user?.name)}
         </div>
         <div style={{ fontSize: 12, color: "#64748b", marginTop: 1 }}>
           {profile?.profile_type || "Mental Health Professional"}
@@ -189,7 +189,7 @@ const mapSrc = (pl) => (pl.centre
 
 function InPersonWhere({ profile }) {
   const place = practicePlace(profile);
-  const first = String(profile?.user?.name || "The therapist").trim().split(/\s+/)[0];
+  const first = String(properName(profile?.user?.name) || "The therapist").trim().split(/\s+/)[0];
   const [dist, setDist] = React.useState(null); // km
   const [locState, setLocState] = React.useState(""); // "" | "asking" | "denied"
   const exact = !!place?.exact;
@@ -818,7 +818,7 @@ export default function BookPage({ initialProfile = null, id: ssrId, urlKey }) {
             <h2 className="bk-h2">Pick an open slot to start booking</h2>
             <p className="bk-sub">
               {grid.days.length
-                ? `${profile.user?.name?.split(" ")[0]}'s availability — next ${grid.days.length} open day${grid.days.length > 1 ? "s" : ""}`
+                ? `${properName(profile.user?.name).split(" ")[0]}'s availability — next ${grid.days.length} open day${grid.days.length > 1 ? "s" : ""}`
                 : "No availability published yet"}
               {awayTz && grid.days.length > 0 && <><br /><b style={{ color: "#9a6a12" }}>All times are India time (IST).</b> You'll see your local time before you pay.</>}
             </p>
@@ -1131,7 +1131,7 @@ export default function BookPage({ initialProfile = null, id: ssrId, urlKey }) {
       {/* Summary rows */}
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, overflow: "hidden", marginBottom: 16 }}>
         {[
-          { k: "Therapist", v: profile.user?.name },
+          { k: "Therapist", v: properName(profile.user?.name) },
           { k: "Service",   v: selSvc?.name },
           { k: "Format",    v: selFmt?.type },
           { k: "Mode",      v: mode === "video" ? "Video Call" : mode === "audio" ? "Voice Call" : "In-Person" },
@@ -1150,7 +1150,7 @@ export default function BookPage({ initialProfile = null, id: ssrId, urlKey }) {
       {/* How to pay: one session, a pack (4 / 6 at a discount), or a session from a pack already bought */}
       {base > 0 && (
         <div className="bk-pack">
-          <div className="bk-pack-h"><b>How would you like to book?</b><span>Packs are with {profile.user?.name?.split(" ")[0] || "this therapist"} — book the rest any time in {packCfg.days} days.</span></div>
+          <div className="bk-pack-h"><b>How would you like to book?</b><span>Packs are with {properName(profile.user?.name).split(" ")[0] || "this therapist"} — book the rest any time in {packCfg.days} days.</span></div>
           {myPack && (
             <label className={`bk-pack-opt use${plan === "use" ? " on" : ""}`}>
               <input type="radio" name="bkplan" checked={plan === "use"} onChange={() => setPayPlan("use")} />
@@ -1174,7 +1174,7 @@ export default function BookPage({ initialProfile = null, id: ssrId, urlKey }) {
             );
           })}
           {packN > 0 && <p className="bk-pack-note">This booking is session 1 of {packN}. Unused sessions aren&apos;t refunded after {packCfg.days} days. Coupons and referral credit can&apos;t be used with a pack.</p>}
-          {otherPack && <p className="bk-pack-note">Your pack with {profile.user?.name?.split(" ")[0]} is for {otherPack.service} · {otherPack.format} — choose that to book from it.</p>}
+          {otherPack && <p className="bk-pack-note">Your pack with {properName(profile.user?.name).split(" ")[0]} is for {otherPack.service} · {otherPack.format} — choose that to book from it.</p>}
         </div>
       )}
 
@@ -1183,7 +1183,7 @@ export default function BookPage({ initialProfile = null, id: ssrId, urlKey }) {
         <div className="bk-clin">
           <div className="bk-clin-h">
             <b>Add a clinical assessment <span>(optional)</span></b>
-            <p>Answer a standard questionnaire online before your session — {profile.user?.name?.split(" ")[0] || "your psychologist"} gets an automatic report and goes through it with you. Up to 3.</p>
+            <p>Answer a standard questionnaire online before your session — {properName(profile.user?.name).split(" ")[0] || "your psychologist"} gets an automatic report and goes through it with you. Up to 3.</p>
           </div>
           <div className="bk-clin-list">
             {FREE_TESTS.filter((t) => clinPrices[t.key]?.active).map((t) => {
