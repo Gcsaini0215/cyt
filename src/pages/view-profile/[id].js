@@ -308,7 +308,6 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
   const first = profileName.replace(/^dr\.?\s+/i, "").split(" ")[0];
   const modes = modesOf(profile) || "Online";
   const area = profile?.office_area?.label;
-  const badges = Array.isArray(profile?.achievements) ? profile.achievements : [];
   const hours = weeklyHours(profile);
   const approved = profile?.verification_status === "approved";
   // every fee as a schema.org Offer, e.g. "Individual Counselling — voice call: ₹800"
@@ -377,8 +376,6 @@ export default function ViewProfile({ initialProfile, id, urlKey, related = [], 
     },
     "url": currentUrl,
     "knowsLanguage": languagesList,
-    // CYT achievements the therapist has earned (each verifiable at /verify-achievement/<code>)
-    ...(badges.length > 0 && { "award": badges.map((b) => `${b.title} — Choose Your Therapist`) }),
     "medicalSpecialty": profileType,
     "worksFor": {
       "@type": "MedicalOrganization",
