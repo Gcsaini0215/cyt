@@ -217,7 +217,13 @@ const BookingPopup = ({ delay = 12000, scrollAt = 0.3, forTherapist = false, sho
   // keep the teaser above a page's own bottom bar (therapist profiles pin a Book bar)
   useEffect(() => {
     if (!teaser) return undefined;
-    const read = () => setLift(document.body.classList.contains("ph-has-sticky-cta") ? 92 : 0);
+    // stack above the site's cookie / location consent bars too (they sit at the bottom for new visitors)
+    const read = () => {
+      const bars = ["cyt-cookie-consent-bar", "cyt-location-consent-bar"]
+        .map((id) => document.getElementById(id)?.offsetHeight || 0)
+        .reduce((a, b) => a + b, 0);
+      setLift((document.body.classList.contains("ph-has-sticky-cta") ? 92 : 0) + (bars ? bars + 8 : 0));
+    };
     read();
     const iv = setInterval(read, 800);
     return () => clearInterval(iv);
