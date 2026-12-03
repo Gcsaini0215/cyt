@@ -9,8 +9,8 @@ export default function ServiceQuality() {
           string child hydration-mismatches and silently breaks any rule
           with a quote in it (content: ""; here included). */}
       <style dangerouslySetInnerHTML={{ __html: `
-        .sq-section { background: #0f172a; padding: 72px 0; }
-        .sq-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #4ade80; letter-spacing: 1.4px; text-transform: uppercase; background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.2); padding: 5px 14px; border-radius: 50px; margin-bottom: 14px; }
+        .sq-section { background: #0f3d24; padding: 72px 0; }
+        .sq-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #ecc77d; letter-spacing: 1.4px; text-transform: uppercase; background: rgba(227,168,58,.12); border: 1px solid rgba(227,168,58,.3); padding: 5px 14px; border-radius: 50px; margin-bottom: 14px; }
         .sq-h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 900; color: #fff; line-height: 1.2; margin: 0 0 12px; }
         .sq-lead { font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.7; margin: 0; }
 
@@ -53,7 +53,7 @@ export default function ServiceQuality() {
         <div className="container">
           <div className="text-center mb-5">
             <span className="sq-tag">About The Platform</span>
-            <h2 className="sq-h2">What Choose Your Therapist <span style={{ color: "#4ade80" }}>Stands For</span></h2>
+            <h2 className="sq-h2">What Choose Your Therapist <span style={{ color: "#ecc77d" }}>Stands For</span></h2>
           </div>
 
           <div className="sq-cols">
@@ -92,7 +92,7 @@ export default function ServiceQuality() {
               <p>
                 Our network of <Link href="/view-all-therapist">verified psychologists, counsellors,
                 and psychiatrists</Link> — each screened for qualifications, licenses, and clinical
-                experience — offers sessions online by video or audio call, or in person at our
+                experience — offers sessions online by video or audio call, or in person at our{" "}
                 <Link href="/noida-appointment">therapy centre in Noida</Link>.
               </p>
               <p>
