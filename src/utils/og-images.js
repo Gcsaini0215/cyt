@@ -31,10 +31,11 @@ const ensureBold = () => boldReady || (boldReady = fs.existsSync(FONT_BOLD)
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export async function therapistBySlug(file) {
+// `fresh` skips the 10-minute therapist-list cache (e.g. a just-changed profile photo)
+export async function therapistBySlug(file, { fresh = false } = {}) {
   const slug = String(file || "").replace(/\.(jpe?g|png)$/i, "");
-  let maps = await getSlugMaps();
-  if (!maps.bySlug[slug]) maps = await getSlugMaps(true);
+  let maps = await getSlugMaps(fresh);
+  if (!maps.bySlug[slug] && !fresh) maps = await getSlugMaps(true);
   const id = maps.bySlug[slug];
   return id ? maps.list.find((t) => String(t._id) === String(id)) : null;
 }
