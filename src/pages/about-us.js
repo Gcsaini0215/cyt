@@ -159,7 +159,7 @@ const peopleSchema = [
     "@type": "Person",
     "@id": "https://www.chooseyourtherapist.in/about-us#shubham-kumar",
     "name": "Shubham Kumar",
-    "jobTitle": "Associate Psychologist & Head of Operations",
+    "jobTitle": "Associate Psychologist & Founding Member",
     "image": "https://www.chooseyourtherapist.in/images/team/shubham-kumar.jpg",
     "worksFor": { "@id": "https://www.chooseyourtherapist.in#organization" }
   }
