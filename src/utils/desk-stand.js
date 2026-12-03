@@ -22,7 +22,29 @@ const INK = "#0f2a1d", GREEN = "#0f3d24", MID = "#1e7a4c", GOLD = "#c98f22", GRE
 
 // the home-banner cut-out (person leaning out of a phone) — the stand's picture for every therapist (owner, 2026-12-04)
 const CUTOUT = path.join(process.cwd(), "public/images/desk-stand-cutout.webp");
-const MINT = "#dff0e5", TICK = "#1d9bf0";
+const MINT = "#dff0e5", ARCH = "#c3e2cc", TICK = "#1d9bf0";
+// female psychologists get a woman leaning out of a phone in the same format as the man (owner approved,
+// 2026-12-04; generated in Canva, background keyed out)
+const CUTOUT_F = path.join(process.cwd(), "public/images/desk-stand-cutout-female.webp");
+const SCRIPT_FONT = path.join(process.cwd(), "public/fonts/cert/GreatVibes-Regular.ttf");
+const isFemale = (t) => String(t?.user?.gender || t?.gender || "").toLowerCase().startsWith("f");
+
+// the stand's picture at a given height: the man or the woman leaning out of a phone
+const cutCache = new Map();
+async function cutoutFor(t, h) {
+  const key = `${isFemale(t) ? "f" : "m"}${h}`;
+  if (cutCache.has(key)) return cutCache.get(key);
+  let out;
+  out = await sharp(isFemale(t) ? CUTOUT_F : CUTOUT).resize({ height: h, fit: "inside" }).png().toBuffer({ resolveWithObject: true });
+  cutCache.set(key, out);
+  return out;
+}
+
+// a line in the gold script face (Great Vibes) — for "to book"
+async function scriptText(str, size, color) {
+  return sharp({ text: { text: `<span foreground="${color}">${esc(str)}</span>`, font: `Great Vibes ${size}`, fontfile: SCRIPT_FONT, rgba: true, dpi: 72 } })
+    .png().toBuffer({ resolveWithObject: true });
+}
 
 // blue verified badge (same shape as the profile page's tick)
 const tickPng = (d) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${d}" height="${d}" viewBox="0 0 24 24"><path fill="${TICK}" d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48z"/></svg>`)).png().toBuffer();
@@ -51,44 +73,68 @@ export async function deskFacePng(t, { qr, link }) {
   L.push({ input: pill, left: W - PAD - pw, top: pillY });
   L.push({ input: pillT.data, left: W - PAD - pw + PX(2.6), top: pillY + PX(1) });
 
-  // card 1: name (+ blue tick) / role / formats on the LEFT, the cut-out on the RIGHT (he calls out towards
-  // the name); the text block is centred against the cut-out (owner, 2026-12-04)
-  const C1Y = PAD + mark.info.height + GAP, CIN = PX(3.6);
-  const CUT_H = PX(33), cut = await sharp(CUTOUT).resize({ height: CUT_H, fit: "inside" }).png().toBuffer({ resolveWithObject: true });
-  const C1H = CUT_H + CIN * 2;
-  L.push({ input: cardPng(W - PAD * 2, C1H, R), left: PAD, top: C1Y });
-  L.push({ input: cut.data, left: W - PAD - CIN - cut.info.width, top: C1Y + CIN });
-  const TX = PAD + CIN + PX(1), TW = W - PAD - CIN - cut.info.width - PX(2.5) - TX;
-  const TK = PX(4.6);
-  const nm = await text(`<b>${esc(name)}</b>`, { size: PX(5.2), color: INK, width: TW - TK - PX(1.2), lines: 1 });
-  const rl = await text(`<b>${esc(role.toUpperCase())}</b>`, { size: PX(2.75), color: MID, width: TW, lines: 2 });
-  const fc = facts ? await text(esc(facts), { size: PX(2.85), color: GREY, width: TW, lines: 2 }) : null;
-  const total = nm.info.height + PX(1) + rl.info.height + (fc ? PX(1) + fc.info.height : 0);
-  let y = C1Y + Math.round((C1H - total) / 2);
-  L.push({ input: nm.data, left: TX, top: y });
-  L.push({ input: await tickPng(TK), left: TX + nm.info.width + PX(1.2), top: y + Math.round((nm.info.height - TK) / 2) });
-  y += nm.info.height + PX(1);
-  L.push({ input: rl.data, left: TX, top: y }); y += rl.info.height;
-  if (fc) L.push({ input: fc.data, left: TX, top: y + PX(1) });
-
   // bottom: the short link
   const short = String(link || "").replace(/^https?:\/\/(www\.)?/, "");
   const lk = await text(`<b>${esc(short)}</b>`, { size: PX(2.95), color: GREEN, width: W - PAD * 2, align: "centre", lines: 1 });
   const LY = H - PAD - lk.info.height;
   L.push({ input: lk.data, left: Math.round((W - lk.info.width) / 2), top: LY });
 
-  // card 2: big QR + "Scan to book", filling the space between card 1 and the link
-  const C2Y = C1Y + C1H + GAP, C2H = LY - GAP - C2Y;
-  L.push({ input: cardPng(W - PAD * 2, C2H, R), left: PAD, top: C2Y });
-  const sc = await text("<b>Scan to book</b>", { size: PX(4.8), color: INK, width: W - PAD * 4, align: "centre", lines: 1 });
-  const Q = Math.min(PX(43), C2H - sc.info.height - PX(7));
-  const qy = C2Y + Math.round((C2H - (Q + PX(1.6) + sc.info.height)) / 2);
+  // ONE card (owner, 2026-12-04): name + tick, role, formats centred on top, a hairline, then QR + "Scan to book".
+  // It is laid out from the bottom up so the picture above gets every millimetre that is left.
+  const CW = W - PAD * 2, CIN = PX(3.6), TW = CW - CIN * 2, TK = PX(4.4);
+  const nm = await text(`<b>${esc(name)}</b>`, { size: PX(5.1), color: INK, width: TW - TK - PX(1.2), lines: 1 });
+  const rl = await text(`<b>${esc(role.toUpperCase())}</b>`, { size: PX(2.7), color: MID, width: TW, align: "centre", lines: 1 });
+  const fc = facts ? await text(esc(facts), { size: PX(2.8), color: GREY, width: TW, align: "centre", lines: 1 }) : null;
+  // even rhythm: name, then role and formats as one tight pair, same space above and below the hairline
+  const G1 = PX(1.6), G2 = PX(1.1);
+  const headH = nm.info.height + G1 + rl.info.height + (fc ? G2 + fc.info.height : 0);
+  const Q = PX(30), DIV = PX(3);
+  const CH = CIN + headH + DIV * 2 + Q + PX(3.6);
+  const CY = LY - GAP - CH;
+
+  // arch window + cut-out, made as big as the space allows; the card is drawn over its lower part,
+  // so the person rises from behind the card
+  const AY = PAD + mark.info.height + GAP;
+  const AW = PX(68), AH = CY - AY + PX(6), AX = Math.round((W - AW) / 2);
+  L.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${AW}" height="${AH}"><path d="M0 ${AW / 2} A ${AW / 2} ${AW / 2} 0 0 1 ${AW} ${AW / 2} V ${AH} H 0 Z" fill="${ARCH}"/></svg>`), left: AX, top: AY });
+  const cutTop = AY - PX(3), CUT_H = CY + PX(9) - cutTop, cut = await cutoutFor(t, CUT_H);
+  L.push({ input: cut.data, left: Math.round((W - cut.info.width) / 2) + PX(1.5), top: cutTop });
+
+  L.push({ input: cardPng(CW, CH, R), left: PAD, top: CY });
+  let y = CY + CIN;
+  const nameRow = nm.info.width + PX(1.2) + TK, nx = Math.round((W - nameRow) / 2);
+  L.push({ input: nm.data, left: nx, top: y });
+  L.push({ input: await tickPng(TK), left: nx + nm.info.width + PX(1.2), top: y + Math.round((nm.info.height - TK) / 2) });
+  y += nm.info.height + G1;
+  L.push({ input: rl.data, left: Math.round((W - rl.info.width) / 2), top: y }); y += rl.info.height;
+  if (fc) { L.push({ input: fc.data, left: Math.round((W - fc.info.width) / 2), top: y + G2 }); y += G2 + fc.info.height; }
+  y += DIV;
+  const hw = CW - CIN * 2;
+  L.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${hw}" height="${PX(0.3)}"><rect width="${hw}" height="${PX(0.3)}" fill="#dbe9df"/></svg>`), left: PAD + CIN, top: y });
+  y += DIV;
+
+  // QR left, "Scan" bold + "to book" in gold script + arrow on the right
+  const qx = PAD + PX(4), qy = y;
   if (qr) {
     // the backend's QR, made pure black on white for the most reliable scan in print
     const q = await sharp(qr).resize(Q, Q, { kernel: "nearest" }).grayscale().threshold(140).png().toBuffer();
-    L.push({ input: q, left: Math.round((W - Q) / 2), top: qy });
+    L.push({ input: q, left: qx, top: qy });
   }
-  L.push({ input: sc.data, left: Math.round((W - sc.info.width) / 2), top: qy + Q + PX(1.6) });
+  const SX = qx + Q + PX(8), SW = W - PAD - PX(2.5) - SX;
+  const first = name.replace(/^(dr|mr|ms|mrs)\.?\s+/i, "").split(" ")[0];
+  const s1 = await text("<b>Scan</b>", { size: PX(5.6), color: INK, width: SW, lines: 1 });
+  const s2 = await scriptText("to book", PX(8.6), GOLD);
+  const sh = await text(`a session with ${esc(first)}`, { size: PX(2.7), color: GREY, width: SW, lines: 2 });
+  const block = s1.info.height - PX(0.8) + s2.info.height + PX(0.8) + sh.info.height;
+  const sy = qy + Math.round((Q - block) / 2);
+  L.push({ input: s1.data, left: SX, top: sy });
+  L.push({ input: s2.data, left: SX + PX(0.5), top: sy + s1.info.height - PX(0.8) });
+  L.push({ input: sh.data, left: SX, top: sy + s1.info.height - PX(0.8) + s2.info.height + PX(0.8) });
+  const aw = PX(7), ah = PX(9);
+  const arrow = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${aw}" height="${ah}" viewBox="0 0 70 90">
+    <path d="M64 12 C 40 8, 14 22, 14 62" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M2 50 L14 70 L28 52" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  L.push({ input: arrow, left: qx + Q + PX(0.8), top: sy + PX(0.5) });
 
   const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${MINT}"/></svg>`);
   return sharp(bg).composite(L).png({ compressionLevel: 9 }).toBuffer();
