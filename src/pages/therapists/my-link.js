@@ -165,8 +165,8 @@ export default function MyLink() {
               <h2><PrintRoundedIcon /> Desk stand</h2>
               <p className="ml-sub">A fold-up stand for your clinic desk or reception — your photo, name and booking QR on both sides, so clients on either side can scan. Download the PDF and print it at actual size for true colours.</p>
               <div className="ml-qr-body">
-                <a href={`/api/my-tent/${h}.pdf?v=mint1`} target="_blank" rel="noopener noreferrer" className="ml-poster" title="Open the desk stand (PDF)">
-                  <img src={`/api/my-tent/${h}.png?v=mint1`} alt="Your desk stand to print, cut and fold" width="248" height="351" loading="lazy" />
+                <a href={`/api/my-tent/${h}.pdf?v=arch1`} target="_blank" rel="noopener noreferrer" className="ml-poster" title="Open the desk stand (PDF)">
+                  <img src={`/api/my-tent/${h}.png?v=arch1`} alt="Your desk stand to print, cut and fold" width="248" height="351" loading="lazy" />
                 </a>
                 <div className="ml-qr-side" style={{ maxWidth: 420 }}>
                   <ol className="ml-steps">
@@ -175,9 +175,9 @@ export default function MyLink() {
                     <li>Fold on the three dashed lines.</li>
                     <li>Tuck the base under and glue the tab to it — it stands on its own, readable from both sides.</li>
                   </ol>
-                  <a className="ml-b gold sm" href={`/api/my-tent/${h}.pdf?dl=1&v=mint1`} download><FileDownloadRoundedIcon /> Download PDF</a>
+                  <a className="ml-b gold sm" href={`/api/my-tent/${h}.pdf?dl=1&v=arch1`} download><FileDownloadRoundedIcon /> Download PDF</a>
                   {/* opens the PDF in the browser's viewer, which prints at exact A4 size (no scaling or colour shifts) */}
-                  <a className="ml-b line sm" href={`/api/my-tent/${h}.pdf?v=mint1`} target="_blank" rel="noopener noreferrer"><PrintRoundedIcon /> Open &amp; print</a>
+                  <a className="ml-b line sm" href={`/api/my-tent/${h}.pdf?v=arch1`} target="_blank" rel="noopener noreferrer"><PrintRoundedIcon /> Open &amp; print</a>
                 </div>
               </div>
             </section>
