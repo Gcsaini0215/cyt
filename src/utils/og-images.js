@@ -996,3 +996,6 @@ export async function standPng(t, { qr, link }) {
   L.push({ input: how.data, left: Math.round(SW / 2 - how.info.width / 2), top: yEnd + Math.round((SH - yEnd - how.info.height) / 2) });
   return sharp({ create: { width: SW, height: SH, channels: 3, background: "#ffffff" } }).png().composite(L).png({ compressionLevel: 9 }).toBuffer();
 }
+
+// shared with utils/desk-stand.js (the PDF desk stand)
+export { text as ogText, esc as ogEsc };
