@@ -86,7 +86,7 @@ function Row({ t, onPick, active }) {
       <div className="tt-li-t">
         <Link href={v.href} className="tt-li-name"><span>{v.name}</span><Tick s={14} /></Link>
         <small><span className="tt-role">{t.profile_type || "Psychologist"}</span>{v.langs ? <span className="tt-li-langs"><span className="tt-dot"> · </span>{v.langs}</span> : null}{v.exp ? <span className="tt-exp"> ({v.exp})</span> : null}</small>
-        <small className="tt-li-rate">{v.r ? <><Stars n={v.r.avg} /> <b>{v.r.avg.toFixed(1)}</b> ({v.r.count})</> : <b className="tt-new">New</b>}{v.fee ? <> · from <b>₹{v.fee.toLocaleString("en-IN")}</b></> : null}</small>
+        <small className="tt-li-rate">{v.r ? <><Stars n={v.r.avg} /> <b>{v.r.avg.toFixed(1)}</b> ({v.r.count})</> : <b className="tt-new">New</b>}{v.fee ? <span className="tt-li-fee"><span className="tt-dot2"> · </span>from <b>₹{v.fee.toLocaleString("en-IN")}</b></span> : null}</small>
       </div>
       <div className="tt-li-btns">
         <Link href={v.href} className="tt-btn tt-btn-line sm">View profile<span className="tt-sr"> of {v.name}</span></Link>
@@ -436,6 +436,9 @@ const CSS = `
   .tt-li-t small:first-of-type { white-space: normal; overflow: visible; }
   .tt-li .tt-role, .tt-li-langs { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tt-li .tt-dot, .tt-li .tt-exp { display: none; }
+  /* the fee gets its own line, so stars + rating never push it out of the card */
+  .tt-li-rate { flex-wrap: wrap; row-gap: 1px; white-space: normal; overflow: visible; }
+  .tt-li-fee { flex-basis: 100%; color: #4b5a52; } .tt-li-fee .tt-dot2 { display: none; }
   .tt-li-btns .tt-btn-line { display: none; }
   .tt-li-btns .tt-btn { height: 38px; padding: 0 14px; }
   /* language chips: "Any" instead of "Any language", so all five sit on one line */
