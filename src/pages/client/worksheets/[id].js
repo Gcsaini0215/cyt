@@ -36,7 +36,9 @@ export default function WorksheetPage() {
       const first = pk ? withPack(r.data.data) : act ? withActivity(r.data.data) : r.data.tool === "whatif" ? withWhatIf(r.data.data) : { logs: toLogs(r.data.data) };
       setW(r.data); setData(first); dataRef.current = first;
       const last = pk ? 0 : act ? 1 : r.data.tool === "whatif" ? 2 : 4;
-      setStep(r.data.status === "submitted" || r.data.status === "reviewed" ? last : Math.min(r.data.step || 0, last));
+      // the Activity Diary is filled every day, so it always opens on today's page — not on Patterns, even after it
+      // was sent (it used to open on Patterns from day 2 on, with no day tabs in sight)
+      setStep(act ? 0 : r.data.status === "submitted" || r.data.status === "reviewed" ? last : Math.min(r.data.step || 0, last));
     }).catch(() => setErr("Couldn't open this worksheet"));
   }, [id]);
 

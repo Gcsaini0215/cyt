@@ -153,9 +153,19 @@ function MonthView({ v, history, selected, onPickCurrent }) {
 
 export function ActivityForm({ value, step, onChange, onStep, readOnly = false, finish, history = [] }) {
   const v = withActivity(value);
-  const [day, setDay] = useState(() => {
-    const i = Math.round((Date.parse(`${todayIST()}T00:00:00Z`) - Date.parse(`${v.start}T00:00:00Z`)) / 864e5);
-    return Math.max(0, Math.min(6, i));
+  const todayIndex = () => Math.max(0, Math.min(6, Math.round((Date.parse(`${todayIST()}T00:00:00Z`) - Date.parse(`${v.start}T00:00:00Z`)) / 864e5)));
+  const [day, setDay] = useState(todayIndex);
+  // a phone keeps the page open overnight: when it comes back on a new day, move to that day (and the "now" block)
+  const [seen, setSeen] = useState(todayIST);
+  useEffect(() => {
+    const check = () => {
+      if (document.visibilityState !== "visible" || todayIST() === seen) return;
+      setSeen(todayIST()); setDay(todayIndex()); setOpen(null);
+    };
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    const t = setInterval(check, 60000);
+    return () => { document.removeEventListener("visibilitychange", check); window.removeEventListener("focus", check); clearInterval(t); };
   });
   const [open, setOpen] = useState(null);
   const [toast, setToast] = useState("");
@@ -220,7 +230,7 @@ export function ActivityForm({ value, step, onChange, onStep, readOnly = false, 
               const n = Object.values(d).filter(filledCell).length;
               return (
                 <button key={dt} type="button" role="tab" aria-selected={day === i} className={`${day === i ? "on" : ""}${dt === todayIST() ? " today" : ""}`} onClick={() => { setDay(i); setOpen(null); }}>
-                  <small>Day {i + 1}</small><b>{dayName(dt).split(",")[0]}</b><em>{dayName(dt).split(" ").slice(1).join(" ")}</em>
+                  <small>{dt === todayIST() ? "Today" : `Day ${i + 1}`}</small><b>{dayName(dt).split(",")[0]}</b><em>{dayName(dt).split(" ").slice(1).join(" ")}</em>
                   <i className={`ad-dot2${n ? " on" : ""}`} aria-label={n ? `${n} blocks` : "empty"} />
                 </button>
               );
