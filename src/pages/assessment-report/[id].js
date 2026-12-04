@@ -5,6 +5,8 @@ import { useRouter } from "next/router";
 import { TEST_BY_KEY, optionsFor, questionText } from "../../components/self-assessment/tests";
 import { clinicalOf, CLINICAL_META } from "../../components/self-assessment/clinical";
 import { pathOf } from "../../components/self-assessment/seo";
+import { SsctRating, SsctResult, SsctAttitudes } from "../../components/self-assessment/ssct";
+import { ssctCalc } from "../../components/self-assessment/tests";
 import { fetchById, postData } from "../../utils/actions";
 import { apiUrl } from "../../utils/url";
 import { isAuthenticated } from "../../utils/jwt";
@@ -24,11 +26,12 @@ export default function AssessmentReport() {
   const [err, setErr] = useState("");
   const [note, setNote] = useState("");
   const [notes, setNotes] = useState(EMPTY);
+  const [ss, setSs] = useState({}); // SSCT: { ratings, summaries, general }
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState({ text: "", err: false });
 
   const load = () => fetchById(`${apiUrl}/assessment-requests/${id}/report`)
-    .then((r) => { const d = r.data; setRep(d); setNote(d?.note || ""); setNotes({ ...EMPTY, ...(d?.notes || {}) }); })
+    .then((r) => { const d = r.data; setRep(d); setNote(d?.note || ""); setNotes({ ...EMPTY, ...(d?.notes || {}) }); setSs(d?.ssct || {}); })
     .catch((e) => setErr(e?.response?.data?.message || "Couldn't load the report."));
   useEffect(() => {
     if (!id) return;
@@ -37,10 +40,11 @@ export default function AssessmentReport() {
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async (release) => {
+    if (release && isS && !ssctCalc(ss.ratings).complete) { setMsg({ text: "Rate all 15 attitudes (2 / 1 / 0 / X) before releasing — or save a draft.", err: true }); return; }
     if (release && rep.status !== "released" && !window.confirm("Approve and release this report to the client? Do this after you've gone through it with them.")) return;
     setBusy(true); setMsg({ text: "", err: false });
     try {
-      const r = await postData(`${apiUrl}/assessment-requests/${id}/release`, { note, notes, release });
+      const r = await postData(`${apiUrl}/assessment-requests/${id}/release`, { note, notes, release, ...(isS ? { ssct: ss } : {}) });
       setMsg({ text: r?.message || "Saved.", err: false });
       await load();
     } catch (e) { setMsg({ text: e?.response?.data?.message || "Couldn't save — please try again.", err: true }); }
@@ -54,10 +58,11 @@ export default function AssessmentReport() {
 
   const test = rep && TEST_BY_KEY[rep.tool];
   const res = rep?.result || {};
-  const cl = rep ? clinicalOf(rep.tool, res, rep.answers) : null;
+  const isS = test?.kind === "ssct";
+  const cl = rep && !isS ? clinicalOf(rep.tool, res, rep.answers) : null;
   // "Summary of findings": one row per score, flagged when outside the manual's normal / minimal band
   const NORMAL_RE = /none|minimal|below|low-risk|low psychological|normal|low \/ no|no burnout/i;
-  const summaryRows = !rep || !test ? [] : (Array.isArray(res.bars) && res.bars.length && res.max == null)
+  const summaryRows = !rep || !test || isS ? [] : (Array.isArray(res.bars) && res.bars.length && res.max == null)
     ? res.bars.map((b) => ({
       name: `${test.short} — ${b.label}`, result: b.band, score: `${b.value}${b.max === 100 ? "/100" : `/${b.max}`}`,
       ref: test.key === "bigfive" ? "0–100 · no clinical cut-off" : test.key === "dass21" ? "Normal band per DASS manual" : "Below 50 = no burnout",
@@ -128,11 +133,17 @@ export default function AssessmentReport() {
               <div><dt>Assigned on</dt><dd>{fmt(rep.sentAt)}</dd></div>
               <div><dt>Completed on</dt><dd>{fmt(rep.doneAt)}</dd></div>
               <div><dt>Released on</dt><dd>{released ? fmt(rep.releasedAt) : "Not released"}</dd></div>
-              <div><dt>Mode</dt><dd>Online self-report</dd></div>
+              <div><dt>Mode</dt><dd>{isS ? `Online sentence completion${rep.lang === "hi" ? " (Hindi)" : ""}` : "Online self-report"}</dd></div>
             </dl>
           </div>
 
           {/* ── result: one lab-style table, then the interpretation ── */}
+          {isS ? (
+            <section className="rp-sec">
+              <h2>Result — the psychologist&apos;s ratings</h2>
+              <SsctResult ssct={isT ? ss : rep.ssct} risk={res.risk || []} />
+            </section>
+          ) : (
           <section className="rp-sec">
             <h2>Result</h2>
             <table className="rp-lab rp-lab-res">
@@ -156,8 +167,9 @@ export default function AssessmentReport() {
               {(cl.alerts || []).map((t, k) => <p key={`a${k}`} className="rp-flag">{t}</p>)}
             </div>
           </section>
+          )}
 
-          {(cl.bands.length > 0 || cl.action) && (
+          {cl && (cl.bands.length > 0 || cl.action) && (
             <section className="rp-sec">
               <h2>Reference interval</h2>
               {cl.bandTitle && <p className="rp-bandtitle">{cl.bandTitle}</p>}
@@ -196,7 +208,7 @@ export default function AssessmentReport() {
             </section>
           )}
 
-          {rep.earlier?.length > 0 && (
+          {!isS && rep.earlier?.length > 0 && (
             <section className="rp-sec">
               <h2>Progress</h2>
               <table className="rp-prog">
@@ -206,6 +218,13 @@ export default function AssessmentReport() {
                   {rep.earlier.map((e, i) => <tr key={i}><td>{fmt(e.doneAt, false)}</td><td>{e.score ?? "—"}</td><td>{e.level}</td></tr>)}
                 </tbody>
               </table>
+            </section>
+          )}
+
+          {isS && isT && (
+            <section className="rp-sec rp-edit no-print">
+              <h2>Rate the 15 attitudes (SSCT manual)</h2>
+              <SsctRating test={test} texts={rep.texts} lang={rep.lang} value={ss} onChange={setSs} />
             </section>
           )}
 
@@ -258,6 +277,13 @@ export default function AssessmentReport() {
           )}
 
           {/* ── answers ── */}
+          {isS ? (
+            <section className={`rp-sec${isT ? " print-only" : ""}`}>
+              <h2>Responses and ratings by attitude</h2>
+              <p className="rp-intro">{rep.lang === "hi" ? "Written in Hindi" : "Written in English"}{rep.startedAt && rep.finishedAt ? ` · took ${Math.max(1, Math.round((new Date(rep.finishedAt) - new Date(rep.startedAt)) / 60000))} min` : ""}</p>
+              <SsctAttitudes test={test} texts={rep.texts} lang={rep.lang} ssct={isT ? ss : rep.ssct} />
+            </section>
+          ) : (
           <section className="rp-sec rp-items">
             <h2>Responses</h2>
             <p className="rp-intro">{test.intro}</p>
@@ -273,6 +299,7 @@ export default function AssessmentReport() {
               </tbody>
             </table>
           </section>
+          )}
 
           <div className="rp-end"><span>End of report</span></div>
 
@@ -588,7 +615,7 @@ const RP_CSS = `
   .rp-sign, .rp-foot, .rp-result, .rp-client { page-break-inside: avoid; }
   .rp-dot, .rp-bar-row em, .rp-result { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rp-sheet, .rp-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .no-print, #__next .cb-widget, #__next .ck-wrap, .cb-widget, .ck-wrap, #__next > .cb-widget { display: none !important; } .print-only { display: block !important; }
+  .no-print, #__next .cb-widget, #__next .ck-wrap, .cb-widget, .ck-wrap, #__next > .cb-widget, .lcf, #cyt-cookie-consent-bar { display: none !important; } .print-only { display: block !important; }
   .rp-items tr, .rp-sign, .rp-foot, .rp-result, .rp-client { break-inside: avoid; }
   /* print type scale (pt) — crisp at any zoom; weights the loaded font really has */
   .rp-sheet { font-size: 9pt; line-height: 1.45; color: #1f2937; text-rendering: geometricPrecision; }

@@ -41,14 +41,14 @@ export default function AssessmentCards({ prices }) {
                 </div>
                 <p className="sac-blurb">{t.blurb}</p>
                 <div className="sac-chips">
-                  <span>{t.questions.length} questions</span><span>{t.time}</span><span>{t.age}</span>
+                  <span>{t.questions.length} {t.kind === "ssct" ? "sentences" : "questions"}</span><span>{t.time}</span><span>{t.age}</span>{t.withOnly && <span className="sac-with">With a psychologist</span>}
                 </div>
                 <p className="sac-by">Developed by: {t.by}</p>
                 <div className="sac-foot">
                   <span className="sac-price">
-                    {prices?.[t.key] ? <>{prices[t.key].offer && <s>₹{prices[t.key].fee}</s>} <b>₹{prices[t.key].price}</b>{prices[t.key].offer && prices[t.key].offerLabel && <em>{prices[t.key].offerLabel}</em>}<small>screening fee</small></> : <small>&nbsp;</small>}
+                    {prices?.[t.key] ? <>{prices[t.key].offer && <s>₹{prices[t.key].fee}</s>} <b>₹{prices[t.key].price}</b>{prices[t.key].offer && prices[t.key].offerLabel && <em>{prices[t.key].offerLabel}</em>}<small>{t.withOnly ? "+ session" : "screening fee"}</small></> : <small>&nbsp;</small>}
                   </span>
-                  <Link href={pathOf(t.key)} className="sac-btn" aria-label={`Take the ${t.short} screening`}>Take the <span className="sac-sr">{t.short} </span>screening <span aria-hidden="true">→</span></Link>
+                  <Link href={pathOf(t.key)} className="sac-btn" aria-label={`Take the ${t.short} screening`}>{t.withOnly ? <>Book the <span className="sac-sr">{t.short} </span>test</> : <>Take the <span className="sac-sr">{t.short} </span>screening</>} <span aria-hidden="true">→</span></Link>
                 </div>
               </article>
             ))}
@@ -70,6 +70,7 @@ export default function AssessmentCards({ prices }) {
 }
 
 const SAC_CSS = `
+.sac-chips .sac-with { background: #f5f3ff !important; color: #6d28d9 !important; border-color: #e4dcfb !important; }
 .sac { background: linear-gradient(180deg, #f2f7f3 0%, #f8f6f0 100%); padding: 44px 0 52px; }
 .sac-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .sac-head { text-align: center; max-width: 660px; margin: 0 auto 18px; }

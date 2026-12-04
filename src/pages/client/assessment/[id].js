@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import ClientShell from "../../../components/client/client-shell";
 import AssessmentForm from "../../../components/self-assessment/assessment-form";
+import { SsctForm } from "../../../components/self-assessment/ssct";
 import { TEST_BY_KEY } from "../../../components/self-assessment/tests";
 import { fetchById, postData } from "../../../utils/actions";
 import { apiUrl } from "../../../utils/url";
@@ -24,9 +25,10 @@ export default function ClientAssessment() {
   }, [id]);
 
   const test = req && TEST_BY_KEY[req.tool];
+  // answers: the chosen values, or for the SSCT { texts, lang, startedAt, finishedAt }
   const submit = async (answers) => {
     try {
-      const r = await postData(`${apiUrl}/assessment-requests/${id}/submit`, { answers });
+      const r = await postData(`${apiUrl}/assessment-requests/${id}/submit`, Array.isArray(answers) ? { answers } : answers);
       // just the assessment: the automatic report is ready at once
       if (r?.status && r?.data?.released) { router.push(`/assessment-report/${id}`); }
       return !!r?.status;
@@ -48,7 +50,9 @@ export default function ClientAssessment() {
             <Link href={req.status === "released" ? `/assessment-report/${req._id}` : "/client/check-ins"}>{req.status === "released" ? "View report" : "Go to My check-ins"}</Link>
           </div>
         ) : (
-          <AssessmentForm test={test} onBack={() => router.push("/client/check-ins")} clinical={{ therapist: req.therapist, selfOnly: !!req.selfOnly, onSubmit: submit }} />
+          test.kind === "ssct"
+            ? <SsctForm test={test} storeKey={req._id} therapist={req.therapist} onSubmit={submit} onBack={() => router.push("/client/check-ins")} />
+            : <AssessmentForm test={test} onBack={() => router.push("/client/check-ins")} clinical={{ therapist: req.therapist, selfOnly: !!req.selfOnly, onSubmit: submit }} />
         )}
       </div>
     </ClientShell>

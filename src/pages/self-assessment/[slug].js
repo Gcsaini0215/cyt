@@ -92,10 +92,10 @@ export default function AssessmentPage({ slug }) {
           <p className="ap-full">{test.full}</p>
           <p className="ap-blurb">{test.blurb}</p>
           <div className="ap-chips">
-            <span><i className="feather-list" aria-hidden="true" /> {test.questions.length} questions</span>
+            <span><i className="feather-list" aria-hidden="true" /> {test.questions.length} {test.kind === "ssct" ? "sentences · English or हिंदी" : "questions"}</span>
             <span><i className="feather-clock" aria-hidden="true" /> {test.time}</span>
             <span><i className="feather-user" aria-hidden="true" /> {test.age}</span>
-            <span><i className="feather-file-text" aria-hidden="true" /> Published scoring</span>
+            <span><i className="feather-file-text" aria-hidden="true" /> {test.withOnly ? "Rated by a psychologist (manual)" : "Published scoring"}</span>
             <span className="ap-screen"><i className="feather-info" aria-hidden="true" /> Screening only · not a diagnosis</span>
           </div>
           <p className="ap-by">Developed by: {test.by}</p>

@@ -240,4 +240,9 @@ export const CLINICAL_META = {
     significance: "Describes personality across the five broad factors: extraversion, agreeableness, conscientiousness, emotional stability and intellect/imagination.",
     specs: "Internal consistency α ≈ 0.79–0.87 across the five factors (IPIP, Goldberg 1992).",
   },
+  ssct: {
+    method: "Projective sentence-completion test · 60 items · free written responses · 4 items for each of 15 attitudes · rated by the psychologist (2 / 1 / 0 / X)",
+    significance: "Brings out significant clinical material in four areas of adjustment — family, sex, interpersonal relationships and self concept — so the psychologist can infer dominant personality trends, areas of disturbance and how they relate.",
+    specs: "Psychologists' ratings against psychiatrists' independent ratings: contingency coefficients .48–.57; 77% of interpretative summaries rated in close or partial agreement with clinical findings (Sacks & Levy, 1950).",
+  },
 };
