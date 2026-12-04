@@ -138,7 +138,7 @@ export function SsctForm({ test, storeKey, therapist, onSubmit, onBack }) {
           <li key={i} className={texts[i].trim() ? "ok" : ""}>
             <label htmlFor={`ss-${i}`}><span className="ssf-n">{pos + 1}.</span> {stem(test, lang, i)} …</label>
             <textarea id={`ss-${i}`} ref={(el) => { refs.current[i] = el; }} rows={1} value={texts[i]} maxLength={400}
-              onChange={(e) => set(i, e.target.value)} onKeyDown={(e) => onKey(e, pos)} placeholder={lang === "hi" ? "वाक्य पूरा करें" : "Finish the sentence"} />
+              onChange={(e) => set(i, e.target.value)} onKeyDown={(e) => onKey(e, pos)} aria-label={stem(test, lang, i)} />
           </li>
         ))}
       </ol>
