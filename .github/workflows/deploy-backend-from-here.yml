@@ -1,0 +1,64 @@
+name: Deploy backend (from this repo)
+
+# The backend repo's own deploy has failed since 30 Nov: its VPS_SSH_KEY secret is no longer accepted by the
+# server ("ssh: unable to authenticate"). This repo's VPS secrets still work, so this manual workflow deploys
+# Gcsaini0215/cyt_backend_api with them — the same steps as that repo's deploy-backend.yml. Run it from the
+# Actions tab (or `gh workflow run`) until the backend repo's secret is fixed.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Backend commit or branch to deploy"
+        required: false
+        default: "main"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy backend to VPS
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          REF: ${{ github.event.inputs.ref }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          timeout: 60s
+          command_timeout: 15m
+          envs: REF
+          script: |
+            set -e
+            APP=/root/cyt_backend_api
+            NEW=/root/cyt_backend_api-new
+            REF="${REF:-main}"
+            case "$REF" in *[!A-Za-z0-9._/-]*) echo "bad ref"; exit 1;; esac
+            cd /root
+
+            echo "Fetching backend $REF..."
+            rm -rf "$NEW"
+            git clone --quiet https://github.com/Gcsaini0215/cyt_backend_api.git "$NEW"
+            git -C "$NEW" checkout --quiet "$REF"
+            git -C "$NEW" log --oneline -1
+
+            echo "Backing up current code (no uploads/node_modules) for rollback..."
+            tar czf /root/cyt_backend_api-prev.tgz --exclude=node_modules --exclude=uploads -C /root cyt_backend_api 2>/dev/null || true
+
+            echo "Updating code..."
+            mkdir -p "$APP"
+            rm -rf "$NEW/.git" "$NEW/.env" "$NEW/uploads" "$NEW/node_modules"
+            cp -a "$NEW/." "$APP/"
+            rm -rf "$NEW"
+
+            echo "Installing production dependencies..."
+            cd "$APP"
+            npm install --production --no-audit --no-fund
+
+            echo "Restarting backend..."
+            pm2 delete cyt_backend || true
+            pm2 start index.js --name cyt_backend
+            pm2 save || true
+
+            sleep 4
+            pm2 describe cyt_backend | grep -E "status" | head -1
