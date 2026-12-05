@@ -23,6 +23,12 @@ const SELF_GETS = [
   "The reference ranges from the test manual",
   "A report you can view and download straight away",
 ];
+const RATED_GETS = [
+  "Write your 60 sentences now, in English or हिंदी — save and finish later if you like",
+  "A CYT psychologist reads them and rates each of the 15 attitudes, as the test manual describes",
+  "A signed report with the ratings, their summaries and a general summary",
+  "It appears in My check-ins once it is rated",
+];
 export const PSY_ADDS = [
   ["A summary in simple words", "what your result means for you"],
   ["Clinical observations", "what they noticed in your session"],
@@ -65,13 +71,13 @@ export function useAssessmentData(key) {
 
 export default function AssessmentOptions({ test, initialMode = "self", list = null, price = null }) {
   const router = useRouter();
-  // a test the manual has the psychologist rate (SSCT) is only taken with a psychologist
-  const only = !!test.withOnly;
-  const [mode, setMode] = useState(only || initialMode === "with" ? "with" : "self");
+  // a test the manual has the psychologist rate (SSCT): taken now, then a CYT psychologist rates it
+  const rated = !!test.withOnly;
+  const [mode, setMode] = useState(initialMode === "with" ? "with" : "self");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  useEffect(() => { setMode(only || initialMode === "with" ? "with" : "self"); }, [initialMode, only]);
+  useEffect(() => { setMode(initialMode === "with" ? "with" : "self"); }, [initialMode]);
 
   const wa = `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(`Hi CYT team, I'd like the ${test.short} screening with a psychologist.`)}`;
   const unavailable = price && price.active === false;
@@ -114,17 +120,11 @@ export default function AssessmentOptions({ test, initialMode = "self", list = n
       <h2 className="aop-h">How would you like to take it?</h2>
       {unavailable ? <p className="aop-off">This screening can&apos;t be booked right now — please check back soon.</p> : (
         <>
-          {only ? (
-            <div className="aop-only">
-              <b>Taken with a psychologist</b>
-              <span>The {test.short} has no automatic score — a psychologist reads your sentences and rates them as the test manual describes. {fee ? `${fee} + session.` : ""}</span>
-            </div>
-          ) : (
           <div className="aop-modes" role="radiogroup" aria-label="How would you like to take it?">
             <button type="button" role="radio" aria-checked={mode === "self"} className={mode === "self" ? "on" : ""} onClick={() => setMode("self")}>
               <i aria-hidden="true" />
-              <b>Just the screening</b>
-              <span>Take it now · instant automatic report</span>
+              <b>{rated ? "Take the test now" : "Just the screening"}</b>
+              <span>{rated ? "Write it now · a CYT psychologist rates it" : "Take it now · instant automatic report"}</span>
               <em>{fee || " "}</em>
             </button>
             <button type="button" role="radio" aria-checked={mode === "with"} className={mode === "with" ? "on" : ""} onClick={() => setMode("with")}>
@@ -134,18 +134,19 @@ export default function AssessmentOptions({ test, initialMode = "self", list = n
               <em>{fee ? `${fee} + session` : " "}</em>
             </button>
           </div>
-          )}
 
           {mode === "self" ? (
             <div className="aop-body">
               <b className="aop-h3">What you get</b>
-              <ul className="aop-gets">{SELF_GETS.map((g) => <li key={g}>{g}</li>)}</ul>
-              <p className="aop-note">It&apos;s an automatic screening report from your own answers — not reviewed by a psychologist and not a diagnosis. You can book a psychologist any time to go through it with you.</p>
+              <ul className="aop-gets">{(rated ? RATED_GETS : SELF_GETS).map((g) => <li key={g}>{g}</li>)}</ul>
+              <p className="aop-note">{rated
+                ? `There is no instant result — the ${test.short} has no automatic score. Your report appears in My check-ins once the psychologist has rated it. It is not a diagnosis; you can book a session any time to go through it.`
+                : "It's an automatic screening report from your own answers — not reviewed by a psychologist and not a diagnosis. You can book a psychologist any time to go through it with you."}</p>
               {err && <p className="aop-err" role="alert">{err}</p>}
               <button type="button" className="aop-go" onClick={startSelf} disabled={busy || !price}>
-                {busy ? "Please wait…" : !price ? "Loading…" : price.price === 0 ? "Start the screening" : `Pay ${fee} & start`}
+                {busy ? "Please wait…" : !price ? "Loading…" : price.price === 0 ? (rated ? "Start the test" : "Start the screening") : `Pay ${fee} & start`}
               </button>
-              <p className="aop-small">{test.questions.length} questions · about {String(test.time || "").replace(/^~\s*/, "")} · secure payment</p>
+              <p className="aop-small">{test.questions.length} {rated ? "sentences · English or हिंदी" : "questions"} · about {String(test.time || "").replace(/^~\s*/, "")} · secure payment</p>
             </div>
           ) : (
             <div className="aop-body">
@@ -163,7 +164,7 @@ export default function AssessmentOptions({ test, initialMode = "self", list = n
               ) : (
                 <div className="aop-help">
                   <b>We&apos;ll connect you with a psychologist</b>
-                  <span>No psychologist offers the {test.short} on CYT just yet. Message or call us and we&apos;ll arrange it{only ? "." : " — or take it on its own now."}</span>
+                  <span>No psychologist offers the {test.short} on CYT just yet. Message or call us and we&apos;ll arrange it — or take it on its own now.</span>
                   <div className="aop-help-btns">
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="aop-btn">WhatsApp us</a>
                     <a href={`tel:${PHONE}`} className="aop-btn ghost">Call +91 80777 57951</a>
@@ -189,8 +190,6 @@ const AOP_CSS = `
 .aop-modes button.on i { border-color: #14532d; box-shadow: inset 0 0 0 4px #fff; background: #14532d; }
 .aop-modes b { font-size: 14.5px; color: #0f172a; } .aop-modes span { font-size: 12px; color: #64748b; line-height: 1.4; }
 .aop-modes em { margin-top: 4px; font-style: normal; font-size: 13.5px; font-weight: 800; color: #14532d; }
-.aop-only { display: flex; flex-direction: column; gap: 3px; background: #f5f3ff; border: 1px solid #e4dcfb; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
-.aop-only b { font-size: 14.5px; color: #0f172a; } .aop-only span { font-size: 13px; color: #475569; line-height: 1.5; }
 .aop-body { border-top: 1px solid #eef2f0; padding-top: 12px; }
 .aop-h3 { display: block; font-size: 14px; color: #0f172a; margin-bottom: 6px; }
 .aop-sub { margin: 0 0 8px; font-size: 13px; color: #64748b; line-height: 1.5; }

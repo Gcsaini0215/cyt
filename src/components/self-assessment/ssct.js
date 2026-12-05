@@ -82,7 +82,7 @@ export function SsctForm({ test, storeKey, therapist, onSubmit, onBack }) {
         <div className="ssf-card">
           <span className="ssf-kick">{test.full}</span>
           <h2>Submitted ✓</h2>
-          <p>Thank you. Your sentences have gone to {therapist || "your psychologist"}, who will read them and go through them with you in your session. Your report will appear in My check-ins after that.</p>
+          <p>Thank you. Your sentences have gone to {therapist || "your psychologist"}, who will read them and rate them as the test manual describes. Your report will appear in My check-ins once it is rated.</p>
           {done.risk.length > 0 && (
             <div className="ssf-alert" role="alert">
               <b>You don&apos;t have to handle this alone</b>

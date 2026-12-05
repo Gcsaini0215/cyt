@@ -39,7 +39,7 @@ export function seoOf(test) {
     h1: s.h1,
     title: fitTitle(`${s.h1} Online`),
     description: fitDesc(test.withOnly
-      ? `Take the ${test.short} online with a verified psychologist: ${n} sentences in English or Hindi, about ${minutes(test)}. Rated by the psychologist as the manual describes, with a signed report.`
+      ? `Take the ${test.short} online: ${n} sentences in English or Hindi, about ${minutes(test)}. A verified CYT psychologist rates it as the manual describes and signs your report.`
       : `Take the ${test.short} online: ${n} questions, about ${minutes(test)}. Instant scored report, or take it with a verified psychologist who adds clinical notes.`),
     keywords: [...s.kw, `${test.short} report`, "mental health screening online", "screening test India"].join(", "),
     url: `${SITE}${pathOf(test.key)}`,
@@ -53,7 +53,7 @@ export function faqOf(test) {
     return [
       ["How long does the SSCT take?", `It has ${n} half-finished sentences and usually takes ${minutes(test)}. You can write in English or Hindi, and your progress is saved on your device if you stop midway.`],
       ["Is there a right or wrong answer?", "No. Finish each sentence with the first thing that comes to your mind — one word or a few words are both fine. If you can't finish one, skip it and come back later."],
-      ["Why can't I take it on my own?", "The SSCT is a projective test: it has no automatic score. A psychologist reads your four responses for each of 15 attitudes together and rates them, exactly as the test manual describes. So it is always taken with a psychologist."],
+      ["Why is there no instant result?", "The SSCT is a projective test: it has no automatic score. After you submit, a CYT psychologist reads your four responses for each of 15 attitudes together and rates them, exactly as the test manual describes. Your report appears in My check-ins once it is rated."],
       ["What does the report show?", "For four areas — family, sex, interpersonal relationships and self concept — the psychologist's rating of each of the 15 attitudes (2 severe, 1 mild, 0 no significant disturbance, X not enough evidence), their interpretative summaries and a general summary, with their signature and registration number."],
       ["Who developed the SSCT?", `${test.by}. ${test.ref}`],
       ["Are my answers private?", "Yes. Your sentences are shared only with the psychologist you take it with."],
