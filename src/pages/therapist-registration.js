@@ -153,8 +153,8 @@ function saveStartedLead(f) {
     phone: f.phone,
     email,
     subject: "Therapist application started",
-    concern: "Started the therapist application (finished step 1 of 4: name, email, mobile) — call to help them finish.",
-    source: "Therapist registration · stopped after step 1",
+    concern: "Started the therapist application (finished step 1 of 4: name, email, mobile) — call to help them finish. Marked converted automatically if they submit it.",
+    source: "Therapist registration · started",
   }).then((res) => {
     if (res?.status) {
       try {
@@ -179,6 +179,24 @@ const wordCount = (t) => (t || "").trim().split(/\s+/).filter(Boolean).length;
 const needsAddress = (mode) => mode === "2" || mode === "3";
 const ID_CARD_TYPES = ["Aadhar Card", "PAN Card", "Voter ID", "Passport", "Driving License"];
 const MAX_FILE_MB = 5;
+
+// photo → JPEG, longest side ≤ 2000px (readable for verification, well under the 5MB limit). Returns null if the
+// browser can't read the image (e.g. HEIC outside Safari).
+async function toJpeg(file, max = 2000) {
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
+    if (!blob) return null;
+    const name = `${(file.name || "photo").replace(/\.[^.]+$/, "")}.jpg`;
+    return new File([blob], name, { type: "image/jpeg", lastModified: Date.now() });
+  } catch (e) { return null; }
+}
 const DRAFT_KEY = "cyt_therapist_reg_draft";
 
 // Four short steps; each validates only its own fields. The package (the money question) comes LAST —
@@ -805,9 +823,24 @@ export default function TherapistRegistration() {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" });
   };
 
-  // file picked (or photographed) — check the size straight away, not at submit
-  const pickFile = (key, file) => {
-    if (!file) { set(key, null); return; }
+  // file picked (or photographed) — check the size straight away, not at submit. A photo is first made a
+  // JPEG of at most 2000px: a phone camera photo is often over 5MB, and a gallery photo can be HEIC or WebP,
+  // which the server doesn't take — both used to stop people at this step or at the final submit.
+  const pickFile = async (key, raw) => {
+    if (!raw) { set(key, null); return; }
+    let file = raw;
+    const okType = /\.(pdf|jpe?g|png|docx?)$/i.test(raw.name || "");
+    if (raw.type?.startsWith("image/") || /\.(heic|heif|webp)$/i.test(raw.name || "")) {
+      setFileErrors((e) => ({ ...e, [key]: "" }));
+      file = (await toJpeg(raw)) || raw;
+      if (file === raw && !okType) {
+        setFileErrors((e) => ({ ...e, [key]: "This photo format can't be read — please upload a JPG, PNG or PDF (or take a screenshot of it)." }));
+        return;
+      }
+    } else if (!okType) {
+      setFileErrors((e) => ({ ...e, [key]: "Please upload a PDF, DOC, JPG or PNG file." }));
+      return;
+    }
     if (file.size > MAX_FILE_MB * 1024 * 1024) {
       setFileErrors((e) => ({ ...e, [key]: `This file is ${(file.size / 1048576).toFixed(1)}MB — please upload one under ${MAX_FILE_MB}MB.` }));
       return;
