@@ -999,7 +999,27 @@ export default function TherapistRegistration() {
         setError(response.message || "We couldn't submit your application. Please try again.");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "We couldn't reach the server. Please check your connection and try again — your details are saved.");
+      const msg = err.response?.data?.message;
+      // no reply (or a gateway error) doesn't mean it failed — the application may have been saved and only the
+      // reply lost on the way. If the server has it, go on to the OTP step instead of asking them to submit again.
+      let saved = false;
+      if (!msg || (err.response?.status || 0) >= 500) {
+        try {
+          const st = await postData(checkTherapistStatusUrl, { email: form.email.trim().toLowerCase() });
+          saved = !!st?.status && ["email_pending", "review"].includes(st?.data?.stage);
+        } catch (e) { /* not saved, or still unreachable */ }
+      }
+      if (saved) {
+        setRegisteredEmail(form.email.trim().toLowerCase());
+        setReviewing(false);
+        setOtpStep(true);
+        setResendIn(0); // the email may not have gone — let them resend straight away
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        submittingRef.current = false;
+        setLoading(false);
+        return;
+      }
+      setError(msg || "We couldn't reach the server. Please check your connection and try again — your details are saved.");
     }
     submittingRef.current = false;
     setLoading(false);
