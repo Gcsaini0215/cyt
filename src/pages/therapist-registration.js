@@ -180,6 +180,21 @@ const needsAddress = (mode) => mode === "2" || mode === "3";
 const ID_CARD_TYPES = ["Aadhar Card", "PAN Card", "Voter ID", "Passport", "Driving License"];
 const MAX_FILE_MB = 5;
 
+// a PDF / Word file with the right extension and type, from its first bytes (null if it isn't one)
+const DOC_TYPES = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+async function fixDocType(file) {
+  try {
+    const b = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    const hex = Array.from(b).map((x) => x.toString(16).padStart(2, "0")).join("");
+    const named = (file.name || "").match(/\.(pdf|docx?)$/i)?.[1]?.toLowerCase();
+    const kind = hex.startsWith("25504446") ? "pdf" : hex.startsWith("d0cf11e0") ? "doc" : hex.startsWith("504b0304") ? (named === "doc" ? "doc" : "docx") : null;
+    if (!kind) return null;
+    const base = (file.name || "document").replace(/\.[^.]*$/, "") || "document";
+    if (named === kind && file.type === DOC_TYPES[kind]) return file;
+    return new File([file], `${base}.${kind}`, { type: DOC_TYPES[kind], lastModified: file.lastModified || Date.now() });
+  } catch (e) { return null; }
+}
+
 // photo → JPEG, longest side ≤ 2000px (readable for verification, well under the 5MB limit). Returns null if the
 // browser can't read the image (e.g. HEIC outside Safari).
 async function toJpeg(file, max = 2000) {
@@ -837,9 +852,14 @@ export default function TherapistRegistration() {
         setFileErrors((e) => ({ ...e, [key]: "This photo format can't be read — please upload a JPG, PNG or PDF (or take a screenshot of it)." }));
         return;
       }
-    } else if (!okType) {
-      setFileErrors((e) => ({ ...e, [key]: "Please upload a PDF, DOC, JPG or PNG file." }));
-      return;
+    } else {
+      // the server takes a document only when its name AND type match; files from Drive/WhatsApp often come as
+      // "application/octet-stream" or without an extension — work out what it really is from its first bytes
+      file = (await fixDocType(raw)) || raw;
+      if (!/\.(pdf|jpe?g|png|docx?)$/i.test(file.name || "")) {
+        setFileErrors((e) => ({ ...e, [key]: "Please upload a PDF, DOC, JPG or PNG file." }));
+        return;
+      }
     }
     if (file.size > MAX_FILE_MB * 1024 * 1024) {
       setFileErrors((e) => ({ ...e, [key]: `This file is ${(file.size / 1048576).toFixed(1)}MB — please upload one under ${MAX_FILE_MB}MB.` }));
@@ -938,6 +958,7 @@ export default function TherapistRegistration() {
   };
 
   const submittingRef = React.useRef(false); // one registration per tap — a second one would email a second code
+  const submitErrRef = React.useRef(null);
   const handleSubmit = async () => {
     if (submittingRef.current) return;
     submittingRef.current = true;
@@ -982,6 +1003,8 @@ export default function TherapistRegistration() {
     }
     submittingRef.current = false;
     setLoading(false);
+    // bring the message into view, right above the button
+    setTimeout(() => submitErrRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
   };
 
   const handleOtpChange = (value) => { setOtp(value.replace(/\D/g, "").slice(0, 6)); if (otpError) setOtpError(""); };
@@ -1698,6 +1721,14 @@ export default function TherapistRegistration() {
                   </div>
                 </div>
 
+                {/* the error is also shown here, next to the button — the one at the top of the review was off-screen,
+                    so a failed submit looked like nothing happened */}
+                {error && (
+                  <div ref={submitErrRef} role="alert" className="tr-submit-err" style={{ background: "#fef2f2", border: "1.5px solid #fca5a5", borderRadius: 10, padding: "12px 16px", marginBottom: 14, fontSize: 14, color: "#b91c1c", fontWeight: 700, display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.45 }}>
+                    <i className="feather-alert-circle" style={{ marginTop: 2 }}></i>
+                    <span>{error}{/already registered/i.test(error) && <> — <a href="#" onClick={(e) => { e.preventDefault(); document.querySelector(".trs-link")?.click(); }} style={{ color: "#b91c1c", textDecoration: "underline" }}>check your application status</a> or <a href="/login" style={{ color: "#b91c1c", textDecoration: "underline" }}>sign in</a>.</>}</span>
+                  </div>
+                )}
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                   <button type="button" onClick={() => { setReviewing(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     style={{ flex: 1, minWidth: 120, padding: "14px", borderRadius: 3, border: "1.5px solid #cbd5c9", background: "#fff", color: "#374151", fontSize: 14, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
